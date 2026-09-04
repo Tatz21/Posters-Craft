@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d9488" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ef4444" />
+    </linearGradient>
+  </defs>
+  <!-- Background rounded rectangle -->
+  <rect width="64" height="64" rx="14" fill="#0f172a" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="url(#pcGrad)" stroke-width="1.5" stroke-opacity="0.4" />
+  
+  <!-- Stylized Monogram "P" & Craft Layers -->
+  <path d="M18 16 H34 C41.7 16 47 20.8 47 28 C47 35.2 41.7 40 34 40 H26 V48 H18 V16 Z" fill="url(#pcGrad)" />
+  <path d="M26 23 V33 H33.5 C36.8 33 39 31 39 28 C39 25 36.8 23 33.5 23 H26 Z" fill="#0f172a" />
+  
+  <!-- Creative accent spark -->
+  <polygon points="46,14 48,19 53,21 48,23 46,28 44,23 39,21 44,19" fill="url(#accentGrad)" />
+</svg>

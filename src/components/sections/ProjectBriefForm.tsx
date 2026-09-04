@@ -1,0 +1,285 @@
+import React, { useState } from 'react';
+import { siteConfig } from '../../config/site';
+import {
+  Send,
+  CheckCircle2,
+  Copy,
+  Check,
+  Sparkles,
+  MessageCircle,
+  HelpCircle,
+} from 'lucide-react';
+
+export const ProjectBriefForm: React.FC<{ defaultService?: string }> = ({
+  defaultService = 'Web Development',
+}) => {
+  const [selectedService, setSelectedService] = useState<string>(defaultService);
+  const [budget, setBudget] = useState<string>('₹35,000 - ₹75,000');
+  const [timeline, setTimeline] = useState<string>('2 - 4 Weeks');
+  const [fullName, setFullName] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [phone, setPhone] = useState<string>('');
+  const [company, setCompany] = useState<string>('');
+  const [notes, setNotes] = useState<string>('');
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [isCopied, setIsCopied] = useState<boolean>(false);
+
+  const availableServices = [
+    'Web Development',
+    'Mobile App Development',
+    'SEO & Growth Marketing',
+    'Video & Reels Editing',
+    'Creative & Poster Production',
+    'Brand Identity Systems',
+    'Social Media Campaigns',
+    'Event Management',
+    'Studio Booking (Baguiati)',
+  ];
+
+  const budgetTiers = [
+    '₹15,000 - ₹35,000 (Starter)',
+    '₹35,000 - ₹75,000 (Growth Platform)',
+    '₹75,000 - ₹1.5L+ (Enterprise / Full App)',
+    'Retainer (Monthly)',
+  ];
+
+  const timelines = ['Urgent (< 2 Weeks)', '2 - 4 Weeks', '1 - 2 Months', 'Flexible Planning'];
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitted(true);
+  };
+
+  const generateWhatsAppMessage = () => {
+    const text = `*New Project Inquiry via PostersCraft Website*
+• *Name:* ${fullName || 'Not provided'}
+• *Company:* ${company || 'N/A'}
+• *Phone:* ${phone || 'N/A'}
+• *Email:* ${email || 'N/A'}
+• *Service:* ${selectedService}
+• *Budget:* ${budget}
+• *Timeline:* ${timeline}
+• *Brief Notes:* ${notes || 'Looking to discuss requirements.'}`;
+
+    return encodeURIComponent(text);
+  };
+
+  const copyBriefToClipboard = () => {
+    const text = `PostersCraft Project Inquiry:
+Client: ${fullName} (${company})
+Contact: ${phone} / ${email}
+Service: ${selectedService}
+Budget: ${budget}
+Timeline: ${timeline}
+Notes: ${notes}`;
+
+    navigator.clipboard.writeText(text);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2500);
+  };
+
+  return (
+    <div className="rounded-3xl bg-[#141414] border border-white/10 p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+      {/* Background Ambient Glow */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[#F27D26]/5 rounded-full blur-3xl pointer-events-none" />
+
+      {isSubmitted ? (
+        <div className="text-center py-12 space-y-6 animate-in zoom-in-95 duration-200">
+          <div className="w-16 h-16 rounded-full bg-[#1F1F1F] border border-white/10 text-[#F27D26] mx-auto flex items-center justify-center">
+            <CheckCircle2 className="w-8 h-8" />
+          </div>
+
+          <div className="space-y-2 max-w-md mx-auto">
+            <h3 className="text-2xl font-bold text-[#F5F5F0]">Project Brief Received!</h3>
+            <p className="text-sm text-white/60 leading-relaxed">
+              Thank you, <span className="text-white font-semibold">{fullName}</span>. Our
+              technical lead will review your requirements and reach out within 4 business hours.
+            </p>
+          </div>
+
+          {/* Direct Instant WhatsApp Routing */}
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a
+              href={`https://wa.me/918981104129?text=${generateWhatsAppMessage()}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#1F1F1F] hover:bg-[#282828] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/10"
+            >
+              <MessageCircle className="w-4 h-4 text-[#F27D26]" />
+              <span>Send Instantly on WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={copyBriefToClipboard}
+              className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#1A1A1A] hover:bg-[#222222] text-white/70 hover:text-white text-xs font-bold uppercase tracking-wider border border-white/10 flex items-center justify-center gap-2"
+            >
+              {isCopied ? <Check className="w-4 h-4 text-[#F27D26]" /> : <Copy className="w-4 h-4" />}
+              <span>{isCopied ? 'Copied Brief' : 'Copy Brief Summary'}</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsSubmitted(false)}
+            className="text-xs text-[#F27D26] hover:underline font-mono pt-4 block mx-auto uppercase tracking-wider"
+          >
+            ← Submit Another Project Inquiry
+          </button>
+        </div>
+      ) : (
+        <form onSubmit={handleSubmit} className="space-y-8">
+          {/* Header */}
+          <div className="border-b border-white/10 pb-6">
+            <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-2">
+              Project Brief Builder
+            </p>
+            <h3 className="text-2xl sm:text-4xl font-light tracking-tight text-[#F5F5F0]">
+              Start Your <span className="font-serif italic text-white">Project Brief</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-white/60 mt-2">
+              Select your required capabilities and estimate your project with transparent pricing.
+            </p>
+          </div>
+
+          {/* 1. Service Selection */}
+          <div className="space-y-3">
+            <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+              1. Select Primary Service or Capability:
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {availableServices.map((srv) => (
+                <button
+                  key={srv}
+                  type="button"
+                  onClick={() => setSelectedService(srv)}
+                  className={`p-3.5 rounded-2xl text-left text-xs font-medium border transition-all ${
+                    selectedService === srv
+                      ? 'bg-[#E4E3E0] border-transparent text-black font-bold shadow-md'
+                      : 'bg-[#0D0D0D] border-white/10 text-white/60 hover:text-white hover:bg-[#181818]'
+                  }`}
+                >
+                  {srv}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. Budget & Timeline */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+                2. Target Budget Range:
+              </label>
+              <select
+                value={budget}
+                onChange={(e) => setBudget(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white focus:outline-none font-mono"
+              >
+                {budgetTiers.map((tier) => (
+                  <option key={tier} value={tier} className="bg-[#141414] text-white">
+                    {tier}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+                3. Expected Timeline:
+              </label>
+              <select
+                value={timeline}
+                onChange={(e) => setTimeline(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white focus:outline-none font-mono"
+              >
+                {timelines.map((time) => (
+                  <option key={time} value={time} className="bg-[#141414] text-white">
+                    {time}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* 3. Contact Details */}
+          <div className="space-y-4 pt-2">
+            <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+              4. Contact &amp; Business Information:
+            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <input
+                  type="text"
+                  required
+                  placeholder="Your Full Name *"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <input
+                  type="email"
+                  required
+                  placeholder="Official Email Address *"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <input
+                  type="tel"
+                  required
+                  placeholder="Phone / WhatsApp Number *"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none font-mono"
+                />
+              </div>
+
+              <div>
+                <input
+                  type="text"
+                  placeholder="Brand / Company Name"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <textarea
+                rows={3}
+                placeholder="Tell us about your project goals, references, or existing site..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none resize-y"
+              />
+            </div>
+          </div>
+
+          {/* Submit Action */}
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="text-xs text-white/50 font-mono flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#F27D26]" />
+              <span>Response within 4 business hours guaranteed</span>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-widest shadow-xl transition-all flex items-center justify-center gap-2"
+            >
+              <span>Submit Project Brief</span>
+              <Send className="w-4 h-4" />
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+};

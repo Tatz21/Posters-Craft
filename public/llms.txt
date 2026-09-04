@@ -1,0 +1,42 @@
+# PostersCraft
+
+> Web Development, App Development, SEO, Creative Production & Digital Marketing Studio based in Kolkata, India.
+
+PostersCraft is a full-service creative technology and digital marketing studio founded in 2019. We specialize in building high-performance modern web applications (React, Next.js, Node.js), mobile applications (Flutter, React Native, iOS, Android), search engine optimization (SEO), data-driven advertising campaigns (₹1Cr+ managed across Meta & Google Ads), video production and editing (YouTube, Instagram Reels, commercial films), visual branding, event management, and fully-equipped creative studio space rentals.
+
+## Website
+- Primary URL: https://posterscraft.com/
+
+## Core Public Pages
+- Homepage: https://posterscraft.com/ (Studio showcase, core capabilities, client marquee, interactive project brief calculator)
+- About Us: https://posterscraft.com/about (Agency history since 2019, team values, technical benchmarks, Kolkata studio locations)
+- Services Directory: https://posterscraft.com/services (Full catalog of digital, creative, and software engineering capabilities)
+- Studio Facilities: https://posterscraft.com/studio (1,200 sq.ft. post-production, multi-cam shooting bays, DaVinci Resolve grading suite in Baguiati)
+- Portfolio & Work: https://posterscraft.com/portfolio (Curated showcase of web apps, mobile apps, e-commerce stores, video projects, and branding)
+- Clients & Partners: https://posterscraft.com/clients (100+ businesses served across India, UAE, and international markets)
+- Case Studies: https://posterscraft.com/case-studies (Measurable client outcomes, ROI metrics, architectural transformations)
+- Blog & Insights: https://posterscraft.com/blog (Technical articles, SEO breakdowns, video editing workflows, and design systems)
+- Pricing & Packages: https://posterscraft.com/pricing (Transparent tiered packages with turnaround times and milestone schedules)
+- FAQ: https://posterscraft.com/faq (Answers to common questions regarding timelines, IP ownership, payments, and revisions)
+- Contact & Brief: https://posterscraft.com/contact (Project intake brief, estimate calculator, office locations, WhatsApp & phone)
+
+## Specialized Services
+- Web Development: https://posterscraft.com/web-development (Custom React/Next.js, Headless CMS, E-commerce, High-speed APIs)
+- Mobile App Development: https://posterscraft.com/mobile-app-development (Cross-platform Flutter & React Native, Native iOS/Android)
+- SEO & Performance Marketing: https://posterscraft.com/seo-marketing (Technical audits, On-page/Off-page SEO, Google Ads, Meta Ads)
+- Creative Production: https://posterscraft.com/creative-production (Poster design, packaging, 3D motion graphics, commercial photography)
+- Video Editing: https://posterscraft.com/video-editing (YouTube 4K mastering, viral Instagram Reels/Shorts, color grading)
+- Ad Creatives: https://posterscraft.com/ad-creatives (High-converting display, carousel, and video ad creatives for paid media)
+- Brand Identity: https://posterscraft.com/branding (Brand guidelines, logo systems, typography, color palettes, stationery)
+- Social Campaigns: https://posterscraft.com/social-campaigns (30-day content calendars, community management, influencer outreach)
+- Event Management: https://posterscraft.com/event-management (Corporate conferences, product launches, exhibitions, wedding productions)
+- Studio Booking: https://posterscraft.com/studio-booking (Hourly/daily studio rental with lighting, backdrops, and cinema gear)
+
+## Verified Contact Information
+- Telephone: +91 8981104129
+- Email: contact@posterscraft.com
+- Office Address 1: South Bankimpally, Madhyamgram, West Bengal, India
+- Office Address 2 (Studio Location): Baguiati, Kolkata, West Bengal, India
+- Official Socials:
+  - Instagram: https://www.instagram.com/posterscraft_official/
+  - Associated Studios: Lumina Studio (https://www.luminastudio.in/), The Timeliners Kolkata (https://www.thetimelinerskolkata.com/)
