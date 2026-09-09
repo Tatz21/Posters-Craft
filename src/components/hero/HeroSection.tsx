@@ -21,7 +21,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section className="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-white/10 bg-[#0A0A0A]">
       {/* Background Subtle Grid & Elegant Ambient Glow */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="hero-grid-pattern absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#F27D26]/10 blur-[140px] rounded-full pointer-events-none" />
       <div className="absolute top-40 right-10 w-[450px] h-[300px] bg-white/5 blur-[120px] rounded-full pointer-events-none" />
 
@@ -109,7 +109,7 @@ export const HeroSection: React.FC = () => {
 
           {/* Column 2: Interactive IDE Studio Showcase */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-white/10 bg-[#111111]/95 shadow-2xl overflow-hidden backdrop-blur-md">
+            <div className="studio-ide-window rounded-2xl border border-white/10 bg-[#111111]/95 shadow-2xl overflow-hidden backdrop-blur-md">
               {/* Window Titlebar */}
               <div className="h-10 px-4 bg-[#0A0A0A] border-b border-white/10 flex items-center justify-between">
                 <div className="flex items-center gap-2">

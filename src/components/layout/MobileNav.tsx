@@ -202,7 +202,7 @@ export const MobileNav: React.FC = () => {
               </Link>
             </div>
 
-            {/* Direct Call & Appearance footer */}
+            {/* Direct Call footer */}
             <div className="pt-2 flex items-center justify-between border-t border-white/10 text-xs">
               <a
                 href={siteConfig.contact.phoneLink}
@@ -211,7 +211,7 @@ export const MobileNav: React.FC = () => {
                 <PhoneCall className="w-4 h-4" />
                 <span>{siteConfig.contact.phoneFormatted}</span>
               </a>
-              <ThemeToggle showLabel />
+              <span className="text-white/40 text-[11px] font-mono">PostersCraft IDE</span>
             </div>
           </div>
         </div>

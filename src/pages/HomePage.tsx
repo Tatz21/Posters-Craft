@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { HeroSection } from '../components/hero/HeroSection';
 import { ServicesGrid } from '../components/sections/ServicesGrid';
 import { TechStackCarousel } from '../components/sections/TechStackCarousel';
@@ -20,17 +21,48 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
+const sectionVariants = {
+  hidden: { opacity: 0, y: 36 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
 export const HomePage: React.FC = () => {
   return (
-    <div className="space-y-0">
-      {/* 1. Hero Section */}
-      <HeroSection />
+    <div className="space-y-0 overflow-hidden">
+      {/* 1. Hero Section (Immediate Entrance) */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, ease: 'easeOut' }}
+      >
+        <HeroSection />
+      </motion.div>
 
-      {/* 2. Core Services Grid (Limited to top 6 on Home, with link to full index) */}
-      <ServicesGrid limit={6} showCategoryFilter={false} />
+      {/* 2. Core Services Grid */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+      >
+        <ServicesGrid limit={6} showCategoryFilter={false} />
+      </motion.div>
 
       {/* 3. Dedicated Studio Spotlight Banner */}
-      <section className="py-16 bg-[#0E0E0E] border-b border-white/10">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+        className="py-16 bg-[#0E0E0E] border-b border-white/10"
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-white/10 bg-[#141414] p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl text-center lg:text-left">
@@ -72,26 +104,60 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* 4. Tech Stack Architecture Carousel */}
-      <TechStackCarousel />
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+      >
+        <TechStackCarousel />
+      </motion.div>
 
       {/* 5. Portfolio Deployments */}
-      <PortfolioSection limit={6} showSearch={false} />
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+      >
+        <PortfolioSection limit={6} showSearch={false} />
+      </motion.div>
 
       {/* 6. Clients Network & Verified Case Outcomes */}
-      <ClientsMarquee />
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+      >
+        <ClientsMarquee />
+      </motion.div>
 
       {/* 7. Interactive Project Brief Builder Section */}
-      <section className="py-20 sm:py-28 bg-[#0A0A0A] border-b border-white/10">
+      <motion.section
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+        className="py-20 sm:py-28 bg-[#0A0A0A] border-b border-white/10"
+      >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <ProjectBriefForm />
         </div>
-      </section>
+      </motion.section>
 
       {/* 8. Call To Action Footer Banner */}
-      <CTASection />
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+      >
+        <CTASection />
+      </motion.div>
     </div>
   );
 };

@@ -138,7 +138,7 @@ export function auditRouteConfig(route: string, config?: RouteSeoConfig): RouteA
  * headings, canonicals, and structured data, logging missing fields to console.
  */
 export function runSeoAudit(verbose: boolean = true): SeoAuditReport {
-  const routesToCheck = Object.values(ROUTES);
+  const routesToCheck = Array.from(new Set(Object.values(ROUTES)));
   const results: Record<string, RouteAuditResult> = {};
   let totalErrors = 0;
   let totalWarnings = 0;
@@ -157,22 +157,22 @@ export function runSeoAudit(verbose: boolean = true): SeoAuditReport {
     // Track fields for cross-route duplicate verification
     if (config?.title) {
       const existing = titleMap.get(config.title) || [];
-      existing.push(route);
+      if (!existing.includes(route)) existing.push(route);
       titleMap.set(config.title, existing);
     }
     if (config?.metaDescription) {
       const existing = descMap.get(config.metaDescription) || [];
-      existing.push(route);
+      if (!existing.includes(route)) existing.push(route);
       descMap.set(config.metaDescription, existing);
     }
     if (config?.h1) {
       const existing = h1Map.get(config.h1) || [];
-      existing.push(route);
+      if (!existing.includes(route)) existing.push(route);
       h1Map.set(config.h1, existing);
     }
     if (config?.canonical) {
       const existing = canonMap.get(config.canonical) || [];
-      existing.push(route);
+      if (!existing.includes(route)) existing.push(route);
       canonMap.set(config.canonical, existing);
     }
 
@@ -184,13 +184,14 @@ export function runSeoAudit(verbose: boolean = true): SeoAuditReport {
 
   const checkDuplicates = (map: Map<string, string[]>, fieldName: string) => {
     map.forEach((routes, val) => {
-      if (routes.length > 1) {
-        duplicateIssues.push({ field: fieldName, value: val, routes });
-        routes.forEach((r) => {
+      const uniqueRoutes = Array.from(new Set(routes));
+      if (uniqueRoutes.length > 1) {
+        duplicateIssues.push({ field: fieldName, value: val, routes: uniqueRoutes });
+        uniqueRoutes.forEach((r) => {
           results[r].issues.push({
             type: 'error',
             field: fieldName,
-            message: `Duplicate ${fieldName} detected: shared between [${routes.join(', ')}]`,
+            message: `Duplicate ${fieldName} detected: shared between [${uniqueRoutes.join(', ')}]`,
           });
           results[r].passed = false;
         });

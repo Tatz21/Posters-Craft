@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ClientsMarquee } from '../components/sections/ClientsMarquee';
 import { clientsData } from '../content/clients';
 import { CTASection } from '../components/sections/CTASection';
@@ -24,16 +25,46 @@ export const ClientsPage: React.FC = () => {
       {/* Interactive Showcase */}
       <ClientsMarquee />
 
-      {/* Full Testimonial Cards Grid */}
+      {/* Full Testimonial Cards Grid with Reveal-On-Scroll Animations */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F0] mb-8">
           All Client <span className="font-serif italic text-white">Reviews</span>
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-60px' }}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.08,
+                delayChildren: 0.05,
+              },
+            },
+          }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {clientsData.map((client, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="p-7 rounded-3xl bg-[#141414] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all"
+              variants={{
+                hidden: { opacity: 0, y: 26, scale: 0.98 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  transition: {
+                    type: 'spring',
+                    stiffness: 280,
+                    damping: 24,
+                  },
+                },
+              }}
+              className="interactive-card p-7 rounded-3xl bg-[#141414] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              data-cursor="view"
+              data-cursor-label="REVIEW"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
@@ -83,9 +114,9 @@ export const ClientsPage: React.FC = () => {
                   </div>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </section>
 
       {/* Bottom CTA */}

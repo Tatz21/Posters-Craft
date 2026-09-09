@@ -1,0 +1,73 @@
+import React, { useEffect, useState } from 'react';
+import { motion, useSpring, useMotionValue } from 'framer-motion';
+
+export const ScrollProgressBar: React.FC = () => {
+  const scrollProgress = useMotionValue(0);
+  const scaleX = useSpring(scrollProgress, {
+    stiffness: 400,
+    damping: 38,
+    restDelta: 0.001,
+  });
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const mainEl = document.querySelector('main');
+      let progress = 0;
+
+      if (mainEl && mainEl.scrollHeight > mainEl.clientHeight) {
+        const maxScroll = mainEl.scrollHeight - mainEl.clientHeight;
+        if (maxScroll > 0) {
+          progress = mainEl.scrollTop / maxScroll;
+        }
+      }
+
+      const windowMax = document.documentElement.scrollHeight - window.innerHeight;
+      if (windowMax > 0) {
+        const windowProgress = window.scrollY / windowMax;
+        progress = Math.max(progress, windowProgress);
+      }
+
+      const clamped = Math.min(1, Math.max(0, progress));
+      scrollProgress.set(clamped);
+      setIsVisible(clamped > 0.005);
+    };
+
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+      mainEl.addEventListener('scroll', updateProgress, { passive: true });
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+
+    // Initial check
+    updateProgress();
+
+    return () => {
+      if (mainEl) {
+        mainEl.removeEventListener('scroll', updateProgress);
+      }
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, [scrollProgress]);
+
+  return (
+    <div
+      className="fixed top-0 left-0 right-0 z-50 h-[3px] pointer-events-none bg-transparent"
+      aria-hidden="true"
+    >
+      <motion.div
+        className="h-full bg-gradient-to-r from-[#F27D26] via-[#ff914d] to-[#F27D26] shadow-[0_0_10px_rgba(242,125,38,0.8)]"
+        style={{
+          scaleX,
+          transformOrigin: '0%',
+          opacity: isVisible ? 1 : 0,
+        }}
+        transition={{ opacity: { duration: 0.2 } }}
+      />
+    </div>
+  );
+};
+
+export default ScrollProgressBar;

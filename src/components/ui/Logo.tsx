@@ -9,45 +9,59 @@ interface LogoProps {
 export const Logo: React.FC<LogoProps> = ({ className = '', size = 'md', showText = true }) => {
   const [imgError, setImgError] = useState(false);
 
-  const dimMap = {
-    sm: 'w-9 h-9 sm:w-10 sm:h-10',
-    md: 'w-13 h-13 sm:w-16 sm:h-16',
-    lg: 'w-16 h-16 sm:w-20 sm:h-20',
-    xl: 'w-20 h-20 sm:w-24 sm:h-24',
+  // Dimension scaling for crisp emblem badge
+  const badgeDims = {
+    sm: 'w-11 h-7 sm:w-12 sm:h-7.5 px-1.5 py-0.5 rounded-lg',
+    md: 'w-14 h-9 sm:w-16 sm:h-10 px-2 py-1 rounded-xl',
+    lg: 'w-18 h-11 sm:w-20 sm:h-12 px-2.5 py-1 rounded-xl',
+    xl: 'w-24 h-14 sm:w-28 sm:h-16 px-3 py-1.5 rounded-2xl',
+  };
+
+  const textSizes = {
+    sm: 'text-lg sm:text-xl',
+    md: 'text-xl sm:text-2xl',
+    lg: 'text-2xl sm:text-3xl',
+    xl: 'text-3xl sm:text-4xl',
   };
 
   return (
-    <div className={`flex items-center gap-3.5 sm:gap-4 ${className}`}>
-      {/* Visual Logo Mark with Glow */}
+    <div className={`flex items-center gap-3 sm:gap-3.5 ${className}`}>
+      {/* Visual Logo Emblem Mark */}
       <div
-        className={`${dimMap[size]} relative flex items-center justify-center rounded-2xl bg-gradient-to-br from-white/10 via-[#181818] to-black border border-white/20 overflow-hidden shadow-xl group-hover:scale-105 group-hover:border-[#F27D26]/60 transition-all duration-300 flex-shrink-0`}
+        className={`${badgeDims[size]} relative flex items-center justify-center bg-gradient-to-br from-white/10 via-[#181818] to-black border border-white/20 overflow-hidden shadow-lg group-hover:scale-105 group-hover:border-[#F27D26]/70 transition-all duration-300 flex-shrink-0`}
       >
-        {/* Ambient Backlight */}
-        <div className="absolute inset-0 bg-[#F27D26]/10 opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-300" />
+        {/* Ambient Backlight Glow on Hover */}
+        <div className="absolute inset-0 bg-[#F27D26]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
         {!imgError ? (
           <img
-            src="/assets/logo.png"
-            alt="PostersCraft Logo"
-            className="w-full h-full object-contain p-1.5 drop-shadow-[0_2px_8px_rgba(242,125,38,0.35)] transition-transform duration-300 group-hover:scale-110"
+            src="/assets/logo-mark.png"
+            alt="PostersCraft Logo Mark"
+            className="w-full h-full object-contain relative z-10 select-none transition-transform duration-300 group-hover:scale-105"
+            style={{
+              imageRendering: '-webkit-optimize-contrast',
+            }}
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#1E1E1E] to-[#0A0A0A] p-2">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 border-2 border-white/90 rotate-45 flex items-center justify-center transition-transform group-hover:rotate-90 duration-300">
-              <div className="w-2 h-2 bg-[#F27D26] rounded-sm shadow-[0_0_8px_#F27D26]" />
+          <div className="w-full h-full flex items-center justify-center">
+            <div className="w-4 h-4 border-2 border-white/90 rotate-45 flex items-center justify-center">
+              <div className="w-1.5 h-1.5 bg-[#F27D26] rounded-sm" />
             </div>
           </div>
         )}
       </div>
 
-      {/* Brand Typographic Identity */}
+      {/* Brand Typographic Identity with Light/Dark Contrast */}
       {showText && (
-        <div className="flex flex-col justify-center">
-          <span className="text-xl sm:text-2xl font-black tracking-tight text-[#F5F5F0] flex items-center gap-1 font-sans leading-none">
-            Posters<span className="text-[#F27D26]">Craft</span>
+        <div className="flex flex-col justify-center select-none">
+          <span
+            className={`${textSizes[size]} font-black tracking-tight text-[#F5F5F0] flex items-center gap-0.5 font-sans leading-none`}
+          >
+            <span>Posters</span>
+            <span className="text-[#F27D26]">Craft</span>
           </span>
-          <span className="text-[10px] sm:text-[11px] font-mono text-white/55 uppercase tracking-[0.25em] mt-1 hidden sm:inline-block">
+          <span className="text-[9px] sm:text-[10px] font-mono text-white/60 uppercase tracking-[0.22em] mt-1 hidden sm:inline-block">
             Studio &amp; Tech Lab
           </span>
         </div>
@@ -57,3 +71,4 @@ export const Logo: React.FC<LogoProps> = ({ className = '', size = 'md', showTex
 };
 
 export default Logo;
+

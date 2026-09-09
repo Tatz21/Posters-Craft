@@ -2,13 +2,24 @@ import React, { useState } from 'react';
 import { blogPostsData } from '../content/blog';
 import { BlogPost } from '../types';
 import { CTASection } from '../components/sections/CTASection';
+import { BlogListSkeleton } from '../components/ui/Skeleton';
 import { Calendar, Clock, Tag, ArrowRight, User, BookOpen } from 'lucide-react';
 
 export const BlogPage: React.FC = () => {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [isFiltering, setIsFiltering] = useState<boolean>(false);
 
   const categories = ['All', 'Engineering', 'Marketing', 'Video Production'];
+
+  const handleCategorySelect = (cat: string) => {
+    if (cat === selectedCategory) return;
+    setIsFiltering(true);
+    setSelectedCategory(cat);
+    setTimeout(() => {
+      setIsFiltering(false);
+    }, 220);
+  };
 
   const filteredPosts = blogPostsData.filter((post) => {
     if (selectedCategory === 'All') return true;
@@ -38,7 +49,7 @@ export const BlogPage: React.FC = () => {
             <button
               key={cat}
               type="button"
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => handleCategorySelect(cat)}
               className={`px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
                 selectedCategory === cat
                   ? 'bg-[#E4E3E0] text-black shadow-md'
@@ -53,7 +64,10 @@ export const BlogPage: React.FC = () => {
 
       {/* Blog Cards Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {isFiltering ? (
+          <BlogListSkeleton />
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredPosts.map((post) => (
             <article
               key={post.id}
@@ -107,6 +121,7 @@ export const BlogPage: React.FC = () => {
             </article>
           ))}
         </div>
+        )}
       </section>
 
       {/* Article Reader Modal */}

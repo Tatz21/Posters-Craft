@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { siteConfig } from '../../config/site';
+import { useToast } from '../ui/Toast';
 import {
   Send,
   CheckCircle2,
@@ -23,6 +24,7 @@ export const ProjectBriefForm: React.FC<{ defaultService?: string }> = ({
   const [notes, setNotes] = useState<string>('');
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isCopied, setIsCopied] = useState<boolean>(false);
+  const { toast } = useToast();
 
   const availableServices = [
     'Web Development',
@@ -48,6 +50,17 @@ export const ProjectBriefForm: React.FC<{ defaultService?: string }> = ({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitted(true);
+
+    toast({
+      type: 'success',
+      title: 'Project Brief Dispatched!',
+      description: `Thank you, ${fullName || 'Client'}. We've received your requirements for ${selectedService}. Our engineering lead will review and respond within 4 hours.`,
+      duration: 7000,
+      action: {
+        label: 'WhatsApp Quick Chat',
+        href: `https://wa.me/918981104129?text=${generateWhatsAppMessage()}`,
+      },
+    });
   };
 
   const generateWhatsAppMessage = () => {
@@ -75,6 +88,12 @@ Notes: ${notes}`;
 
     navigator.clipboard.writeText(text);
     setIsCopied(true);
+    toast({
+      type: 'info',
+      title: 'Copied to Clipboard',
+      description: 'Project brief formatted and ready to paste into chat or email.',
+      duration: 3500,
+    });
     setTimeout(() => setIsCopied(false), 2500);
   };
 

@@ -9,6 +9,9 @@ import { MobileNav } from './MobileNav';
 import { FloatingActions } from './FloatingActions';
 import { Breadcrumbs } from '../breadcrumbs/Breadcrumbs';
 import { generateLocalBusinessSchema } from '../../lib/schema';
+import { ScrollProgressBar } from '../ui/ScrollProgressBar';
+import { CustomCursor } from '../ui/CustomCursor';
+import { SeoMetadataInspector } from '../seo/SeoMetadataInspector';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -18,6 +21,7 @@ interface LayoutProps {
 export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
   const { currentPath } = useRouter();
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+  const [isSeoInspectorOpen, setIsSeoInspectorOpen] = useState<boolean>(false);
 
   // Synchronize SEO & Schema for current route
   const currentSeo = useSeo(currentPath);
@@ -37,12 +41,20 @@ export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Keyboard shortcut (Ctrl+B / Cmd+B) to toggle IDE explorer sidebar
+  // Keyboard shortcuts:
+  // - Ctrl+B / Cmd+B: toggle explorer sidebar
+  // - Ctrl+Shift+S / Alt+S: toggle SEO metadata manager
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
         e.preventDefault();
         setIsSidebarOpen((prev) => !prev);
+      } else if (
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 's') ||
+        (e.altKey && e.key.toLowerCase() === 's')
+      ) {
+        e.preventDefault();
+        setIsSeoInspectorOpen((prev) => !prev);
       }
     };
 
@@ -50,8 +62,21 @@ export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Custom event listener so any button can open the SEO Inspector
+  useEffect(() => {
+    const handleOpenSeo = () => setIsSeoInspectorOpen(true);
+    window.addEventListener('open-seo-inspector', handleOpenSeo);
+    return () => window.removeEventListener('open-seo-inspector', handleOpenSeo);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#0A0A0A] text-[#F5F5F0] font-sans selection:bg-[#F27D26]/30 selection:text-[#F5F5F0] transition-colors">
+      {/* Viewport Top Horizontal Scroll Progress Bar */}
+      <ScrollProgressBar />
+
+      {/* Studio Minimalist Cursor Tracking Effect (Desktop / Mouse) */}
+      <CustomCursor />
+
       {/* Consistent LocalBusiness Schema across all site pages */}
       <script
         type="application/ld+json"
@@ -64,15 +89,6 @@ export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
           ),
         }}
       />
-
-      {/* Route-Specific Schema (Articles, Services, Breadcrumbs) */}
-      {currentSeo?.schema && (
-        <script
-          type="application/ld+json"
-          id="posterscraft-route-schema"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(currentSeo.schema) }}
-        />
-      )}
 
       {/* Primary Top Header */}
       <Header
@@ -104,14 +120,20 @@ export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
         </main>
       </div>
 
-      {/* Status Bar */}
-      <StatusBar />
+      {/* Status Bar with SEO Manager trigger */}
+      <StatusBar onOpenSeoInspector={() => setIsSeoInspectorOpen(true)} />
 
       {/* Mobile Bottom Navigation */}
       <MobileNav />
 
       {/* Floating Call & WhatsApp Buttons */}
       <FloatingActions />
+
+      {/* Centralized SEO Metadata Manager & SERP Inspector Drawer */}
+      <SeoMetadataInspector
+        isOpen={isSeoInspectorOpen}
+        onClose={() => setIsSeoInspectorOpen(false)}
+      />
     </div>
   );
 };

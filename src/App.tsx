@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { RouterProvider, useRouter } from './lib/router';
 import { ThemeProvider } from './lib/theme';
+import { ToastProvider } from './components/ui/Toast';
 import { runSeoAudit } from './lib/seo-audit';
 import { Layout } from './components/layout/Layout';
 import { ROUTES } from './lib/links';
@@ -69,7 +70,6 @@ const AppContent: React.FC = () => {
         return <ServiceDetailPage slug="mobile-app-development" />;
       case ROUTES.SEO_MARKETING:
         return <ServiceDetailPage slug="seo-marketing" />;
-      case ROUTES.CREATIVE_PROD:
       case ROUTES.CREATIVE_PRODUCTION:
         return <ServiceDetailPage slug="creative-production" />;
       case ROUTES.VIDEO_EDITING:
@@ -77,11 +77,9 @@ const AppContent: React.FC = () => {
       case ROUTES.AD_CREATIVES:
         return <ServiceDetailPage slug="ad-creatives" />;
       case ROUTES.BRANDING:
-      case ROUTES.BRAND_IDENTITY:
         return <ServiceDetailPage slug="branding" />;
       case ROUTES.SOCIAL_CAMPAIGNS:
         return <ServiceDetailPage slug="social-campaigns" />;
-      case ROUTES.EVENT_MGMT:
       case ROUTES.EVENT_MANAGEMENT:
         return <ServiceDetailPage slug="event-management" />;
       case ROUTES.STUDIO_BOOKING:
@@ -139,7 +137,9 @@ export default function App() {
   return (
     <ThemeProvider>
       <RouterProvider>
-        <AppContent />
+        <ToastProvider>
+          <AppContent />
+        </ToastProvider>
       </RouterProvider>
     </ThemeProvider>
   );

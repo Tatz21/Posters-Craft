@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { servicesData, getServiceBySlug } from '../content/services';
 import { ProjectBriefForm } from '../components/sections/ProjectBriefForm';
 import { CTASection } from '../components/sections/CTASection';
+import { ServiceDetailSkeleton } from '../components/ui/Skeleton';
 import { Link, useRouter } from '../lib/router';
 import { getServiceRoute, ROUTES } from '../lib/links';
 import {
@@ -13,6 +14,7 @@ import {
   ShieldCheck,
   ChevronRight,
   Code2,
+  Search,
 } from 'lucide-react';
 
 interface ServiceDetailPageProps {
@@ -29,11 +31,25 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug: prop
     : cleanPath.split('/')[0];
   const derivedSlug = propSlug || pathSlug;
   const service = getServiceBySlug(derivedSlug) || servicesData[0];
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    // Elegant micro-transition skeleton when service changes
+    setIsLoading(true);
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 280);
+    return () => clearTimeout(timer);
+  }, [derivedSlug]);
 
   // Related services
   const relatedServices = servicesData
     .filter((s) => s.slug !== service.slug)
     .slice(0, 3);
+
+  if (isLoading) {
+    return <ServiceDetailSkeleton />;
+  }
 
   return (
     <div className="py-12 space-y-20">
@@ -98,13 +114,24 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug: prop
                 </div>
               )}
 
-              <div className="pt-2 border-t border-white/10">
+              <div className="pt-2 border-t border-white/10 space-y-2">
                 <a
                   href="#brief-form"
                   className="w-full py-3 px-4 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-widest text-center block shadow-md transition-all"
                 >
                   Configure Project Brief ↓
                 </a>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    window.dispatchEvent(new CustomEvent('open-seo-inspector'));
+                  }}
+                  className="w-full py-2 px-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white font-mono text-[11px] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                >
+                  <Search className="w-3.5 h-3.5 text-[#F27D26]" />
+                  <span>Inspect Service SEO &amp; Schema</span>
+                </button>
               </div>
             </div>
           </div>

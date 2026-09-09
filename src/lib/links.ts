@@ -14,20 +14,24 @@ export const ROUTES = {
   TERMS: '/terms',
   REFUND: '/refund-policy',
   
-  // Dedicated Service Routes
+  // Dedicated Service Routes (10 Distinct Core Services)
   WEB_DEV: '/web-development',
   MOBILE_DEV: '/mobile-app-development',
   SEO_MARKETING: '/seo-marketing',
-  CREATIVE_PROD: '/creative-production',
   CREATIVE_PRODUCTION: '/creative-production',
   VIDEO_EDITING: '/video-editing',
   AD_CREATIVES: '/ad-creatives',
   BRANDING: '/branding',
-  BRAND_IDENTITY: '/branding',
   SOCIAL_CAMPAIGNS: '/social-campaigns',
-  EVENT_MGMT: '/event-management',
   EVENT_MANAGEMENT: '/event-management',
   STUDIO_BOOKING: '/studio-booking',
+} as const;
+
+// Backwards-compatible route key aliases
+export const ROUTE_ALIASES = {
+  CREATIVE_PROD: ROUTES.CREATIVE_PRODUCTION,
+  BRAND_IDENTITY: ROUTES.BRANDING,
+  EVENT_MGMT: ROUTES.EVENT_MANAGEMENT,
 } as const;
 
 export type RouteKey = keyof typeof ROUTES;

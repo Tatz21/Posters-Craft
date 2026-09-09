@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -36,7 +36,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Dynamic LocalBusiness JSON-LD injected via Layout.tsx / src/lib/schema.ts -->
+    <!-- Pure Dark IDE Experience -->
+    <script>
+      (function() {
+        try {
+          localStorage.removeItem('posterscraft_theme');
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        } catch(e) {}
+      })();
+    </script>
   </head>
   <body class="min-h-screen bg-[#0A0A0A] text-[#F5F5F0] antialiased selection:bg-[#F27D26]/30 selection:text-[#F5F5F0] overflow-x-hidden">
     <div id="root"></div>
