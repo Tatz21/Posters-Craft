@@ -1,18 +1,38 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { faqsData } from '../content/faqs';
 import { CTASection } from '../components/sections/CTASection';
-import { Search, ChevronDown, ChevronUp, HelpCircle, Sparkles } from 'lucide-react';
+import { FaqAccordion } from '../components/faq/FaqAccordion';
+import { Search, HelpCircle, X, Sparkles, MessageCircleQuestion } from 'lucide-react';
 
 export const FaqPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [openFaqId, setOpenFaqId] = useState<string | null>(faqsData[0]?.id || null);
+  const [defaultOpenId, setDefaultOpenId] = useState<string | null>(null);
 
   const categories = ['All', 'General', 'Studio', 'Technical', 'Process', 'Pricing'];
 
-  const toggleFaq = (id: string) => {
-    setOpenFaqId((prev) => (prev === id ? null : id));
-  };
+  // Check URL hash on mount to see if user deep-linked to a question (e.g. #faq-payment-milestones)
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const hashId = window.location.hash.replace(/^#faq-/, '').replace(/^#/, '');
+      const matched = faqsData.find((f) => f.id === hashId);
+      if (matched) {
+        setDefaultOpenId(matched.id);
+        if (matched.category) {
+          setSelectedCategory('All');
+        }
+        // Smooth scroll to the target element
+        setTimeout(() => {
+          const el = document.getElementById(`faq-${matched.id}`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 300);
+      }
+    } else {
+      setDefaultOpenId(faqsData[0]?.id || null);
+    }
+  }, []);
 
   const filteredFaqs = faqsData.filter((item) => {
     const matchesCategory =
@@ -23,19 +43,27 @@ export const FaqPage: React.FC = () => {
     return matchesCategory && matchesSearch;
   });
 
+  const getCategoryCount = (cat: string) => {
+    if (cat === 'All') return faqsData.length;
+    return faqsData.filter((f) => f.category === cat).length;
+  };
+
   return (
-    <div className="py-12 space-y-20">
-      {/* Header */}
+    <div className="py-12 space-y-16">
+      {/* Page Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-        <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-4">
-          Knowledge Base
-        </p>
+        <div className="flex items-center justify-center sm:justify-start gap-2 mb-4">
+          <MessageCircleQuestion className="w-4 h-4 text-[#F27D26]" />
+          <p className="text-[#F27D26] text-xs font-mono font-bold uppercase tracking-[0.25em]">
+            Studio Knowledge Base
+          </p>
+        </div>
         <h1 className="text-3xl sm:text-6xl font-light text-[#F5F5F0] tracking-tight">
           Frequently Asked <span className="font-serif italic text-white">Questions</span>
         </h1>
         <p className="mt-4 text-base sm:text-lg text-white/60 max-w-3xl leading-relaxed">
           Everything you need to know about PostersCraft services, intellectual property ownership,
-          studio bookings at Baguiati, payment milestones, and turnarounds.
+          studio bookings at Baguiati, transparent payment milestones, and turnarounds.
         </p>
       </section>
 
@@ -44,20 +72,34 @@ export const FaqPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Category Tabs */}
           <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 scrollbar-hide">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
-                  selectedCategory === cat
-                    ? 'bg-[#E4E3E0] text-black shadow-md'
-                    : 'bg-[#141414] text-white/60 hover:text-white hover:bg-[#1A1A1A] border border-white/10'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+            {categories.map((cat) => {
+              const count = getCategoryCount(cat);
+              const isSelected = selectedCategory === cat;
+
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#E4E3E0] text-black shadow-md'
+                      : 'bg-[#141414] text-white/60 hover:text-white hover:bg-[#1A1A1A] border border-white/10'
+                  }`}
+                >
+                  <span>{cat}</span>
+                  <span
+                    className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full ${
+                      isSelected
+                        ? 'bg-black/15 text-black font-extrabold'
+                        : 'bg-white/10 text-white/40'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Search Box */}
@@ -67,63 +109,51 @@ export const FaqPage: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search questions..."
-              className="w-full pl-10 pr-4 py-2.5 bg-[#141414] border border-white/10 focus:border-white/30 rounded-full text-xs text-[#F5F5F0] placeholder-white/40 focus:outline-none"
+              placeholder="Search questions or keywords..."
+              className="w-full pl-10 pr-9 py-2.5 bg-[#141414] border border-white/10 focus:border-[#F27D26]/50 rounded-full text-xs text-[#F5F5F0] placeholder-white/40 focus:outline-none transition-colors"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-0.5"
+                title="Clear search"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* FAQs Accordion */}
-        <div className="space-y-3 pt-2">
+        {/* Smooth Animated FAQ Accordion */}
+        <div className="pt-2">
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-12 bg-[#141414] rounded-3xl border border-white/10">
-              <p className="text-white/40 text-xs font-mono">No matching questions found.</p>
+            <div className="text-center py-16 px-6 bg-[#141414] rounded-3xl border border-white/10 space-y-3">
+              <HelpCircle className="w-8 h-8 text-white/30 mx-auto" />
+              <h3 className="text-sm font-semibold text-white/80">No matching questions found</h3>
+              <p className="text-white/40 text-xs max-w-sm mx-auto">
+                We couldn&apos;t find any questions matching &ldquo;{searchQuery}&rdquo;. Try another term or
+                contact our studio team directly.
+              </p>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedCategory('All');
                   setSearchQuery('');
                 }}
-                className="mt-2 text-[#F27D26] text-xs hover:underline font-mono"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-wider transition-all shadow cursor-pointer mt-2"
               >
-                Reset Search
+                Reset Search Filters
               </button>
             </div>
           ) : (
-            filteredFaqs.map((faq) => {
-              const isOpen = openFaqId === faq.id;
-
-              return (
-                <div
-                  key={faq.id}
-                  className="rounded-2xl bg-[#141414] border border-white/10 transition-colors overflow-hidden"
-                >
-                  <button
-                    type="button"
-                    onClick={() => toggleFaq(faq.id)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-white/5"
-                  >
-                    <span className="font-semibold text-[#F5F5F0] text-sm sm:text-base flex items-center gap-3">
-                      <span className="text-[#F27D26] font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#1F1F1F] border border-white/5">
-                        {faq.category}
-                      </span>
-                      <span>{faq.question}</span>
-                    </span>
-                    {isOpen ? (
-                      <ChevronUp className="w-4 h-4 text-[#F27D26] flex-shrink-0" />
-                    ) : (
-                      <ChevronDown className="w-4 h-4 text-white/40 flex-shrink-0" />
-                    )}
-                  </button>
-
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-2 text-xs sm:text-sm text-white/70 leading-relaxed border-t border-white/10 bg-[#0A0A0A]">
-                      {faq.answer}
-                    </div>
-                  )}
-                </div>
-              );
-            })
+            <FaqAccordion
+              items={filteredFaqs}
+              searchQuery={searchQuery}
+              defaultOpenId={defaultOpenId || filteredFaqs[0]?.id}
+              allowMultiple={false}
+              showControls={true}
+            />
           )}
         </div>
       </section>

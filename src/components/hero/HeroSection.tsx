@@ -1,4 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValue,
+  useReducedMotion,
+} from 'framer-motion';
 import { Link } from '../../lib/router';
 import { ROUTES } from '../../lib/links';
 import { siteConfig } from '../../config/site';
@@ -17,15 +25,222 @@ import {
 
 export const HeroSection: React.FC = () => {
   const [activeDevice, setActiveDevice] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
+  const containerRef = useRef<HTMLElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  // ---------------------------------------------------------------------------
+  // Parallax Scroll Tracking: Measures vertical scroll progress over the hero
+  // ---------------------------------------------------------------------------
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // ---------------------------------------------------------------------------
+  // Pointer Parallax Tracking: Normalized coordinates (-1 to 1) for desktop hover
+  // ---------------------------------------------------------------------------
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  // Smooth springs for fluid, physics-based mouse tracking
+  const springConfig = { damping: 28, stiffness: 120 };
+  const smoothMouseX = useSpring(mouseX, springConfig);
+  const smoothMouseY = useSpring(mouseY, springConfig);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (shouldReduceMotion) return;
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  // ---------------------------------------------------------------------------
+  // Multi-tier Parallax Transforms
+  // ---------------------------------------------------------------------------
+  // Layer 1: Background Grid (moves gently with scroll and mouse)
+  const gridScrollY = useTransform(scrollYProgress, [0, 1], ['0%', '16%']);
+  const gridMouseX = useTransform(smoothMouseX, [-1, 1], ['-14px', '14px']);
+  const gridMouseY = useTransform(smoothMouseY, [-1, 1], ['-10px', '10px']);
+
+  // Layer 2: Primary Amber Glowing Atmospheric Orb (#F27D26)
+  const primaryGlowScrollY = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const primaryGlowScale = useTransform(scrollYProgress, [0, 1], [1, 1.25]);
+  const primaryGlowMouseX = useTransform(smoothMouseX, [-1, 1], [-45, 45]);
+  const primaryGlowMouseY = useTransform(smoothMouseY, [-1, 1], [-35, 35]);
+
+  // Layer 3: Secondary Cool Ambient Glow (Upper Right - counter movement)
+  const secondaryGlowScrollY = useTransform(scrollYProgress, [0, 1], [0, -110]);
+  const secondaryGlowMouseX = useTransform(smoothMouseX, [-1, 1], [40, -40]);
+  const secondaryGlowMouseY = useTransform(smoothMouseY, [-1, 1], [30, -30]);
+
+  // Layer 4: Tertiary Warm Accent Flare (Lower Left)
+  const tertiaryGlowScrollY = useTransform(scrollYProgress, [0, 1], [0, 95]);
+  const tertiaryGlowMouseX = useTransform(smoothMouseX, [-1, 1], [-25, 25]);
+  const tertiaryGlowMouseY = useTransform(smoothMouseY, [-1, 1], [-20, 20]);
+
+  // Layer 5: Precision Studio Crosshairs & Coordinates (Top Left)
+  const floatReticle1Y = useTransform(scrollYProgress, [0, 1], [0, -140]);
+  const floatReticle1MouseX = useTransform(smoothMouseX, [-1, 1], [30, -30]);
+  const floatReticle1MouseY = useTransform(smoothMouseY, [-1, 1], [20, -20]);
+
+  // Layer 6: Floating Wireframe Aperture Concentric Rings (Top Right)
+  const floatRingsY = useTransform(scrollYProgress, [0, 1], [0, 130]);
+  const floatRingsMouseX = useTransform(smoothMouseX, [-1, 1], [-30, 30]);
+  const floatRingsMouseY = useTransform(smoothMouseY, [-1, 1], [-22, 22]);
+  const floatRingsRotate = useTransform(scrollYProgress, [0, 1], [0, 45]);
+
+  // Layer 7: Floating Studio Telemetry Badge (Bottom Left)
+  const floatBadgeY = useTransform(scrollYProgress, [0, 1], [0, -85]);
+  const floatBadgeMouseX = useTransform(smoothMouseX, [-1, 1], [22, -22]);
+  const floatBadgeMouseY = useTransform(smoothMouseY, [-1, 1], [16, -16]);
+
+  // Layer 8: Floating Atmospheric Depth Particles
+  const particle1Y = useTransform(scrollYProgress, [0, 1], [0, -190]);
+  const particle2Y = useTransform(scrollYProgress, [0, 1], [0, 160]);
+  const particle3Y = useTransform(scrollYProgress, [0, 1], [0, -110]);
+  const particleMouseX = useTransform(smoothMouseX, [-1, 1], [35, -35]);
+  const particleMouseY = useTransform(smoothMouseY, [-1, 1], [25, -25]);
 
   return (
-    <section className="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-white/10 bg-[#0A0A0A]">
-      {/* Background Subtle Grid & Elegant Ambient Glow */}
-      <div className="hero-grid-pattern absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#F27D26]/10 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute top-40 right-10 w-[450px] h-[300px] bg-white/5 blur-[120px] rounded-full pointer-events-none" />
+    <section
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-white/10 bg-[#0A0A0A]"
+    >
+      {/* ========================================================================= */}
+      {/* MOTION-BASED PARALLAX BACKGROUND LAYER                                    */}
+      {/* Multi-tier depth: Grid, Radiant Orbs, Wireframe Rings, Precision Crosshairs */}
+      {/* ========================================================================= */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none z-0">
+        {/* Layer 1: Parallax Tech Grid */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : gridScrollY,
+            x: shouldReduceMotion ? 0 : gridMouseX,
+            marginTop: shouldReduceMotion ? 0 : gridMouseY,
+          }}
+          className="hero-grid-pattern absolute -inset-x-12 -inset-y-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_15%,#000_65%,transparent_100%)] opacity-85"
+        />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Layer 2: Primary Amber Glowing Atmospheric Orb (#F27D26) */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : primaryGlowScrollY,
+            x: shouldReduceMotion ? 0 : primaryGlowMouseX,
+            marginTop: shouldReduceMotion ? 0 : primaryGlowMouseY,
+            scale: shouldReduceMotion ? 1 : primaryGlowScale,
+          }}
+          className="absolute -top-16 left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] h-[380px] bg-[#F27D26]/12 blur-[150px] rounded-full"
+        />
+
+        {/* Layer 3: Secondary Cool Ambient Glow (Upper Right - counter-motion) */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : secondaryGlowScrollY,
+            x: shouldReduceMotion ? 0 : secondaryGlowMouseX,
+            marginTop: shouldReduceMotion ? 0 : secondaryGlowMouseY,
+          }}
+          className="absolute top-28 -right-24 w-[480px] h-[340px] bg-white/[0.04] blur-[130px] rounded-full"
+        />
+
+        {/* Layer 4: Tertiary Warm Accent Flare (Lower Left) */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : tertiaryGlowScrollY,
+            x: shouldReduceMotion ? 0 : tertiaryGlowMouseX,
+            marginTop: shouldReduceMotion ? 0 : tertiaryGlowMouseY,
+          }}
+          className="absolute bottom-10 -left-20 w-[420px] h-[280px] bg-[#F27D26]/[0.06] blur-[120px] rounded-full"
+        />
+
+        {/* Layer 5: Precision Studio Crosshairs & Coordinates (Top Left) */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : floatReticle1Y,
+            x: shouldReduceMotion ? 0 : floatReticle1MouseX,
+            marginTop: shouldReduceMotion ? 0 : floatReticle1MouseY,
+          }}
+          className="absolute top-24 left-6 sm:left-14 hidden sm:flex items-center gap-2 font-mono text-[10px] text-white/25"
+        >
+          <span className="text-[#F27D26]/70 font-bold">+</span>
+          <span className="tracking-widest">GRID // 22.57°N, 88.36°E</span>
+        </motion.div>
+
+        {/* Layer 6: Floating Wireframe Aperture Concentric Rings (Top Right) */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : floatRingsY,
+            x: shouldReduceMotion ? 0 : floatRingsMouseX,
+            marginTop: shouldReduceMotion ? 0 : floatRingsMouseY,
+            rotate: shouldReduceMotion ? 0 : floatRingsRotate,
+          }}
+          className="absolute top-16 right-8 lg:right-28 hidden md:flex items-center justify-center opacity-30"
+        >
+          <div className="relative w-32 h-32 rounded-full border border-dashed border-white/15 flex items-center justify-center">
+            <div className="w-20 h-20 rounded-full border border-white/10 flex items-center justify-center">
+              <div className="w-2 h-2 rounded-full bg-[#F27D26]/80 animate-pulse" />
+            </div>
+            {/* Cardinal precision tick marks */}
+            <span className="absolute top-0 w-1.5 h-0.5 bg-white/30" />
+            <span className="absolute bottom-0 w-1.5 h-0.5 bg-white/30" />
+            <span className="absolute left-0 w-0.5 h-1.5 bg-white/30" />
+            <span className="absolute right-0 w-0.5 h-1.5 bg-white/30" />
+          </div>
+        </motion.div>
+
+        {/* Layer 7: Floating Studio Telemetry Badge (Bottom Left) */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : floatBadgeY,
+            x: shouldReduceMotion ? 0 : floatBadgeMouseX,
+            marginTop: shouldReduceMotion ? 0 : floatBadgeMouseY,
+          }}
+          className="absolute bottom-12 left-8 sm:left-20 hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.02] border border-white/[0.08] backdrop-blur-xs font-mono text-[10px] text-white/30"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/70 animate-pulse" />
+          <span className="tracking-wider">CORE_NODE // CCU_ONLINE</span>
+        </motion.div>
+
+        {/* Layer 8: Floating Atmospheric Depth Particles */}
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : particle1Y,
+            x: shouldReduceMotion ? 0 : particleMouseX,
+            marginTop: shouldReduceMotion ? 0 : particleMouseY,
+          }}
+          className="absolute top-1/3 left-1/4 w-1 h-1 rounded-full bg-[#F27D26]/70 blur-[0.5px]"
+        />
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : particle2Y,
+            x: shouldReduceMotion ? 0 : particleMouseX,
+            marginTop: shouldReduceMotion ? 0 : particleMouseY,
+          }}
+          className="absolute top-2/3 right-1/3 w-1.5 h-1.5 rounded-full bg-white/40 blur-[0.5px]"
+        />
+        <motion.div
+          style={{
+            y: shouldReduceMotion ? 0 : particle3Y,
+            x: shouldReduceMotion ? 0 : particleMouseX,
+            marginTop: shouldReduceMotion ? 0 : particleMouseY,
+          }}
+          className="absolute top-1/2 right-1/4 w-1 h-1 rounded-full bg-[#E4E3E0]/50 blur-[0.5px]"
+        />
+      </div>
+
+      {/* ========================================================================= */}
+      {/* FOREGROUND CONTENT LAYER (Crisp, High-Contrast, Fully Interactive)        */}
+      {/* ========================================================================= */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Eyebrow Tag */}
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 mb-6">
           <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] flex items-center gap-2">
@@ -43,16 +258,14 @@ export const HeroSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Column 1: Copy, H1 & Action Triggers */}
           <div className="lg:col-span-7 space-y-6 text-center sm:text-left">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tighter text-[#F5F5F0] leading-[1.05]">
-              We Engineer <br className="hidden sm:inline" />
-              <span className="font-serif italic font-normal text-white">Visual Identities</span> <br />
-              <span className="font-extrabold">&amp; High-Performance Web.</span>
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tighter text-[#F5F5F0] leading-[1.08]">
+              <span className="font-extrabold text-white">Web Development Agency in Kolkata</span> <br className="hidden sm:inline" />
+              <span className="text-white/80 font-normal">&amp; Full-Service </span>
+              <span className="font-serif italic font-normal text-[#F27D26]">Marketing Agency in Kolkata</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-white/65 leading-relaxed max-w-2xl font-normal">
-              PostersCraft is a creative technology and production studio in Kolkata. We blend
-              modern software engineering (React, Next.js, Flutter) with cinema-grade video editing,
-              high-converting paid media, and complete brand identity design.
+            <p className="text-sm sm:text-base text-white/75 leading-relaxed max-w-2xl font-normal">
+              PostersCraft is a premier <strong className="text-white font-medium">web development agency in Kolkata</strong> and results-driven <strong className="text-white font-medium">marketing agency in Kolkata</strong>. As a leading <strong className="text-white font-medium">marketing agency</strong> and custom <strong className="text-white font-medium">web development</strong> company, we engineer high-performance web applications (React, Next.js, TypeScript), drive scalable SEO growth, and craft cinematic video campaigns.
             </p>
 
             {/* Quick Metrics Bar */}
@@ -75,7 +288,7 @@ export const HeroSection: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
               <Link
                 href={ROUTES.CONTACT}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-widest text-black bg-[#E4E3E0] hover:bg-white shadow-xl transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-widest text-black bg-[#E4E3E0] hover:bg-white shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Start Project Brief</span>
                 <ArrowRight className="w-4 h-4" />
@@ -83,7 +296,7 @@ export const HeroSection: React.FC = () => {
 
               <Link
                 href={ROUTES.PORTFOLIO}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-widest text-white/80 bg-transparent hover:bg-white/5 border border-white/20 transition-colors flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full font-bold text-xs uppercase tracking-widest text-white/80 bg-transparent hover:bg-white/5 border border-white/20 transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Layers className="w-4 h-4 text-[#F27D26]" />
                 <span>Selected Works</span>
@@ -129,7 +342,7 @@ export const HeroSection: React.FC = () => {
                     type="button"
                     onClick={() => setActiveDevice('desktop')}
                     aria-label="Desktop Preview Mode"
-                    className={`p-1 rounded ${activeDevice === 'desktop' ? 'bg-white/10 text-white' : 'text-white/40'}`}
+                    className={`p-1 rounded cursor-pointer ${activeDevice === 'desktop' ? 'bg-white/10 text-white' : 'text-white/40'}`}
                   >
                     <Laptop className="w-3.5 h-3.5" />
                   </button>
@@ -137,7 +350,7 @@ export const HeroSection: React.FC = () => {
                     type="button"
                     onClick={() => setActiveDevice('tablet')}
                     aria-label="Tablet Preview Mode"
-                    className={`p-1 rounded ${activeDevice === 'tablet' ? 'bg-white/10 text-white' : 'text-white/40'}`}
+                    className={`p-1 rounded cursor-pointer ${activeDevice === 'tablet' ? 'bg-white/10 text-white' : 'text-white/40'}`}
                   >
                     <Tablet className="w-3.5 h-3.5" />
                   </button>
@@ -145,7 +358,7 @@ export const HeroSection: React.FC = () => {
                     type="button"
                     onClick={() => setActiveDevice('mobile')}
                     aria-label="Mobile Preview Mode"
-                    className={`p-1 rounded ${activeDevice === 'mobile' ? 'bg-white/10 text-white' : 'text-white/40'}`}
+                    className={`p-1 rounded cursor-pointer ${activeDevice === 'mobile' ? 'bg-white/10 text-white' : 'text-white/40'}`}
                   >
                     <Smartphone className="w-3.5 h-3.5" />
                   </button>

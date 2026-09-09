@@ -59,11 +59,10 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryF
             Capabilities &amp; Disciplines
           </p>
           <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-[#F5F5F0]">
-            Specialized Digital Capabilities <span className="font-serif italic text-white">&amp; Production</span>
+            Web Development &amp; <span className="font-serif italic text-white">Marketing Agency Capabilities</span>
           </h2>
           <p className="mt-3.5 text-xs sm:text-sm text-white/60 leading-relaxed max-w-2xl mx-auto">
-            From modern React architectures to viral 4K video editing and full event management,
-            every service is delivered with engineering precision.
+            As a top-rated <strong className="text-white/80 font-normal">web development agency in Kolkata</strong> and full-service <strong className="text-white/80 font-normal">marketing agency in Kolkata</strong>, our studio delivers custom <strong className="text-white/80 font-normal">web development</strong>, mobile apps, and growth-focused <strong className="text-white/80 font-normal">marketing agency</strong> campaigns with proven ROI.
           </p>
         </div>
 

@@ -9,6 +9,9 @@ import {
   Sparkles,
   MessageCircle,
   HelpCircle,
+  Loader2,
+  AlertCircle,
+  Mail,
 } from 'lucide-react';
 
 export const ProjectBriefForm: React.FC<{ defaultService?: string }> = ({
@@ -22,6 +25,8 @@ export const ProjectBriefForm: React.FC<{ defaultService?: string }> = ({
   const [phone, setPhone] = useState<string>('');
   const [company, setCompany] = useState<string>('');
   const [notes, setNotes] = useState<string>('');
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [submissionError, setSubmissionError] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
   const [isCopied, setIsCopied] = useState<boolean>(false);
   const { toast } = useToast();
@@ -47,20 +52,59 @@ export const ProjectBriefForm: React.FC<{ defaultService?: string }> = ({
 
   const timelines = ['Urgent (< 2 Weeks)', '2 - 4 Weeks', '1 - 2 Months', 'Flexible Planning'];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    setSubmissionError(null);
 
-    toast({
-      type: 'success',
-      title: 'Project Brief Dispatched!',
-      description: `Thank you, ${fullName || 'Client'}. We've received your requirements for ${selectedService}. Our engineering lead will review and respond within 4 hours.`,
-      duration: 7000,
-      action: {
-        label: 'WhatsApp Quick Chat',
-        href: `https://wa.me/918981104129?text=${generateWhatsAppMessage()}`,
-      },
-    });
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          company,
+          service: selectedService,
+          budget,
+          timeline,
+          notes,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Failed to dispatch email via Resend.');
+      }
+
+      setIsSubmitted(true);
+      toast({
+        type: 'success',
+        title: 'Project Brief Dispatched via Resend!',
+        description: `Thank you, ${fullName || 'Client'}. Your inquiry was received and routed to PostersCraft engineering. We will follow up within 4 hours.`,
+        duration: 7000,
+        action: {
+          label: 'WhatsApp Quick Chat',
+          href: `https://wa.me/918981104129?text=${generateWhatsAppMessage()}`,
+        },
+      });
+    } catch (err: unknown) {
+      console.error('Submission error:', err);
+      const msg = err instanceof Error ? err.message : 'Transmission failure';
+      setSubmissionError(msg);
+      toast({
+        type: 'error',
+        title: 'Delivery Notice',
+        description: `${msg}. You can still route your brief immediately via WhatsApp or Email.`,
+        duration: 8000,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const generateWhatsAppMessage = () => {
@@ -280,6 +324,33 @@ Notes: ${notes}`;
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white placeholder-white/30 focus:outline-none resize-y"
               />
             </div>
+
+            {submissionError && (
+              <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs space-y-2">
+                <div className="flex items-center gap-2 font-semibold">
+                  <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0" />
+                  <span>Notice: {submissionError}</span>
+                </div>
+                <p className="text-white/70">
+                  You can also dispatch your brief directly via{' '}
+                  <a
+                    href={`https://wa.me/918981104129?text=${generateWhatsAppMessage()}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#F27D26] underline font-semibold hover:text-white"
+                  >
+                    WhatsApp Chat
+                  </a>{' '}
+                  or email{' '}
+                  <a
+                    href={`mailto:contact@posterscraft.com?subject=Project Inquiry: ${encodeURIComponent(fullName || 'Client')} (${encodeURIComponent(selectedService)})&body=${encodeURIComponent(`Client: ${fullName}\nPhone: ${phone}\nCompany: ${company}\nService: ${selectedService}\nBudget: ${budget}\nTimeline: ${timeline}\nNotes: ${notes}`)}`}
+                    className="text-[#F27D26] underline font-semibold hover:text-white"
+                  >
+                    contact@posterscraft.com
+                  </a>.
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Submit Action */}
@@ -291,10 +362,20 @@ Notes: ${notes}`;
 
             <button
               type="submit"
-              className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-widest shadow-xl transition-all flex items-center justify-center gap-2"
+              disabled={isSubmitting}
+              className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#E4E3E0] hover:bg-white disabled:bg-white/40 disabled:cursor-not-allowed text-black font-bold text-xs uppercase tracking-widest shadow-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Submit Project Brief</span>
-              <Send className="w-4 h-4" />
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin text-black" />
+                  <span>Dispatching via Resend...</span>
+                </>
+              ) : (
+                <>
+                  <span>Submit Project Brief</span>
+                  <Send className="w-4 h-4" />
+                </>
+              )}
             </button>
           </div>
         </form>

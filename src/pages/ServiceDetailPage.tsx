@@ -3,6 +3,7 @@ import { servicesData, getServiceBySlug } from '../content/services';
 import { ProjectBriefForm } from '../components/sections/ProjectBriefForm';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceDetailSkeleton } from '../components/ui/Skeleton';
+import { FaqAccordion, AccordionFaqItem } from '../components/faq/FaqAccordion';
 import { Link, useRouter } from '../lib/router';
 import { getServiceRoute, ROUTES } from '../lib/links';
 import {
@@ -72,7 +73,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug: prop
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8 space-y-4">
               <h1 className="text-3xl sm:text-5xl font-light text-[#F5F5F0] tracking-tight leading-tight">
-                {service.name}
+                {service.h1 || service.name}
               </h1>
               <p className="text-lg sm:text-xl font-medium text-white/90 font-serif italic">
                 {service.title}
@@ -200,22 +201,17 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug: prop
             </p>
           </div>
 
-          <div className="space-y-4">
-            {service.faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-[#141414] border border-white/10 space-y-2"
-              >
-                <h3 className="text-sm sm:text-base font-semibold text-[#F5F5F0] flex items-center gap-2">
-                  <span className="text-[#F27D26] font-mono font-bold">Q.</span>
-                  <span>{faq.question}</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-white/60 leading-relaxed pl-5">
-                  {faq.answer}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FaqAccordion
+            items={service.faqs.map((faq, idx) => ({
+              id: `${service.slug}-faq-${idx}`,
+              question: faq.question,
+              answer: faq.answer,
+              category: service.name,
+            }))}
+            allowMultiple={false}
+            defaultOpenId={`${service.slug}-faq-0`}
+            showControls={false}
+          />
         </section>
       )}
 

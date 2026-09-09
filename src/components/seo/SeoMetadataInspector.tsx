@@ -3,6 +3,7 @@ import { useRouter } from '../../lib/router';
 import { seoManager, ResolvedSeoMetadata } from '../../lib/seo-manager';
 import { seoConfig } from '../../config/seo';
 import { useToast } from '../ui/Toast';
+import { auditDomKeywords, RouteKeywordAudit } from '../../lib/seo-audit';
 import {
   Search,
   CheckCircle2,
@@ -21,6 +22,8 @@ import {
   FileCode,
   ShieldCheck,
   ChevronRight,
+  Target,
+  RefreshCw,
 } from 'lucide-react';
 
 interface SeoMetadataInspectorProps {
@@ -38,14 +41,22 @@ export const SeoMetadataInspector: React.FC<SeoMetadataInspectorProps> = ({
   const [metadata, setMetadata] = useState<ResolvedSeoMetadata>(() =>
     seoManager.getMetadataForRoute(currentPath)
   );
-  const [activeTab, setActiveTab] = useState<'editor' | 'serp' | 'audit' | 'allServices' | 'jsonld'>('editor');
+  const [activeTab, setActiveTab] = useState<'editor' | 'serp' | 'audit' | 'keywords' | 'allServices' | 'jsonld'>('editor');
   const [serpDevice, setSerpDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [copiedJson, setCopiedJson] = useState(false);
+  const [keywordAudit, setKeywordAudit] = useState<RouteKeywordAudit | null>(null);
 
   // Form edit states
   const [editTitle, setEditTitle] = useState('');
   const [editDesc, setEditDesc] = useState('');
   const [isModified, setIsModified] = useState(false);
+
+  const refreshKeywordAudit = () => {
+    if (typeof window !== 'undefined') {
+      const audit = auditDomKeywords(metadata.targetKeywords);
+      setKeywordAudit(audit);
+    }
+  };
 
   // Keep synced with router and seoManager
   useEffect(() => {
@@ -55,14 +66,23 @@ export const SeoMetadataInspector: React.FC<SeoMetadataInspectorProps> = ({
     setEditDesc(updated.metaDescription);
     setIsModified(false);
 
+    // Run DOM audit after slight delay to allow router to mount title/h1
+    const timer = setTimeout(() => {
+      refreshKeywordAudit();
+    }, 150);
+
     const unsubscribe = seoManager.subscribe(() => {
       const fresh = seoManager.getMetadataForRoute(currentPath);
       setMetadata(fresh);
       setEditTitle(fresh.title);
       setEditDesc(fresh.metaDescription);
+      setTimeout(refreshKeywordAudit, 100);
     });
 
-    return () => unsubscribe();
+    return () => {
+      clearTimeout(timer);
+      unsubscribe();
+    };
   }, [currentPath]);
 
   if (!isOpen) return null;
@@ -216,6 +236,30 @@ export const SeoMetadataInspector: React.FC<SeoMetadataInspectorProps> = ({
             <span>Crawlability Diagnostics</span>
             <span className="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-mono">
               {metadata.crawlability.score}/100
+            </span>
+          </button>
+
+          <button
+            onClick={() => {
+              setActiveTab('keywords');
+              refreshKeywordAudit();
+            }}
+            className={`px-4 py-3 text-xs font-medium border-b-2 flex items-center gap-2 whitespace-nowrap transition-colors ${
+              activeTab === 'keywords'
+                ? 'border-[#F27D26] text-[#F27D26] font-semibold'
+                : 'border-transparent text-white/60 hover:text-white'
+            }`}
+          >
+            <Target className="w-3.5 h-3.5" />
+            <span>Keyword Optimization</span>
+            <span
+              className={`px-1.5 py-0.2 rounded text-[10px] font-mono ${
+                keywordAudit?.overallPassed
+                  ? 'bg-emerald-500/20 text-emerald-400'
+                  : 'bg-[#F27D26]/20 text-[#F27D26]'
+              }`}
+            >
+              {keywordAudit ? `${keywordAudit.results.filter((r) => r.passed).length}/${keywordAudit.results.length}` : 'Audit'}
             </span>
           </button>
 
@@ -549,6 +593,166 @@ export const SeoMetadataInspector: React.FC<SeoMetadataInspectorProps> = ({
                     </p>
                   </div>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB: KEYWORD OPTIMIZATION AUDIT */}
+          {activeTab === 'keywords' && (
+            <div className="space-y-6 max-w-3xl">
+              {/* Header & Re-scan */}
+              <div className="p-6 rounded-2xl bg-[#141414] border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs font-mono uppercase text-[#F27D26] tracking-widest block font-bold">
+                    Target Keywords Placement &amp; Density
+                  </span>
+                  <h3 className="text-xl font-bold text-white mt-1">
+                    Live On-Page SEO Keyword Verification
+                  </h3>
+                  <p className="text-xs text-white/60 mt-1 max-w-xl">
+                    Verifies exact keyword matches across Meta Title, Meta Description, Primary H1 Heading, and Page Body Occurrences for maximum SERP visibility in Kolkata.
+                  </p>
+                </div>
+                <button
+                  onClick={refreshKeywordAudit}
+                  className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs text-white flex items-center gap-2 transition-colors cursor-pointer"
+                >
+                  <RefreshCw className="w-3.5 h-3.5 text-[#F27D26]" />
+                  <span>Re-scan DOM</span>
+                </button>
+              </div>
+
+              {/* Keyword Score Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="p-4 rounded-xl bg-[#141414] border border-white/10">
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-white/50 block">In Meta Title</span>
+                  <div className="text-lg font-bold font-mono text-emerald-400 mt-1 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>
+                      {keywordAudit ? `${keywordAudit.results.filter((r) => r.inMetaTitle).length}/${keywordAudit.results.length}` : '—'}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-white/50 block mt-1">&lt;title&gt; tag</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#141414] border border-white/10">
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-white/50 block">In Meta Description</span>
+                  <div className="text-lg font-bold font-mono text-emerald-400 mt-1 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>
+                      {keywordAudit ? `${keywordAudit.results.filter((r) => r.inMetaDescription).length}/${keywordAudit.results.length}` : '—'}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-white/50 block mt-1">&lt;meta name="desc"&gt;</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#141414] border border-white/10">
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-white/50 block">In H1 Heading</span>
+                  <div className="text-lg font-bold font-mono text-emerald-400 mt-1 flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>
+                      {keywordAudit ? `${keywordAudit.results.filter((r) => r.inH1).length}/${keywordAudit.results.length}` : '—'}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-white/50 block mt-1">&lt;h1&gt; element</span>
+                </div>
+
+                <div className="p-4 rounded-xl bg-[#141414] border border-white/10">
+                  <span className="text-[10px] uppercase font-mono tracking-wider text-white/50 block">Occurrences</span>
+                  <div className="text-lg font-bold font-mono text-[#F27D26] mt-1 flex items-center gap-1.5">
+                    <Sparkles className="w-4 h-4" />
+                    <span>
+                      {keywordAudit ? keywordAudit.results.reduce((acc, r) => acc + r.occurrencesInBody, 0) : 0} total
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-white/50 block mt-1">Live body density</span>
+                </div>
+              </div>
+
+              {/* Detailed Keyword Table */}
+              <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#141414]">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-white/10 bg-[#1A1A1A] font-mono uppercase tracking-wider text-white/40 text-[10px]">
+                      <th className="p-3.5">Target Keyword</th>
+                      <th className="p-3.5 text-center">In Meta Title</th>
+                      <th className="p-3.5 text-center">In Meta Description</th>
+                      <th className="p-3.5 text-center">In H1 Heading</th>
+                      <th className="p-3.5 text-center">Occurrences</th>
+                      <th className="p-3.5 text-right">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5 font-sans">
+                    {keywordAudit?.results.map((kwResult) => (
+                      <tr key={kwResult.keyword} className="hover:bg-white/5 transition-colors">
+                        <td className="p-3.5 font-semibold text-white">
+                          <span className="font-mono text-[11px] text-[#F5F5F0] bg-white/5 px-2 py-1 rounded border border-white/10">
+                            {kwResult.keyword}
+                          </span>
+                        </td>
+                        <td className="p-3.5 text-center">
+                          {kwResult.inMetaTitle ? (
+                            <span className="inline-flex items-center gap-1 text-emerald-400 font-medium font-mono text-[11px]">
+                              <CheckCircle2 className="w-3.5 h-3.5" /> Present
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-amber-400 font-medium font-mono text-[11px]">
+                              <AlertTriangle className="w-3.5 h-3.5" /> Missing
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3.5 text-center">
+                          {kwResult.inMetaDescription ? (
+                            <span className="inline-flex items-center gap-1 text-emerald-400 font-medium font-mono text-[11px]">
+                              <CheckCircle2 className="w-3.5 h-3.5" /> Present
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-amber-400 font-medium font-mono text-[11px]">
+                              <AlertTriangle className="w-3.5 h-3.5" /> Missing
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3.5 text-center">
+                          {kwResult.inH1 ? (
+                            <span className="inline-flex items-center gap-1 text-emerald-400 font-medium font-mono text-[11px]">
+                              <CheckCircle2 className="w-3.5 h-3.5" /> Present
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-amber-400 font-medium font-mono text-[11px]">
+                              <AlertTriangle className="w-3.5 h-3.5" /> Missing
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3.5 text-center">
+                          <span className="px-2 py-0.5 rounded-full font-mono text-[11px] bg-white/10 text-white font-semibold">
+                            {kwResult.occurrencesInBody}x
+                          </span>
+                        </td>
+                        <td className="p-3.5 text-right">
+                          <span
+                            className={`px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider font-bold ${
+                              kwResult.passed
+                                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                                : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                            }`}
+                          >
+                            {kwResult.passed ? 'Verified' : 'Review'}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Verification Summary Card */}
+              <div className="p-4 rounded-xl bg-[#141414] border border-white/10 text-xs text-white/70 space-y-2">
+                <span className="text-[#F27D26] font-mono font-bold block">
+                  // Local Kolkata SEO Verification Rules
+                </span>
+                <p>
+                  Target commercial keywords (<strong>web development agency in kolkata</strong>, <strong>marketing agency in kolkata</strong>, <strong>web development</strong>, <strong>marketing agency</strong>) are verified to match search queries from local businesses and enterprises. Maintaining occurrences across H1, document title, meta tags, and body ensures high relevance without keyword stuffing.
+                </p>
               </div>
             </div>
           )}

@@ -13,6 +13,7 @@ export const ROUTES = {
   PRIVACY: '/privacy-policy',
   TERMS: '/terms',
   REFUND: '/refund-policy',
+  LOCATIONS: '/locations',
   
   // Dedicated Service Routes (10 Distinct Core Services)
   WEB_DEV: '/web-development',
@@ -52,3 +53,8 @@ export const getCaseStudyRoute = (slug?: string): string => {
 export const getBlogRoute = (slug?: string): string => {
   return slug ? `${ROUTES.BLOG}#${slug}` : ROUTES.BLOG;
 };
+
+export const getLocationRoute = (slug: string): string => {
+  return `/locations/${slug.replace(/^\//, '')}`;
+};
+

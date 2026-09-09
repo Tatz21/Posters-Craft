@@ -8,11 +8,27 @@ export interface RouteAuditIssue {
   message: string;
 }
 
+export interface KeywordCheckResult {
+  keyword: string;
+  inMetaTitle: boolean;
+  inMetaDescription: boolean;
+  inH1: boolean;
+  occurrencesInBody: number;
+  passed: boolean;
+}
+
+export interface RouteKeywordAudit {
+  targetKeywords: string[];
+  results: KeywordCheckResult[];
+  overallPassed: boolean;
+}
+
 export interface RouteAuditResult {
   route: string;
   passed: boolean;
   issues: RouteAuditIssue[];
   config?: RouteSeoConfig;
+  keywordAudit?: RouteKeywordAudit;
 }
 
 export interface SeoAuditReport {
@@ -38,6 +54,7 @@ export interface DomAuditResult {
   jsonLdValid: boolean;
   jsonLdErrors: string[];
   issues: RouteAuditIssue[];
+  keywordAudit?: RouteKeywordAudit;
 }
 
 /**
@@ -123,6 +140,35 @@ export function auditRouteConfig(route: string, config?: RouteSeoConfig): RouteA
     });
   }
 
+  // 7. Keyword validation
+  let keywordAudit: RouteKeywordAudit | undefined;
+  if (config.targetKeywords && config.targetKeywords.length > 0) {
+    keywordAudit = auditKeywordsForConfig(config, config.targetKeywords);
+    keywordAudit.results.forEach((r) => {
+      if (!r.inMetaTitle) {
+        issues.push({
+          type: 'warning',
+          field: 'targetKeywords',
+          message: `Target keyword "${r.keyword}" missing from Meta Title`,
+        });
+      }
+      if (!r.inMetaDescription) {
+        issues.push({
+          type: 'warning',
+          field: 'targetKeywords',
+          message: `Target keyword "${r.keyword}" missing from Meta Description`,
+        });
+      }
+      if (!r.inH1) {
+        issues.push({
+          type: 'warning',
+          field: 'targetKeywords',
+          message: `Target keyword "${r.keyword}" missing from H1 Heading`,
+        });
+      }
+    });
+  }
+
   const hasErrors = issues.some((i) => i.type === 'error');
 
   return {
@@ -130,6 +176,108 @@ export function auditRouteConfig(route: string, config?: RouteSeoConfig): RouteA
     passed: !hasErrors,
     issues,
     config,
+    keywordAudit,
+  };
+}
+
+/**
+ * Evaluates whether target keywords exist in Meta Title, Meta Description, and H1 Heading
+ */
+export function auditKeywordsForConfig(config: RouteSeoConfig, targetKeywords?: string[]): RouteKeywordAudit {
+  const keywordsToCheck =
+    targetKeywords && targetKeywords.length > 0
+      ? targetKeywords
+      : config.targetKeywords && config.targetKeywords.length > 0
+      ? config.targetKeywords
+      : ['web development agency in kolkata', 'marketing agency in kolkata', 'marketing agency', 'web development'];
+
+  const titleText = `${config.title || ''} ${config.metaTitle || ''}`.toLowerCase();
+  const descText = (config.metaDescription || '').toLowerCase();
+  const h1Text = (config.h1 || '').toLowerCase();
+
+  const results: KeywordCheckResult[] = keywordsToCheck.map((kw) => {
+    const lowerKw = kw.toLowerCase().trim();
+    const inMetaTitle = titleText.includes(lowerKw);
+    const inMetaDescription = descText.includes(lowerKw);
+    const inH1 = h1Text.includes(lowerKw);
+
+    return {
+      keyword: kw,
+      inMetaTitle,
+      inMetaDescription,
+      inH1,
+      occurrencesInBody: 0,
+      passed: inMetaTitle && inMetaDescription && inH1,
+    };
+  });
+
+  return {
+    targetKeywords: keywordsToCheck,
+    results,
+    overallPassed: results.every((r) => r.passed),
+  };
+}
+
+/**
+ * Validates live DOM for target keywords across Meta Title, Meta Description, H1 Heading,
+ * and Keyword Occurrences throughout page content.
+ */
+export function auditDomKeywords(targetKeywords?: string[]): RouteKeywordAudit {
+  if (typeof document === 'undefined') {
+    return { targetKeywords: targetKeywords || [], results: [], overallPassed: false };
+  }
+
+  const defaultKeywords = [
+    'web development agency in kolkata',
+    'marketing agency in kolkata',
+    'marketing agency',
+    'web development',
+  ];
+
+  const keywordsToCheck = targetKeywords && targetKeywords.length > 0 ? targetKeywords : defaultKeywords;
+
+  const docTitle = (document.title || '').toLowerCase();
+  const ogTitle = (document.querySelector('meta[property="og:title"]')?.getAttribute('content') || '').toLowerCase();
+  const fullTitle = `${docTitle} ${ogTitle}`;
+
+  const metaDesc = (document.querySelector('meta[name="description"]')?.getAttribute('content') || '').toLowerCase();
+  const ogDesc = (document.querySelector('meta[property="og:description"]')?.getAttribute('content') || '').toLowerCase();
+  const fullDesc = `${metaDesc} ${ogDesc}`;
+
+  const h1Elements = Array.from(document.querySelectorAll('h1'));
+  const allH1Text = h1Elements.map((el) => el.textContent || '').join(' ').toLowerCase();
+
+  const bodyText = (document.body ? document.body.innerText || '' : '').toLowerCase();
+
+  const results: KeywordCheckResult[] = keywordsToCheck.map((kw) => {
+    const lowerKw = kw.toLowerCase().trim();
+    const inMetaTitle = fullTitle.includes(lowerKw);
+    const inMetaDescription = fullDesc.includes(lowerKw);
+    const inH1 = allH1Text.includes(lowerKw);
+
+    let occurrences = 0;
+    if (lowerKw.length > 0 && bodyText.length > 0) {
+      let pos = 0;
+      while ((pos = bodyText.indexOf(lowerKw, pos)) !== -1) {
+        occurrences++;
+        pos += lowerKw.length;
+      }
+    }
+
+    return {
+      keyword: kw,
+      inMetaTitle,
+      inMetaDescription,
+      inH1,
+      occurrencesInBody: occurrences,
+      passed: inMetaTitle && inMetaDescription && inH1 && occurrences >= 1,
+    };
+  });
+
+  return {
+    targetKeywords: keywordsToCheck,
+    results,
+    overallPassed: results.every((r) => r.passed),
   };
 }
 
@@ -361,6 +509,38 @@ export function auditCurrentPageDom(): DomAuditResult {
     });
   }
 
+  const keywordAudit = auditDomKeywords();
+  keywordAudit.results.forEach((r) => {
+    if (!r.inMetaTitle) {
+      issues.push({
+        type: 'warning',
+        field: 'Keyword In Meta Title',
+        message: `Keyword "${r.keyword}" is missing from Meta Title`,
+      });
+    }
+    if (!r.inMetaDescription) {
+      issues.push({
+        type: 'warning',
+        field: 'Keyword In Meta Description',
+        message: `Keyword "${r.keyword}" is missing from Meta Description`,
+      });
+    }
+    if (!r.inH1) {
+      issues.push({
+        type: 'warning',
+        field: 'Keyword In H1 Heading',
+        message: `Keyword "${r.keyword}" is missing from H1 Heading`,
+      });
+    }
+    if (r.occurrencesInBody === 0) {
+      issues.push({
+        type: 'info',
+        field: 'Keyword Occurrences',
+        message: `Keyword "${r.keyword}" has 0 occurrences in visible page content`,
+      });
+    }
+  });
+
   const result: DomAuditResult = {
     url: window.location.href,
     title,
@@ -374,6 +554,7 @@ export function auditCurrentPageDom(): DomAuditResult {
     jsonLdValid: jsonLdErrors.length === 0,
     jsonLdErrors,
     issues,
+    keywordAudit,
   };
 
   return result;
@@ -381,8 +562,30 @@ export function auditCurrentPageDom(): DomAuditResult {
 
 // Attach to window in development for immediate browser console debugging
 if (typeof window !== 'undefined') {
-  (window as unknown as { runSeoAudit: typeof runSeoAudit; auditCurrentPageDom: typeof auditCurrentPageDom }).runSeoAudit = runSeoAudit;
-  (window as unknown as { runSeoAudit: typeof runSeoAudit; auditCurrentPageDom: typeof auditCurrentPageDom }).auditCurrentPageDom = auditCurrentPageDom;
+  (window as unknown as {
+    runSeoAudit: typeof runSeoAudit;
+    auditCurrentPageDom: typeof auditCurrentPageDom;
+    auditDomKeywords: typeof auditDomKeywords;
+    auditKeywordsForConfig: typeof auditKeywordsForConfig;
+  }).runSeoAudit = runSeoAudit;
+  (window as unknown as {
+    runSeoAudit: typeof runSeoAudit;
+    auditCurrentPageDom: typeof auditCurrentPageDom;
+    auditDomKeywords: typeof auditDomKeywords;
+    auditKeywordsForConfig: typeof auditKeywordsForConfig;
+  }).auditCurrentPageDom = auditCurrentPageDom;
+  (window as unknown as {
+    runSeoAudit: typeof runSeoAudit;
+    auditCurrentPageDom: typeof auditCurrentPageDom;
+    auditDomKeywords: typeof auditDomKeywords;
+    auditKeywordsForConfig: typeof auditKeywordsForConfig;
+  }).auditDomKeywords = auditDomKeywords;
+  (window as unknown as {
+    runSeoAudit: typeof runSeoAudit;
+    auditCurrentPageDom: typeof auditCurrentPageDom;
+    auditDomKeywords: typeof auditDomKeywords;
+    auditKeywordsForConfig: typeof auditKeywordsForConfig;
+  }).auditKeywordsForConfig = auditKeywordsForConfig;
 }
 
 export default runSeoAudit;

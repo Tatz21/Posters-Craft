@@ -129,6 +129,32 @@ export const Footer: React.FC = () => {
                 </p>
               </div>
 
+              {/* West Bengal Hubs */}
+              <div className="pt-1 space-y-1.5">
+                <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.2em] block">
+                  Regional Service Hubs:
+                </span>
+                <div className="flex flex-wrap gap-x-2 gap-y-1 text-[11px] text-white/60">
+                  <Link href="/locations/kolkata" className="hover:text-[#F27D26] transition-colors">Kolkata</Link>
+                  <span>•</span>
+                  <Link href="/locations/howrah" className="hover:text-[#F27D26] transition-colors">Howrah</Link>
+                  <span>•</span>
+                  <Link href="/locations/siliguri" className="hover:text-[#F27D26] transition-colors">Siliguri</Link>
+                  <span>•</span>
+                  <Link href="/locations/durgapur" className="hover:text-[#F27D26] transition-colors">Durgapur</Link>
+                  <span>•</span>
+                  <Link href="/locations/new-town" className="hover:text-[#F27D26] transition-colors">New Town</Link>
+                  <span>•</span>
+                  <Link href="/locations/asansol" className="hover:text-[#F27D26] transition-colors">Asansol</Link>
+                </div>
+                <Link
+                  href={ROUTES.LOCATIONS}
+                  className="text-xs text-[#F27D26] hover:underline font-mono font-bold block pt-1"
+                >
+                  View All 20 WB Cities &amp; 30 States →
+                </Link>
+              </div>
+
               <div className="pt-2">
                 <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.2em] block mb-2">
                   Official Network:
@@ -175,15 +201,21 @@ export const Footer: React.FC = () => {
 
           {/* Technical and Machine Links */}
           <div className="flex flex-wrap items-center gap-4 text-xs">
-            {footerSections.legal.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="hover:text-white transition-colors"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {footerSections.legal.map((item) => {
+              const isFile = item.href.endsWith('.xml') || item.href.endsWith('.txt');
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  target={isFile ? '_blank' : undefined}
+                  rel={isFile ? 'noopener noreferrer' : undefined}
+                  className="hover:text-white transition-colors flex items-center gap-1"
+                >
+                  <span>{item.label}</span>
+                  {isFile && <ExternalLink className="w-2.5 h-2.5 text-white/40" />}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>

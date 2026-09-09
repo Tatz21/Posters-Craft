@@ -87,11 +87,22 @@ export const Link: React.FC<LinkProps> = ({
 }) => {
   const { currentPath, navigate } = useRouter();
   const isExternal = href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:');
+  const isStaticFile = /\.(xml|txt|json|pdf|png|jpe?g|svg|webp|ico|gz|zip)$/i.test(href.split('?')[0]);
   const isActive = currentPath === href || (href !== '/' && currentPath.startsWith(href));
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (onClick) onClick(e);
-    if (!e.defaultPrevented && !isExternal && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    if (
+      !e.defaultPrevented &&
+      !isExternal &&
+      !isStaticFile &&
+      props.target !== '_blank' &&
+      e.button === 0 &&
+      !e.metaKey &&
+      !e.ctrlKey &&
+      !e.shiftKey &&
+      !e.altKey
+    ) {
       e.preventDefault();
       navigate(href, { replace });
     }
@@ -104,8 +115,8 @@ export const Link: React.FC<LinkProps> = ({
       href={href}
       className={combinedClass}
       onClick={handleClick}
-      target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noopener noreferrer' : undefined}
+      target={props.target || (isExternal || isStaticFile ? '_blank' : undefined)}
+      rel={props.rel || (isExternal || isStaticFile ? 'noopener noreferrer' : undefined)}
       {...props}
     >
       {children}

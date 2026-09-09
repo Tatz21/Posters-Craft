@@ -2,15 +2,33 @@ import React from 'react';
 import { useRouter } from '../lib/router';
 import { ROUTES } from '../lib/links';
 
-export const LegalPage: React.FC = () => {
+interface LegalPageProps {
+  initialTab?: 'privacy' | 'terms' | 'refund';
+}
+
+export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
   const { currentPath, navigate } = useRouter();
 
-  const activeTab: 'privacy' | 'terms' | 'refund' =
-    currentPath === ROUTES.TERMS
-      ? 'terms'
-      : currentPath === ROUTES.REFUND
-      ? 'refund'
-      : 'privacy';
+  const isTerms =
+    initialTab === 'terms' ||
+    currentPath === ROUTES.TERMS ||
+    currentPath === '/terms' ||
+    currentPath === '/terms-of-service' ||
+    currentPath === '/terms-and-conditions' ||
+    currentPath === '/tos';
+
+  const isRefund =
+    initialTab === 'refund' ||
+    currentPath === ROUTES.REFUND ||
+    currentPath === '/refund' ||
+    currentPath === '/refund-policy' ||
+    currentPath === '/cancellation-policy';
+
+  const activeTab: 'privacy' | 'terms' | 'refund' = isTerms
+    ? 'terms'
+    : isRefund
+    ? 'refund'
+    : 'privacy';
 
   const handleTabChange = (tab: 'privacy' | 'terms' | 'refund') => {
     if (tab === 'terms') navigate(ROUTES.TERMS);

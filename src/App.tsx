@@ -22,6 +22,9 @@ import { BlogPage } from './pages/BlogPage';
 import { FaqPage } from './pages/FaqPage';
 import { ContactPage } from './pages/ContactPage';
 import { LegalPage } from './pages/LegalPage';
+import { LocationsIndexPage } from './pages/LocationsIndexPage';
+import { LocationDetailPage } from './pages/LocationDetailPage';
+import { MachineFileViewerPage } from './pages/MachineFileViewerPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 const AppContent: React.FC = () => {
@@ -58,10 +61,40 @@ const AppContent: React.FC = () => {
         return <FaqPage />;
       case ROUTES.CONTACT:
         return <ContactPage />;
+      case ROUTES.LOCATIONS:
+        return <LocationsIndexPage />;
+      // Legal & Compliance Routes (with robust path aliases)
       case ROUTES.PRIVACY:
+      case '/privacy':
+      case '/privacy-policy':
+        return <LegalPage initialTab="privacy" />;
+
       case ROUTES.TERMS:
+      case '/terms':
+      case '/terms-of-service':
+      case '/terms-and-conditions':
+      case '/tos':
+        return <LegalPage initialTab="terms" />;
+
       case ROUTES.REFUND:
-        return <LegalPage />;
+      case '/refund':
+      case '/refund-policy':
+      case '/cancellation-policy':
+        return <LegalPage initialTab="refund" />;
+
+      // SEO & Machine Readability Routes (In-App Viewers & Raw Access)
+      case '/sitemap.xml':
+      case '/sitemap':
+        return <MachineFileViewerPage filePath="/sitemap.xml" />;
+
+      case '/robots.txt':
+      case '/robots':
+        return <MachineFileViewerPage filePath="/robots.txt" />;
+
+      case '/llms.txt':
+      case '/llms':
+      case '/llms-full.txt':
+        return <MachineFileViewerPage filePath="/llms.txt" />;
 
       // 10 Dedicated Service Detail Pages
       case ROUTES.WEB_DEV:
@@ -87,6 +120,12 @@ const AppContent: React.FC = () => {
 
       default:
         break;
+    }
+
+    // Dynamic resolution for location hubs (e.g. /locations/siliguri, /locations/howrah, /location/durgapur)
+    if (normalizedPath.startsWith('/locations/') || normalizedPath.startsWith('/location/')) {
+      const locSlug = normalizedPath.replace(/^\/locations?\//, '');
+      return <LocationDetailPage slug={locSlug} />;
     }
 
     // Dynamic resolution for nested /services/:slug (e.g. /services/web-development, /services/seo-marketing)
