@@ -1,0 +1,36 @@
+POSTERSCRAFT PRIVACY POLICY & DATA SECURITY PROTOCOLS
+Last Updated: August 2026
+Jurisdiction: Kolkata, West Bengal, India
+Website: https://posterscraft.com
+Contact: contact@posterscraft.com | +91 8981104129
+
+1. INTRODUCTION & SCOPE
+PostersCraft ("we", "our", or "studio") is dedicated to safeguarding the privacy and confidentiality of our clients, prospective partners, and website visitors. This policy outlines our protocols regarding the collection, use, retention, and disclosure of personal and corporate information.
+
+2. INFORMATION WE COLLECT
+When engaging with PostersCraft via our website, interactive project brief calculator, direct telephone, or WhatsApp inquiry, we collect:
+- Full Name and Professional Title
+- Official Corporate or Personal Email Address
+- Contact Telephone / WhatsApp Number
+- Company Name, Industry, and Website URL
+- Project Scope, Technical Requirements, and Budget Parameters
+
+3. USE OF INFORMATION
+Collected data is used strictly for:
+- Evaluating and responding to project brief submissions
+- Developing technical architecture proposals, contracts, and milestone schedules
+- Providing ongoing client communications and software maintenance
+- Invoicing and financial compliance under Indian GST regulations
+We do not sell, rent, monetize, or disclose your contact details to third-party marketing vendors.
+
+4. INTELLECTUAL PROPERTY & DATA CONFIDENTIALITY
+Client source code, design files, business logic, and pre-launch assets are treated as strictly confidential. PostersCraft executes Non-Disclosure Agreements (NDAs) upon request prior to architectural discovery sessions.
+
+5. COOKIES & ANONYMOUS ANALYTICS
+Our web application uses minimal, privacy-centric cookies strictly for session performance and anonymous page latency measurements. No invasive cross-site tracking pixels are executed without consent.
+
+6. CONTACT & DATA CONTROLLER
+Data Protection Officer: PostersCraft Management
+Address: South Bankimpally, Madhyamgram & VIP Road, Baguiati, Kolkata 700129, West Bengal, India
+Email: contact@posterscraft.com
+Phone: +91 8981104129

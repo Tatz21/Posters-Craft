@@ -174,8 +174,8 @@ export const seoConfig: SeoConfigFile = {
       title: 'Web Development Agency in Kolkata | Custom Websites & Web Apps | PostersCraft',
       metaTitle: 'Web Development Agency in Kolkata | PostersCraft Studio',
       metaDescription:
-        'PostersCraft is a premier web development agency in Kolkata. Expert custom web development with React & Next.js starting at ₹15,000 with 100% code ownership.',
-      h1: 'Web Development Agency in Kolkata - Custom Web Development & Engineering',
+        'PostersCraft is the best web development agency in Kolkata. Expert custom web development with React & Next.js starting at ₹15,000 with 100% code ownership.',
+      h1: 'Best Web Development Agency in Kolkata - Custom Web Development & Engineering',
       canonical: 'https://posterscraft.com/web-development',
       keywords:
         'best website development agency in Kolkata, best website development company in Kolkata, best web development company in Kolkata, best web development agency in Kolkata, website development company Kolkata, website development agency Kolkata, web development company Kolkata, web development agency Kolkata, website design company Kolkata, custom website development Kolkata, custom web development Kolkata, ecommerce website development company Kolkata, React development company Kolkata, Next.js development company Kolkata, Shopify development company Kolkata, WordPress development company Kolkata',
@@ -213,15 +213,15 @@ export const seoConfig: SeoConfigFile = {
     'mobile-app-development': {
       slug: 'mobile-app-development',
       name: 'Mobile App Development',
-      serviceTitle: 'Cross-Platform & Native Mobile App Development',
+      serviceTitle: 'Best Mobile App Development Company in Kolkata - Cross-Platform & Native Apps',
       category: 'Engineering',
       startingPrice: '₹35,000',
       turnaround: '4 - 8 Weeks',
-      title: 'Mobile App Development | Flutter & React Native | PostersCraft',
-      metaTitle: 'Mobile App Development | iOS & Android Apps | PostersCraft',
+      title: 'Best Mobile App Development Company in Kolkata | Flutter & React Native | PostersCraft',
+      metaTitle: 'Best Mobile App Development Company in Kolkata | PostersCraft',
       metaDescription:
-        'Native and cross-platform mobile apps with Flutter & React Native. Smooth animations, offline support, and app store deployment. Starts ₹35,000 in Kolkata.',
-      h1: 'Cross-Platform & Native Mobile App Development',
+        'PostersCraft is the best mobile app development company in Kolkata. Native iOS and Android apps with Flutter and React Native starting at ₹35,000 with offline support.',
+      h1: 'Best Mobile App Development Company in Kolkata - Cross-Platform & Native Apps',
       canonical: 'https://posterscraft.com/mobile-app-development',
       keywords:
         'best app development agency in Kolkata, best app development company in Kolkata, mobile app development company Kolkata, mobile app development agency Kolkata, app development company Kolkata, app developers Kolkata, Android app development company Kolkata, iOS app development company Kolkata, Flutter app development company Kolkata, React Native app development company Kolkata, cross platform app development Kolkata',
@@ -248,15 +248,15 @@ export const seoConfig: SeoConfigFile = {
     'seo-marketing': {
       slug: 'seo-marketing',
       name: 'SEO & Performance Marketing',
-      serviceTitle: 'Marketing Agency in Kolkata - SEO & Performance Marketing Agency',
+      serviceTitle: 'Best Digital Marketing Agency in Kolkata - SEO & Performance Marketing Agency',
       category: 'Growth',
       startingPrice: '₹12,000/mo',
       turnaround: 'Monthly Retainer',
-      title: 'Marketing Agency in Kolkata | SEO & Performance Marketing | PostersCraft',
-      metaTitle: 'Marketing Agency in Kolkata | Full-Service Marketing Agency',
+      title: 'Best Digital Marketing Agency in Kolkata | SEO & Performance Marketing | PostersCraft',
+      metaTitle: 'Best Digital Marketing Agency in Kolkata | Full-Service Marketing Agency',
       metaDescription:
-        'PostersCraft is a leading marketing agency in Kolkata. As an expert marketing agency, we drive ROI with SEO audits, Google Ads, and performance marketing.',
-      h1: 'Marketing Agency in Kolkata - Full-Service Digital Marketing Agency',
+        'PostersCraft is the best digital marketing agency in Kolkata. Data-driven SEO, Google Ads, and Meta campaigns to scale qualified leads and revenue.',
+      h1: 'Best Digital Marketing Agency in Kolkata - SEO & Performance Marketing',
       canonical: 'https://posterscraft.com/seo-marketing',
       keywords:
         'best marketing agency in Kolkata, best digital marketing agency in Kolkata, best digital marketing company in Kolkata, digital marketing agency Kolkata, digital marketing company Kolkata, marketing agency in Kolkata, marketing company in Kolkata, best SEO company in Kolkata, best SEO agency in Kolkata, SEO services Kolkata, social media marketing agency Kolkata, Google Ads agency Kolkata, performance marketing agency Kolkata, full service digital marketing agency Kolkata',

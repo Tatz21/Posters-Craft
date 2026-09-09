@@ -4,9 +4,8 @@ import { ROUTES, getLocationRoute } from '../lib/links';
 import {
   WEST_BENGAL_CITY_NAMES,
   INDIAN_STATE_NAMES,
-  WEST_BENGAL_LOCATIONS,
-  INDIAN_STATE_LOCATIONS,
 } from '../config/keywords';
+import { LocationHubGrid } from '../components/locations/LocationHubGrid';
 import { CTASection } from '../components/sections/CTASection';
 import {
   MapPin,
@@ -110,46 +109,13 @@ export const LocationsIndexPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {filteredWbCities.map((city) => {
-                const slug = city.toLowerCase().replace(/\s+/g, '-');
-                const data = WEST_BENGAL_LOCATIONS[slug];
-                return (
-                  <Link
-                    key={city}
-                    href={getLocationRoute(slug)}
-                    className="p-5 rounded-2xl bg-[#141414] border border-white/10 hover:border-[#F27D26]/50 transition-all group flex flex-col justify-between space-y-4 hover:-translate-y-0.5"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[10px] font-mono text-[#F27D26] uppercase tracking-wider font-bold">
-                          West Bengal
-                        </span>
-                        <ArrowRight className="w-4 h-4 text-white/40 group-hover:text-[#F27D26] group-hover:translate-x-1 transition-all" />
-                      </div>
-                      <h3 className="text-base font-bold text-white group-hover:text-[#F27D26] transition-colors">
-                        {city}
-                      </h3>
-                      <p className="text-xs text-white/50 mt-1 line-clamp-2 leading-relaxed">
-                        Best Digital Marketing Agency, Web Development &amp; App Development in {city}.
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-white/5 flex flex-wrap gap-1.5">
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-white/70">
-                        Digital Marketing
-                      </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-white/70">
-                        Web Dev
-                      </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-white/5 text-white/70">
-                        Mobile Apps
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
+            <LocationHubGrid
+              id="wb-locations-grid"
+              cities={filteredWbCities}
+              columns={4}
+              showServices={true}
+              showDistance={true}
+            />
           </div>
         ) : (
           <div>

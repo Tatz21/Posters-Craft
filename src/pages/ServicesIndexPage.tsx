@@ -1,6 +1,8 @@
 import React from 'react';
 import { ServicesGrid } from '../components/sections/ServicesGrid';
 import { CTASection } from '../components/sections/CTASection';
+import { LocationHubGrid } from '../components/locations/LocationHubGrid';
+import { WEST_BENGAL_CITY_NAMES } from '../config/keywords';
 import { servicesData } from '../content/services';
 import { Link } from '../lib/router';
 import { getServiceRoute } from '../lib/links';
@@ -77,6 +79,21 @@ export const ServicesIndexPage: React.FC = () => {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Regional Service Hubs Directory */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <LocationHubGrid
+          id="services-location-hubs"
+          cities={WEST_BENGAL_CITY_NAMES}
+          title="Regional Service Delivery Hubs"
+          subtitle="Explore dedicated digital marketing, website development, and mobile app engineering teams for key business districts."
+          badge="Local Service Presence"
+          variant="cards"
+          columns={4}
+          limit={8}
+          showViewAllLink={true}
+        />
       </section>
 
       {/* Bottom CTA */}

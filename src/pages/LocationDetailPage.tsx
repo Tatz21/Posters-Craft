@@ -7,6 +7,7 @@ import {
   WEST_BENGAL_CITY_NAMES,
   INDIAN_STATE_NAMES,
 } from '../config/keywords';
+import { LocationHubGrid } from '../components/locations/LocationHubGrid';
 import { ProjectBriefForm } from '../components/sections/ProjectBriefForm';
 import { CTASection } from '../components/sections/CTASection';
 import { siteConfig } from '../config/site';
@@ -521,39 +522,48 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       </section>
 
       {/* Other West Bengal Locations Inter-linking */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-white/10">
-        <div className="flex flex-col sm:flex-row items-center justify-between mb-6 gap-4">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 border-t border-white/10 space-y-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Globe2 className="w-4 h-4 text-[#F27D26]" />
-              <span>Explore Other Service Locations in West Bengal</span>
+            <h3 className="text-lg font-bold text-white flex items-center gap-2">
+              <Globe2 className="w-5 h-5 text-[#F27D26]" />
+              <span>Explore Other Service Hubs in West Bengal</span>
             </h3>
-            <p className="text-xs text-white/50 mt-0.5">
-              Browse our local digital marketing &amp; web development hubs across Bengal.
+            <p className="text-xs text-white/50 mt-1">
+              Browse our local digital marketing, web engineering &amp; app development hubs across Bengal.
             </p>
           </div>
           <Link
             href={ROUTES.LOCATIONS}
-            className="text-xs font-mono text-[#F27D26] hover:underline flex items-center gap-1"
+            className="text-xs font-mono text-[#F27D26] hover:underline flex items-center gap-1.5 shrink-0"
           >
             <span>View All Regional Centers</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {WEST_BENGAL_CITY_NAMES.filter((c) => c !== location.name).map((otherCity) => {
-            const otherSlug = otherCity.toLowerCase().replace(/\s+/g, '-');
-            return (
-              <Link
-                key={otherCity}
-                href={getLocationRoute(otherSlug)}
-                className="px-3 py-1.5 rounded-xl bg-[#141414] hover:bg-[#1C1C1C] border border-white/10 hover:border-[#F27D26]/40 text-xs text-white/70 hover:text-white transition-all font-mono"
-              >
-                {otherCity}
-              </Link>
-            );
-          })}
+        {/* Dynamic Location Hub Grid (Cards / Compact) */}
+        <LocationHubGrid
+          id="location-detail-other-hubs"
+          cities={WEST_BENGAL_CITY_NAMES}
+          excludeCity={location.name}
+          variant="compact"
+          columns={4}
+          limit={8}
+          showDistance={true}
+        />
+
+        {/* All Remaining West Bengal Cities Quick Index */}
+        <div className="pt-4 border-t border-white/5">
+          <p className="text-[11px] font-mono text-white/40 uppercase tracking-wider font-bold mb-3">
+            All Regional Coverage
+          </p>
+          <LocationHubGrid
+            id="location-detail-all-pills"
+            cities={WEST_BENGAL_CITY_NAMES}
+            excludeCity={location.name}
+            variant="pills"
+          />
         </div>
       </section>
     </div>

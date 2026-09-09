@@ -8,6 +8,42 @@ import {
 import { BreadcrumbItem } from '../types';
 import { servicesData, getServiceBySlug } from '../content/services';
 import { LOCAL_BUSINESS_BASE_DATA } from './schema';
+import { getLocationBySlug } from '../config/keywords';
+
+/**
+ * Returns the primary location-based keyword for a given service and location name.
+ * e.g., 'best digital marketing agency in Kolkata', 'best web development agency in Siliguri'
+ */
+export function getServicePrimaryLocationKeyword(
+  serviceSlug: string,
+  locationName: string = 'Kolkata'
+): string {
+  const loc = locationName || 'Kolkata';
+  switch (serviceSlug) {
+    case 'seo-marketing':
+      return `best digital marketing agency in ${loc}`;
+    case 'web-development':
+      return `best web development agency in ${loc}`;
+    case 'mobile-app-development':
+      return `best mobile app development company in ${loc}`;
+    case 'creative-production':
+      return `best creative agency in ${loc}`;
+    case 'video-editing':
+      return `best video editing agency in ${loc}`;
+    case 'ad-creatives':
+      return `best digital marketing and ad creative agency in ${loc}`;
+    case 'branding':
+      return `best branding agency in ${loc}`;
+    case 'social-campaigns':
+      return `best social media marketing agency in ${loc}`;
+    case 'event-management':
+      return `best event management company in ${loc}`;
+    case 'studio-booking':
+      return `best photo and video studio space in ${loc}`;
+    default:
+      return `best digital marketing agency in ${loc}`;
+  }
+}
 
 export interface DynamicSeoContext {
   serviceName?: string;
@@ -252,14 +288,32 @@ export class SeoMetadataManager {
     const serviceContent = getServiceBySlug(slug);
 
     const name = serviceDef?.name || serviceContent?.name || slug;
-    const serviceTitle = serviceDef?.serviceTitle || serviceContent?.title || `${name} Services`;
+    const targetCity = customContext?.location || customContext?.city || this.config.site.contact.city || 'Kolkata';
+    const primaryLocationKeyword = getServicePrimaryLocationKeyword(slug, targetCity);
+
+    let serviceTitle = serviceDef?.serviceTitle || serviceContent?.title || `${name} Services`;
     const category = serviceDef?.category || serviceContent?.category || 'Engineering';
     const startingPrice = serviceDef?.startingPrice || serviceContent?.startingPrice || '₹10,000';
     const turnaround = serviceDef?.turnaround || serviceContent?.turnaround || '2 - 4 Weeks';
-    const h1 = serviceDef?.h1 || serviceContent?.h1 || serviceTitle;
+    let h1 = serviceDef?.h1 || serviceContent?.h1 || serviceTitle;
     const shortDesc = serviceContent?.shortDesc || '';
     const fullDesc = serviceContent?.fullDesc || '';
     const canonical = serviceDef?.canonical || `https://posterscraft.com/${slug}`;
+
+    let title = serviceDef?.title;
+    let metaTitle = serviceDef?.metaTitle;
+    let metaDescription = serviceDef?.metaDescription;
+    let keywords = serviceDef?.keywords;
+
+    // Dynamically inject target location into primary keywords, H1, titles, and descriptions if non-default city is requested
+    if (targetCity.toLowerCase() !== 'kolkata') {
+      serviceTitle = serviceTitle.replace(/Kolkata/gi, targetCity);
+      h1 = h1.replace(/Kolkata/gi, targetCity);
+      if (title) title = title.replace(/Kolkata/gi, targetCity);
+      if (metaTitle) metaTitle = metaTitle.replace(/Kolkata/gi, targetCity);
+      if (metaDescription) metaDescription = metaDescription.replace(/Kolkata/gi, targetCity);
+      if (keywords) keywords = keywords.replace(/Kolkata/gi, targetCity);
+    }
 
     const context: DynamicSeoContext = {
       serviceName: name,
@@ -273,7 +327,9 @@ export class SeoMetadataManager {
       shortDesc,
       fullDesc,
       slug,
-      city: this.config.site.contact.city,
+      city: targetCity,
+      location: targetCity,
+      primaryLocationKeyword,
       locality: this.config.site.contact.locality,
       state: this.config.site.contact.state,
       country: this.config.site.contact.country,
@@ -282,19 +338,16 @@ export class SeoMetadataManager {
     };
 
     // Determine final Title: explicit override > template interpolation > fallback
-    let title = serviceDef?.title;
     if (!title) {
       title = this.interpolate(this.config.serviceTemplates.titleTemplate, context);
     }
 
     // Determine Meta Title
-    let metaTitle = serviceDef?.metaTitle;
     if (!metaTitle) {
       metaTitle = this.interpolate(this.config.serviceTemplates.metaTitleTemplate, context);
     }
 
     // Determine Meta Description: explicit override > template interpolation > fallback
-    let metaDescription = serviceDef?.metaDescription;
     if (!metaDescription) {
       metaDescription = this.interpolate(
         this.config.serviceTemplates.metaDescriptionTemplate,
@@ -303,7 +356,6 @@ export class SeoMetadataManager {
     }
 
     // Keywords
-    let keywords = serviceDef?.keywords;
     if (!keywords) {
       keywords = this.interpolate(this.config.serviceTemplates.keywordsTemplate, context);
     }
@@ -451,6 +503,12 @@ export class SeoMetadataManager {
       return this.getMetadataForService(serviceSlug, customContext);
     }
 
+    // Check if this route is a location hub page: /locations/:slug or /location/:slug
+    if (normalized.startsWith('/locations/') || normalized.startsWith('/location/')) {
+      const locSlug = normalized.replace(/^\/locations?\//, '').trim();
+      return this.getMetadataForLocation(locSlug, customContext);
+    }
+
     // Standard static route lookup
     const routeConfig =
       this.config.routes[normalized] ||
@@ -516,6 +574,120 @@ export class SeoMetadataManager {
         title: routeConfig.metaTitle || routeConfig.title,
         description: routeConfig.metaDescription,
         image: routeConfig.ogImage || this.config.site.defaultOgImage,
+        creator: this.config.site.twitterHandle,
+      },
+      breadcrumbs,
+      jsonLd,
+      crawlability,
+    };
+  }
+
+  /**
+   * Resolves complete SEO metadata for any regional Location Hub (City or State)
+   * Injecting primary location-based keywords into Title, H1, Meta Description, and JSON-LD.
+   */
+  public getMetadataForLocation(
+    slug: string,
+    customContext?: DynamicSeoContext
+  ): ResolvedSeoMetadata {
+    const loc = getLocationBySlug(slug);
+    const name = loc?.name || slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+
+    const primaryKeyword = loc ? loc.services.digitalMarketingAgency : `Best Digital Marketing Agency in ${name}`;
+    const secondaryKeyword = loc ? loc.services.websiteDevelopmentCompany : `Best Website Development Company in ${name}`;
+    const h1 = `${primaryKeyword} & ${secondaryKeyword}`;
+    const title = `${primaryKeyword} & ${secondaryKeyword} | PostersCraft`;
+    const metaTitle = `${primaryKeyword} | PostersCraft ${name}`;
+    const metaDescription =
+      loc?.metaDescription ||
+      `Looking for the best digital marketing agency in ${name} or top website development company in ${name}? PostersCraft delivers high-ROI SEO, custom web engineering, and mobile apps.`;
+    const canonical = `https://posterscraft.com/locations/${slug}`;
+    const keywords = loc
+      ? loc.keywords.join(', ')
+      : `${primaryKeyword}, ${secondaryKeyword}, digital marketing agency ${name}, website development company ${name}`;
+
+    const breadcrumbs: BreadcrumbItem[] = [
+      { name: 'Home', item: 'https://posterscraft.com/' },
+      { name: 'Locations', item: 'https://posterscraft.com/locations' },
+      { name, item: canonical },
+    ];
+
+    const jsonLd: object[] = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: crumb.name,
+          item: crumb.item,
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: `PostersCraft - ${name} Digital Marketing & Web Development Hub`,
+        url: canonical,
+        telephone: this.config.site.contact.telephone,
+        email: this.config.site.contact.email,
+        description: metaDescription,
+        address: LOCAL_BUSINESS_BASE_DATA.addresses,
+        areaServed: {
+          '@type': loc?.type === 'state' ? 'AdministrativeArea' : 'City',
+          name,
+        },
+      },
+    ];
+
+    if (loc?.faqs && loc.faqs.length > 0) {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: loc.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
+    const crawlability = this.analyzeCrawlability({
+      title,
+      metaDescription,
+      canonical,
+      robots: 'index, follow, max-image-preview:large',
+      jsonLd,
+    });
+
+    return {
+      route: `/locations/${slug}`,
+      slug,
+      isServicePage: false,
+      title,
+      metaTitle,
+      metaDescription,
+      h1,
+      canonical,
+      keywords,
+      robots: 'index, follow, max-image-preview:large',
+      googlebot: this.config.site.googlebot,
+      og: {
+        title: metaTitle || title,
+        description: metaDescription,
+        url: canonical,
+        type: 'website',
+        image: this.config.site.defaultOgImage,
+        siteName: this.config.site.siteName,
+        locale: this.config.site.locale,
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: metaTitle || title,
+        description: metaDescription,
+        image: this.config.site.defaultOgImage,
         creator: this.config.site.twitterHandle,
       },
       breadcrumbs,
