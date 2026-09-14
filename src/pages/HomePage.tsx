@@ -5,6 +5,7 @@ import { ServicesGrid } from '../components/sections/ServicesGrid';
 import { ProductsSection } from '../components/sections/ProductsSection';
 import { TechStackCarousel } from '../components/sections/TechStackCarousel';
 import { PortfolioSection } from '../components/sections/PortfolioSection';
+import { Testimonials } from '../components/sections/Testimonials';
 import { ClientsMarquee } from '../components/sections/ClientsMarquee';
 import { ProjectBriefForm } from '../components/sections/ProjectBriefForm';
 import { CTASection } from '../components/sections/CTASection';
@@ -137,7 +138,17 @@ export const HomePage: React.FC = () => {
         <PortfolioSection limit={6} showSearch={false} />
       </motion.div>
 
-      {/* 6. Clients Network & Verified Case Outcomes */}
+      {/* 6. Testimonials - Carousel of Client Success Stories */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+      >
+        <Testimonials id="testimonials" />
+      </motion.div>
+
+      {/* 7. Clients Network & Verified Case Outcomes */}
       <motion.div
         initial="hidden"
         whileInView="visible"

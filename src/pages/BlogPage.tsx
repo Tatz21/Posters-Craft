@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { blogPostsData } from '../content/blog';
 import { BlogPost } from '../types';
 import { CTASection } from '../components/sections/CTASection';
 import { BlogListSkeleton } from '../components/ui/Skeleton';
+import { ReadingProgressBar } from '../components/ui/ReadingProgressBar';
 import { Calendar, Clock, Tag, ArrowRight, User, BookOpen } from 'lucide-react';
 
 export const BlogPage: React.FC = () => {
@@ -28,6 +29,9 @@ export const BlogPage: React.FC = () => {
 
   return (
     <div className="py-12 space-y-20">
+      {/* Subtle Top Reading Progress Bar for Blog & Article Deep Dives */}
+      <ReadingProgressBar showBadge={true} label="Article reading progress" />
+
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
         <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-4">
@@ -148,7 +152,10 @@ export const BlogPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="space-y-4 overflow-y-auto pr-2 text-sm text-white/70 leading-relaxed">
+            <div
+              data-reading-content="true"
+              className="space-y-4 overflow-y-auto pr-2 text-sm text-white/70 leading-relaxed"
+            >
               {selectedPost.content.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}

@@ -557,11 +557,11 @@ export const seoConfig: SeoConfigFile = {
       title: 'Digital Products & Developer Tools | PostersCraft Studio',
       metaTitle: 'In-House Products & Developer Tools | PostersCraft',
       metaDescription:
-        'Explore PostersCraft in-house software products, developer tools, and creator utilities, including Repo Readme Bot and Lumina Studio OS.',
+        'Explore PostersCraft in-house software products, developer tools, and creator utilities, including PostersCraft QR Generator, Repo Readme Bot, FaviGenerator, and Lumina Studio OS.',
       h1: 'PostersCraft Products & Capabilities',
       canonical: 'https://posterscraft.com/products',
       keywords:
-        'PostersCraft products, developer tools, Repo Readme Bot, Lumina Studio OS, software tools Kolkata, AI tools, creator platforms',
+        'PostersCraft products, developer tools, PostersCraft QR Generator, QR code generator, FaviGenerator, favicon generator, Repo Readme Bot, Lumina Studio OS, software tools Kolkata, AI tools',
       schemaType: 'CollectionPage',
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },

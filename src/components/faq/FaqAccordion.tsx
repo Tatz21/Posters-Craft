@@ -230,16 +230,26 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                 )}
               </AnimatePresence>
 
-              {/* Accordion Header Button */}
-              <button
-                type="button"
-                onClick={() => toggleItem(item.id)}
-                aria-expanded={isOpen}
-                aria-controls={`faq-panel-${item.id}`}
-                id={`faq-trigger-${item.id}`}
-                className="w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-start sm:items-center justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F27D26]/60 rounded-2xl cursor-pointer select-none group"
+              {/* Accordion Header Bar */}
+              <div
+                onClick={(e) => {
+                  if (!(e.target as HTMLElement).closest('[data-copy-button]')) {
+                    toggleItem(item.id);
+                  }
+                }}
+                className="w-full px-5 py-4 sm:px-6 sm:py-5 text-left flex items-start sm:items-center justify-between gap-4 rounded-2xl cursor-pointer select-none group"
               >
-                <div className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleItem(item.id);
+                  }}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${item.id}`}
+                  id={`faq-trigger-${item.id}`}
+                  className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F27D26]/60 rounded-lg cursor-pointer"
+                >
                   {/* Question Index Badge */}
                   <span
                     className={`font-mono text-xs font-semibold px-2 py-0.5 rounded-md flex-shrink-0 transition-colors ${
@@ -259,7 +269,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   )}
 
                   {/* Question Heading */}
-                  <h3
+                  <span
                     className={`text-sm sm:text-base font-medium tracking-tight transition-colors leading-snug flex-1 ${
                       isOpen
                         ? 'text-[#F5F5F0] font-semibold'
@@ -267,16 +277,17 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                     }`}
                   >
                     <HighlightMatch text={item.question} query={searchQuery} />
-                  </h3>
-                </div>
+                  </span>
+                </button>
 
                 {/* Right controls: Share & Smooth Animated Rotating Chevron */}
                 <div className="flex items-center gap-2 flex-shrink-0 ml-2 mt-0.5 sm:mt-0">
                   <button
                     type="button"
+                    data-copy-button="true"
                     onClick={(e) => handleCopyLink(item.id, item.question, e)}
                     title="Copy direct question link"
-                    className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1 rounded hover:bg-white/10 text-white/40 hover:text-white"
+                    className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1.5 rounded hover:bg-white/10 text-white/40 hover:text-white cursor-pointer"
                     aria-label="Copy link to question"
                   >
                     {isCopied ? (
@@ -286,19 +297,24 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                     )}
                   </button>
 
-                  <motion.div
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    className={`w-7 h-7 rounded-full flex items-center justify-center border transition-colors ${
-                      isOpen
-                        ? 'bg-[#F27D26]/10 border-[#F27D26]/40 text-[#F27D26]'
-                        : 'bg-white/5 border-white/10 text-white/40 group-hover:text-white group-hover:border-white/20'
-                    }`}
+                  <div
+                    aria-hidden="true"
+                    className="cursor-pointer"
                   >
-                    <ChevronDown className="w-4 h-4" />
-                  </motion.div>
+                    <motion.div
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                      className={`w-7 h-7 rounded-full flex items-center justify-center border transition-colors ${
+                        isOpen
+                          ? 'bg-[#F27D26]/10 border-[#F27D26]/40 text-[#F27D26]'
+                          : 'bg-white/5 border-white/10 text-white/40 group-hover:text-white group-hover:border-white/20'
+                      }`}
+                    >
+                      <ChevronDown className="w-4 h-4" />
+                    </motion.div>
+                  </div>
                 </div>
-              </button>
+              </div>
 
               {/* Smooth Animated Collapsible Content */}
               <AnimatePresence initial={false}>

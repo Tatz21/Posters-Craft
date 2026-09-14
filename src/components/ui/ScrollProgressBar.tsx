@@ -1,7 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useSpring, useMotionValue } from 'framer-motion';
+import { useRouter } from '../../lib/router';
+import { servicesData } from '../../content/services';
 
 export const ScrollProgressBar: React.FC = () => {
+  const { currentPath } = useRouter();
+  const isReadingPage =
+    currentPath === '/blog' ||
+    currentPath.startsWith('/blog/') ||
+    currentPath.startsWith('/services/') ||
+    servicesData.some((s) => `/${s.slug}` === currentPath);
+
   const scrollProgress = useMotionValue(0);
   const scaleX = useSpring(scrollProgress, {
     stiffness: 400,
@@ -11,6 +20,8 @@ export const ScrollProgressBar: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (isReadingPage) return;
+
     const updateProgress = () => {
       const mainEl = document.querySelector('main');
       let progress = 0;
@@ -50,7 +61,11 @@ export const ScrollProgressBar: React.FC = () => {
       window.removeEventListener('scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
     };
-  }, [scrollProgress]);
+  }, [scrollProgress, isReadingPage]);
+
+  if (isReadingPage) {
+    return null;
+  }
 
   return (
     <div

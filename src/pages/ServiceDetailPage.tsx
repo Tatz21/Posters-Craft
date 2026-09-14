@@ -4,6 +4,7 @@ import { ProjectBriefForm } from '../components/sections/ProjectBriefForm';
 import { CTASection } from '../components/sections/CTASection';
 import { ServiceDetailSkeleton } from '../components/ui/Skeleton';
 import { FaqAccordion, AccordionFaqItem } from '../components/faq/FaqAccordion';
+import { ReadingProgressBar } from '../components/ui/ReadingProgressBar';
 import { Link, useRouter } from '../lib/router';
 import { getServiceRoute, ROUTES } from '../lib/links';
 import {
@@ -54,6 +55,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ slug: prop
 
   return (
     <div className="py-12 space-y-20">
+      {/* Subtle Top Reading Progress Bar for Long-Form Service Breakdown */}
+      <ReadingProgressBar showBadge={true} label={`Reading ${service.name}`} />
+
       {/* Service Header / Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl bg-[#141414] border border-white/10 p-6 sm:p-12 shadow-2xl relative overflow-hidden">
