@@ -14,6 +14,7 @@ export const ROUTES = {
   TERMS: '/terms',
   REFUND: '/refund-policy',
   LOCATIONS: '/locations',
+  PRODUCTS: '/products',
   
   // Dedicated Service Routes (10 Distinct Core Services)
   WEB_DEV: '/web-development',

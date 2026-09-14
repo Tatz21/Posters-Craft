@@ -1,4 +1,68 @@
+# PostersCraft Robots Directive
+# Studio: PostersCraft - Web Development, Mobile Apps, SEO & Creative Production
+# Location: Kolkata, West Bengal, India
+
 User-agent: *
 Allow: /
+Allow: /services
+Allow: /services/*
+Allow: /locations
+Allow: /locations/*
+Allow: /web-development
+Allow: /mobile-app-development
+Allow: /seo-marketing
+Allow: /creative-production
+Allow: /video-editing
+Allow: /ad-creatives
+Allow: /branding
+Allow: /social-campaigns
+Allow: /event-management
+Allow: /studio-booking
+Allow: /studio
+Allow: /portfolio
+Allow: /clients
+Allow: /case-studies
+Allow: /pricing
+Allow: /about
+Allow: /blog
+Allow: /faq
+Allow: /contact
+Allow: /privacy-policy
+Allow: /terms
+Allow: /refund-policy
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin/
+Disallow: /cdn-cgi/
 
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# AI Crawlers & Indexers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Canonical Sitemap Declaration
 Sitemap: https://posterscraft.com/sitemap.xml

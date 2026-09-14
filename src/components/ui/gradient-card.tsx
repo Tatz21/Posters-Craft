@@ -1,99 +1,217 @@
-import React from 'react';
-import { motion, HTMLMotionProps } from 'framer-motion';
-import { cn } from '../../lib/utils';
+// src/components/ui/gradient-card.tsx
 
-export interface GradientCardProps extends HTMLMotionProps<'div'> {
-  children?: React.ReactNode;
-  className?: string;
-  containerClassName?: string;
-  gradientClassName?: string;
-  glow?: boolean;
-  glowColor?: string;
-  badge?: string;
-  icon?: React.ReactNode;
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { ArrowRight, Eye } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
+// Define variants for the card's overall style using cva
+const cardVariants = cva(
+  "relative flex flex-col justify-between h-full w-full overflow-hidden rounded-2xl p-7 sm:p-8 shadow-sm transition-shadow duration-300 hover:shadow-xl cursor-pointer group select-none",
+  {
+    variants: {
+      gradient: {
+        orange: "bg-gradient-to-br from-orange-100 to-amber-200/50 text-neutral-900 border border-orange-200/80 hover:border-orange-300",
+        gray: "bg-gradient-to-br from-slate-100 to-slate-200/50 text-neutral-900 border border-slate-200/80 hover:border-slate-300",
+        purple: "bg-gradient-to-br from-purple-100 to-indigo-200/50 text-neutral-900 border border-purple-200/80 hover:border-purple-300",
+        green: "bg-gradient-to-br from-emerald-100 to-teal-200/50 text-neutral-900 border border-emerald-200/80 hover:border-emerald-300",
+        blue: "bg-gradient-to-br from-blue-100 to-cyan-200/50 text-neutral-900 border border-blue-200/80 hover:border-blue-300",
+      },
+    },
+    defaultVariants: {
+      gradient: "gray",
+    },
+  }
+);
+
+// Define the props interface for type safety and reusability
+export interface GradientCardProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onAnimationStart" | "onDragStart" | "onDragEnd" | "onDrag">,
+    VariantProps<typeof cardVariants> {
+  badgeText?: string;
+  badgeColor?: string; // Hex color string, e.g., "#FF5733"
   title?: string;
   description?: string;
+  ctaText?: string;
+  ctaHref?: string;
+  imageUrl?: string; // Retained for interface compatibility, but photos are NOT rendered on product cards
+  containerClassName?: string;
+  glowColor?: string;
+  glow?: boolean;
+  children?: React.ReactNode;
+  onHoverView?: (e: React.MouseEvent) => void;
+  hoverViewText?: string;
+  showHoverViewBadge?: boolean;
 }
 
-export const GradientCard: React.FC<GradientCardProps> = ({
-  children,
-  className,
-  containerClassName,
-  gradientClassName,
-  glow = true,
-  glowColor = 'rgba(242, 125, 38, 0.18)',
-  badge,
-  icon,
-  title,
-  description,
-  ...props
-}) => {
-  return (
-    <motion.div
-      whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
-      className={cn(
-        'group relative rounded-2xl p-[1px] transition-all duration-300',
-        'bg-gradient-to-b from-black/10 via-black/5 to-transparent dark:from-white/15 dark:via-white/5 dark:to-transparent',
-        'hover:from-[#F27D26]/60 hover:via-[#ff8e3d]/30 hover:to-transparent',
-        containerClassName
-      )}
-      {...props}
-    >
-      {/* Ambient background glow on hover */}
-      {glow && (
-        <div
-          className="absolute -inset-0.5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl -z-10 pointer-events-none"
-          style={{ background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)` }}
-        />
-      )}
+const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
+  (
+    {
+      className,
+      containerClassName,
+      gradient,
+      badgeText,
+      badgeColor,
+      title,
+      description,
+      ctaText,
+      ctaHref,
+      children,
+      onClick,
+      onHoverView,
+      hoverViewText = "Hover View",
+      showHoverViewBadge = true,
+      ...props
+    },
+    ref
+  ) => {
+    // Interactive 3D tilt physics using Framer Motion
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
 
-      {/* Inner Card Container */}
-      <div
-        className={cn(
-          'relative h-full w-full rounded-[15px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden',
-          'bg-white text-neutral-900 border border-black/[0.08] shadow-[0_1px_3px_rgba(0,0,0,0.04),0_4px_16px_rgba(0,0,0,0.03)]',
-          'dark:bg-[#121212] dark:text-[#F5F5F0] dark:border-white/5 dark:shadow-none',
-          className
-        )}
+    const mouseXSpring = useSpring(x, { stiffness: 350, damping: 25 });
+    const mouseYSpring = useSpring(y, { stiffness: 350, damping: 25 });
+
+    // Subtle, studio-grade tilt range: maximum ~5 degrees
+    const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [5, -5]);
+    const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-5, 5]);
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+      const xPct = mouseX / rect.width - 0.5;
+      const yPct = mouseY / rect.height - 0.5;
+      x.set(xPct);
+      y.set(yPct);
+    };
+
+    const handleMouseLeave = () => {
+      x.set(0);
+      y.set(0);
+    };
+
+    const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+      if (onClick) {
+        onClick(e);
+      }
+      if (ctaHref && !e.defaultPrevented) {
+        const target = e.target as HTMLElement;
+        if (target.closest("a, button")) {
+          return;
+        }
+        if (ctaHref.startsWith("http://") || ctaHref.startsWith("https://")) {
+          window.open(ctaHref, "_blank", "noopener,noreferrer");
+        } else {
+          window.location.href = ctaHref;
+        }
+      }
+    };
+
+    const handleHoverViewClick = (e: React.MouseEvent) => {
+      e.stopPropagation();
+      e.preventDefault();
+      if (onHoverView) {
+        onHoverView(e);
+      } else if (ctaHref) {
+        if (ctaHref.startsWith("http://") || ctaHref.startsWith("https://")) {
+          window.open(ctaHref, "_blank", "noopener,noreferrer");
+        } else {
+          window.location.href = ctaHref;
+        }
+      }
+    };
+
+    return (
+      <motion.div
+        ref={ref}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d",
+        }}
+        whileHover={{ scale: 1.025 }}
+        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className={cn("h-full [perspective:1000px]", containerClassName)}
+        onClick={handleCardClick}
       >
-        {/* Subtle decorative radial light */}
-        <div className="absolute top-0 right-0 w-36 h-36 bg-black/[0.02] dark:bg-white/[0.03] rounded-full blur-2xl pointer-events-none group-hover:bg-[#F27D26]/10 transition-colors" />
+        <div
+          className={cn(cardVariants({ gradient }), className)}
+          {...props}
+        >
+          {/* Subtle light sweep on hover */}
+          <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-        {/* Header slot if badge, icon or title passed */}
-        {(badge || icon || title) && (
-          <div className="mb-4">
-            <div className="flex items-center justify-between gap-3 mb-3">
-              {icon && (
-                <div className="w-10 h-10 rounded-xl bg-neutral-100 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[#F27D26] group-hover:scale-105 transition-transform">
-                  {icon}
-                </div>
-              )}
-              {badge && (
-                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium tracking-wide bg-neutral-100 dark:bg-white/5 border border-black/10 dark:border-white/10 text-neutral-700 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition-colors">
-                  {badge}
-                </span>
+          {/* Hover View Badge Button */}
+          {showHoverViewBadge && (
+            <button
+              type="button"
+              onClick={handleHoverViewClick}
+              className="absolute top-5 right-5 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 text-neutral-900 text-xs font-mono font-medium shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-1 group-hover:translate-y-0 border border-black/10 hover:bg-white hover:scale-105 active:scale-95 cursor-pointer"
+              title="Click to view details or launch"
+            >
+              <Eye className="w-3.5 h-3.5 text-neutral-800" />
+              <span>{hoverViewText}</span>
+            </button>
+          )}
+
+          {/* NOTE: Strictly no photos/images on hover on product cards per instructions */}
+
+          {/* Card Content or Custom Children */}
+          {children ? (
+            <div className="z-10 flex flex-col h-full">{children}</div>
+          ) : (
+            <div className="z-10 flex flex-col h-full justify-between">
+              <div>
+                {/* Top Badge */}
+                {badgeText && (
+                  <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs sm:text-sm font-semibold text-neutral-800 backdrop-blur-md w-fit border border-black/10 shadow-xs">
+                    <span
+                      className="h-2 w-2 rounded-full flex-shrink-0"
+                      style={{ backgroundColor: badgeColor || "#F27D26" }}
+                    />
+                    <span>{badgeText}</span>
+                  </div>
+                )}
+
+                {/* Title and Description */}
+                {title && (
+                  <h3 className="text-2xl sm:text-3xl font-bold mb-2 tracking-tight text-neutral-900">
+                    {title}
+                  </h3>
+                )}
+                {description && (
+                  <p className="text-neutral-700 max-w-sm text-sm sm:text-base leading-relaxed">
+                    {description}
+                  </p>
+                )}
+              </div>
+
+              {/* Call to Action Link */}
+              {ctaText && ctaHref && (
+                <a
+                  href={ctaHref}
+                  target={ctaHref.startsWith("http") ? "_blank" : undefined}
+                  rel={ctaHref.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="group/btn mt-6 inline-flex items-center gap-2 text-sm font-bold text-neutral-900 hover:text-black transition-colors"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span>{ctaText}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
+                </a>
               )}
             </div>
+          )}
+        </div>
+      </motion.div>
+    );
+  }
+);
+GradientCard.displayName = "GradientCard";
 
-            {title && (
-              <h3 className="text-lg sm:text-xl font-bold tracking-tight text-neutral-900 dark:text-[#F5F5F0] transition-colors">
-                {title}
-              </h3>
-            )}
-
-            {description && (
-              <p className="mt-1.5 text-xs sm:text-sm text-neutral-600 dark:text-white/60 leading-relaxed">
-                {description}
-              </p>
-            )}
-          </div>
-        )}
-
-        {/* Main Content Body */}
-        {children}
-      </div>
-    </motion.div>
-  );
-};
-
+export { GradientCard, cardVariants };
 export default GradientCard;

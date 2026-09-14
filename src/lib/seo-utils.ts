@@ -20,6 +20,7 @@ export function getAllSitemapUrls(baseUrl: string = 'https://posterscraft.com'):
     // 1. Core Primary Studio Pages
     { url: `${domain}/`, lastmod: today, changefreq: 'daily', priority: 1.0 },
     { url: `${domain}/services`, lastmod: today, changefreq: 'weekly', priority: 0.95 },
+    { url: `${domain}/products`, lastmod: today, changefreq: 'weekly', priority: 0.9 },
     { url: `${domain}/locations`, lastmod: today, changefreq: 'weekly', priority: 0.95 },
     { url: `${domain}/pricing`, lastmod: today, changefreq: 'weekly', priority: 0.85 },
     { url: `${domain}/portfolio`, lastmod: today, changefreq: 'weekly', priority: 0.85 },

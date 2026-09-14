@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { servicesData } from '../../content/services';
-import { Link } from '../../lib/router';
+import { ServiceItem } from '../../types';
+import { Link, useRouter } from '../../lib/router';
 import { getServiceRoute } from '../../lib/links';
 import { GradientCard } from '../ui/gradient-card';
+import { HoverViewModal } from '../ui/HoverViewModal';
 import {
   Globe,
   Smartphone,
@@ -38,8 +40,21 @@ interface ServicesGridProps {
   showCategoryFilter?: boolean;
 }
 
+const getServiceGradient = (service: ServiceItem, index: number): 'orange' | 'purple' | 'green' | 'blue' | 'gray' => {
+  const cat = service.category.toLowerCase();
+  const slug = service.slug.toLowerCase();
+  if (cat.includes('engineering') || slug.includes('ai') || slug.includes('web')) return 'purple';
+  if (slug.includes('mobile') || slug.includes('app')) return 'blue';
+  if (cat.includes('creative') || cat.includes('studio') || cat.includes('video') || slug.includes('brand')) return 'orange';
+  if (cat.includes('growth') || slug.includes('seo') || slug.includes('ads') || slug.includes('marketing')) return 'green';
+  const cycle: ('orange' | 'purple' | 'green' | 'blue' | 'gray')[] = ['purple', 'blue', 'orange', 'green', 'gray'];
+  return cycle[index % cycle.length];
+};
+
 export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryFilter = true }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
+  const router = useRouter();
 
   const categories = ['All', 'Engineering', 'Growth', 'Creative', 'Video', 'Production', 'Studio'];
 
@@ -51,32 +66,37 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryF
   const displayedServices = limit ? filteredServices.slice(0, limit) : filteredServices;
 
   return (
-    <section id="services-section" className="py-16 sm:py-24 bg-[#0A0A0A] border-b border-white/10 relative transition-colors">
+    <section id="services" className="py-20 sm:py-28 bg-[#0A0A0A] border-b border-white/10 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-2.5">
-            Capabilities &amp; Disciplines
-          </p>
-          <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-[#F5F5F0]">
-            Web Development &amp; <span className="font-serif italic text-white">Marketing Agency Capabilities</span>
-          </h2>
-          <p className="mt-3.5 text-xs sm:text-sm text-white/60 leading-relaxed max-w-2xl mx-auto">
-            As a top-rated <strong className="text-white/80 font-normal">web development agency in Kolkata</strong> and full-service <strong className="text-white/80 font-normal">marketing agency in Kolkata</strong>, our studio delivers custom <strong className="text-white/80 font-normal">web development</strong>, mobile apps, and growth-focused <strong className="text-white/80 font-normal">marketing agency</strong> campaigns with proven ROI.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+          <div className="max-w-2xl">
+            <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-3">
+              Core Capabilities &amp; Disciplines
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-[#F5F5F0]">
+              Full-Spectrum <span className="font-serif italic text-white font-normal">Agency Services</span>
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-white/60 leading-relaxed">
+              From web engineering and mobile app architecture to 4K video reels and professional studio bookings, PostersCraft executes every layer of your digital presence.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono text-white/40">Filter by category:</span>
+          </div>
         </div>
 
-        {/* Category Filter Pills: Responsive and touch-friendly */}
+        {/* Category Pill Filters */}
         {showCategoryFilter && (
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+          <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-10 no-scrollbar">
             {categories.map((cat) => (
               <button
                 key={cat}
-                type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-bold tracking-wider transition-all ${
+                className={`px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-all ${
                   selectedCategory === cat
-                    ? 'bg-[#E4E3E0] text-black shadow-md scale-105'
+                    ? 'bg-[#E4E3E0] text-black font-bold shadow-md'
                     : 'bg-[#141414] text-white/65 hover:text-white hover:bg-[#1C1C1C] border border-white/10'
                 }`}
               >
@@ -86,7 +106,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryF
           </div>
         )}
 
-        {/* Boxed Capabilities Grid Using GradientCard with Framer Motion Reveal-on-Scroll */}
+        {/* Boxed Capabilities Grid with Vibrant Gradients & Built-in Hover View */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -103,9 +123,10 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryF
           }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
         >
-          {displayedServices.map((service) => {
+          {displayedServices.map((service, idx) => {
             const Icon = iconMap[service.iconName] || Globe;
             const route = getServiceRoute(service.slug);
+            const gradient = getServiceGradient(service, idx);
 
             return (
               <motion.div
@@ -129,40 +150,43 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryF
               >
                 <GradientCard
                   containerClassName="h-full"
-                  className="bg-[#111111]"
-                  glowColor="rgba(242, 125, 38, 0.14)"
+                  gradient={gradient}
+                  hoverViewText="Hover View"
+                  onHoverView={() => setSelectedService(service)}
+                  onClick={() => router.push(route)}
+                  className="p-7"
                 >
                   <div className="flex flex-col h-full justify-between">
                     <div>
                       {/* Top Bar: Icon + File Tab */}
                       <div className="flex items-center justify-between mb-4">
-                        <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#F27D26] group-hover:scale-105 transition-transform">
-                          <Icon className="w-5 h-5" />
+                        <div className="w-11 h-11 rounded-xl bg-white/80 border border-black/10 flex items-center justify-center text-neutral-900 shadow-sm group-hover:scale-105 transition-transform">
+                          <Icon className="w-5 h-5 text-neutral-900" />
                         </div>
 
-                        <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#1A1A1A] text-white/50 border border-white/5">
+                        <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/70 text-neutral-800 border border-black/10 font-medium">
                           {service.fileTab}
                         </span>
                       </div>
 
                       {/* Title & Short Description */}
-                      <h3 className="text-lg sm:text-xl font-bold text-[#F5F5F0] mb-2 group-hover:text-white transition-colors">
-                        <Link href={route} className="focus:outline-none hover:text-[#F27D26] transition-colors">
+                      <h3 className="text-lg sm:text-xl font-bold text-neutral-900 mb-2 group-hover:text-black transition-colors">
+                        <Link href={route} className="focus:outline-none hover:underline">
                           {service.name}
                         </Link>
                       </h3>
-                      <p className="text-xs sm:text-sm text-white/60 leading-relaxed mb-5 line-clamp-3">
+                      <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed mb-5 line-clamp-3">
                         {service.shortDesc}
                       </p>
 
                       {/* Key Deliverables Preview */}
-                      <div className="space-y-1.5 mb-5 border-t border-white/10 pt-3.5">
-                        <span className="text-[9px] font-mono text-white/40 uppercase tracking-widest block font-bold">
+                      <div className="space-y-1.5 mb-5 border-t border-black/10 pt-3.5">
+                        <span className="text-[9px] font-mono text-neutral-800 uppercase tracking-widest block font-bold">
                           Key Deliverables:
                         </span>
-                        {service.deliverables.slice(0, 3).map((item, idx) => (
-                          <div key={idx} className="flex items-center gap-2 text-xs text-white/70">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#F27D26] flex-shrink-0" />
+                        {service.deliverables.slice(0, 3).map((item, dIdx) => (
+                          <div key={dIdx} className="flex items-center gap-2 text-xs text-neutral-800">
+                            <span className="w-1.5 h-1.5 rounded-full bg-neutral-900 flex-shrink-0" />
                             <span className="truncate">{item}</span>
                           </div>
                         ))}
@@ -170,26 +194,27 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryF
                     </div>
 
                     {/* Card Footer: Turnaround + Price + Deep Link */}
-                    <div className="pt-3.5 border-t border-white/10 flex items-center justify-between mt-auto">
+                    <div className="pt-3.5 border-t border-black/10 flex items-center justify-between mt-auto">
                       <div className="flex flex-col">
-                        <span className="text-[9px] text-white/40 uppercase font-mono tracking-wider">Turnaround</span>
-                        <span className="text-xs font-semibold text-white/80 flex items-center gap-1 mt-0.5">
-                          <Clock className="w-3 h-3 text-[#E4E3E0]" />
+                        <span className="text-[9px] text-neutral-600 uppercase font-mono tracking-wider">Turnaround</span>
+                        <span className="text-xs font-semibold text-neutral-900 flex items-center gap-1 mt-0.5">
+                          <Clock className="w-3 h-3 text-neutral-700" />
                           {service.turnaround}
                         </span>
                       </div>
 
                       <div className="flex flex-col text-right">
-                        <span className="text-[9px] text-white/40 uppercase font-mono tracking-wider">Starting At</span>
-                        <span className="text-xs font-bold text-[#F27D26] font-mono mt-0.5">
+                        <span className="text-[9px] text-neutral-600 uppercase font-mono tracking-wider">Starting At</span>
+                        <span className="text-xs font-bold text-neutral-900 font-mono mt-0.5">
                           {service.startingPrice}
                         </span>
                       </div>
 
                       <Link
                         href={route}
-                        className="w-8 h-8 rounded-full bg-[#1F1F1F] border border-white/10 text-white/70 hover:text-black hover:bg-[#E4E3E0] flex items-center justify-center transition-all group-hover:scale-105"
+                        className="w-8 h-8 rounded-full bg-neutral-900 text-white hover:bg-black flex items-center justify-center transition-all group-hover:scale-105 shadow-sm"
                         aria-label={`Explore ${service.name}`}
+                        onClick={(e) => e.stopPropagation()}
                       >
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
@@ -214,6 +239,25 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ limit, showCategoryF
           </div>
         )}
       </div>
+
+      {/* Hover View Modal for Selected Service */}
+      {selectedService && (
+        <HoverViewModal
+          isOpen={!!selectedService}
+          onClose={() => setSelectedService(null)}
+          data={{
+            title: selectedService.name,
+            badgeText: `${selectedService.category} • ${selectedService.turnaround}`,
+            badgeColor: '#F27D26',
+            description: selectedService.fullDesc || selectedService.shortDesc,
+            ctaText: `Explore ${selectedService.name} Service`,
+            ctaHref: getServiceRoute(selectedService.slug),
+            metrics: `Starting at ${selectedService.startingPrice}`,
+            highlights: selectedService.deliverables,
+            gradient: getServiceGradient(selectedService, 0),
+          }}
+        />
+      )}
     </section>
   );
 };

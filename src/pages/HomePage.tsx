@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { HeroSection } from '../components/hero/HeroSection';
 import { ServicesGrid } from '../components/sections/ServicesGrid';
+import { ProductsSection } from '../components/sections/ProductsSection';
 import { TechStackCarousel } from '../components/sections/TechStackCarousel';
 import { PortfolioSection } from '../components/sections/PortfolioSection';
 import { ClientsMarquee } from '../components/sections/ClientsMarquee';
@@ -55,7 +56,17 @@ export const HomePage: React.FC = () => {
         <ServicesGrid limit={6} showCategoryFilter={false} />
       </motion.div>
 
-      {/* 3. Dedicated Studio Spotlight Banner */}
+      {/* 3. Our In-House Products & Software Showcase */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: '-70px' }}
+        variants={sectionVariants}
+      >
+        <ProductsSection id="products" />
+      </motion.div>
+
+      {/* 4. Dedicated Studio Spotlight Banner */}
       <motion.section
         initial="hidden"
         whileInView="visible"

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, Copy, Check, Download, FileCode, CheckCircle2, ShieldCheck, Cpu } from 'lucide-react';
+import { getRobotsTxt, getLlmsTxt } from '../lib/machine-files';
+import { generateSitemapXml } from '../lib/seo-utils';
 
 interface MachineFileViewerPageProps {
   filePath: '/sitemap.xml' | '/robots.txt' | '/llms.txt' | string;
@@ -14,6 +16,13 @@ export const MachineFileViewerPage: React.FC<MachineFileViewerPageProps> = ({ fi
     let isMounted = true;
     setLoading(true);
 
+    const getFallbackContent = (path: string): string => {
+      if (path.includes('robots')) return getRobotsTxt();
+      if (path.includes('llms')) return getLlmsTxt();
+      if (path.includes('sitemap')) return generateSitemapXml();
+      return `// PostersCraft Machine File: ${path}`;
+    };
+
     fetch(filePath)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -21,14 +30,17 @@ export const MachineFileViewerPage: React.FC<MachineFileViewerPageProps> = ({ fi
       })
       .then((text) => {
         if (isMounted) {
-          setContent(text);
+          if (text && text.trim().length > 0 && !text.includes('<!DOCTYPE html>')) {
+            setContent(text);
+          } else {
+            setContent(getFallbackContent(filePath));
+          }
           setLoading(false);
         }
       })
-      .catch((err) => {
-        console.error('Failed to load file content:', err);
+      .catch(() => {
         if (isMounted) {
-          setContent(`// Failed to fetch ${filePath}. Please open directly using the Raw File link.`);
+          setContent(getFallbackContent(filePath));
           setLoading(false);
         }
       });

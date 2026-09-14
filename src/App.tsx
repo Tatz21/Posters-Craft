@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { HomePage } from './pages/HomePage';
 import { ServicesIndexPage } from './pages/ServicesIndexPage';
 import { ServiceDetailPage } from './pages/ServiceDetailPage';
+import { ProductsPage } from './pages/ProductsPage';
 import { StudioPage } from './pages/StudioPage';
 import { PortfolioPage } from './pages/PortfolioPage';
 import { ClientsPage } from './pages/ClientsPage';
@@ -43,6 +44,9 @@ const AppContent: React.FC = () => {
         return <HomePage />;
       case ROUTES.SERVICES:
         return <ServicesIndexPage />;
+      case ROUTES.PRODUCTS:
+      case '/products':
+        return <ProductsPage />;
       case ROUTES.STUDIO:
         return <StudioPage />;
       case ROUTES.PORTFOLIO:

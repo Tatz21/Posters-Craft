@@ -4,6 +4,7 @@ import { ROUTES } from '../lib/links';
 export const mainNavItems: NavItem[] = [
   { label: 'Home', href: ROUTES.HOME },
   { label: 'Services', href: ROUTES.SERVICES },
+  { label: 'Products', href: ROUTES.PRODUCTS },
   { label: 'Studio', href: ROUTES.STUDIO },
   { label: 'Portfolio', href: ROUTES.PORTFOLIO },
   { label: 'Clients', href: ROUTES.CLIENTS },
@@ -17,6 +18,7 @@ export const sidebarStructure = [
     group: 'WORKSPACE',
     items: [
       { label: 'home.tsx', href: ROUTES.HOME, fileType: 'tsx', icon: 'Code2' },
+      { label: 'products.ai', href: ROUTES.PRODUCTS, fileType: 'ai', icon: 'Cpu' },
       { label: 'services.xml', href: ROUTES.SERVICES, fileType: 'xml', icon: 'FolderTree' },
       { label: 'studio.tsx', href: ROUTES.STUDIO, fileType: 'tsx', icon: 'Video' },
       { label: 'portfolio.md', href: ROUTES.PORTFOLIO, fileType: 'md', icon: 'Layers' },
@@ -76,6 +78,7 @@ export const footerSections = {
     { label: 'Studio Space Booking', href: ROUTES.STUDIO_BOOKING },
   ],
   company: [
+    { label: 'Our Products & Labs', href: ROUTES.PRODUCTS },
     { label: 'About PostersCraft', href: ROUTES.ABOUT },
     { label: 'Our Baguiati Studio', href: ROUTES.STUDIO },
     { label: 'Client Success Stories', href: ROUTES.CLIENTS },

@@ -553,6 +553,21 @@ export const seoConfig: SeoConfigFile = {
         { name: 'Services', item: 'https://posterscraft.com/services' },
       ],
     },
+    [ROUTES.PRODUCTS]: {
+      title: 'Digital Products & Developer Tools | PostersCraft Studio',
+      metaTitle: 'In-House Products & Developer Tools | PostersCraft',
+      metaDescription:
+        'Explore PostersCraft in-house software products, developer tools, and creator utilities, including Repo Readme Bot and Lumina Studio OS.',
+      h1: 'PostersCraft Products & Capabilities',
+      canonical: 'https://posterscraft.com/products',
+      keywords:
+        'PostersCraft products, developer tools, Repo Readme Bot, Lumina Studio OS, software tools Kolkata, AI tools, creator platforms',
+      schemaType: 'CollectionPage',
+      breadcrumbs: [
+        { name: 'Home', item: 'https://posterscraft.com/' },
+        { name: 'Products', item: 'https://posterscraft.com/products' },
+      ],
+    },
     [ROUTES.STUDIO]: {
       title: 'Production Studio & Video Editing Suite Kolkata | PostersCraft',
       metaTitle: 'Our Studio | Video Editing & Production House | PostersCraft',
