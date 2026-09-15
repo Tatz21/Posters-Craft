@@ -112,6 +112,7 @@ export const MobileNav: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsSheetOpen(false)}
+                aria-label="Close navigation sheet"
                 className="p-1.5 rounded-full bg-white/5 text-white/70 hover:text-white"
               >
                 <X className="w-5 h-5" />

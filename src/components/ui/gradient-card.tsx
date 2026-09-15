@@ -78,8 +78,20 @@ const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
     const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], [5, -5]);
     const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], [-5, 5]);
 
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const cardRectRef = React.useRef<{ left: number; top: number; width: number; height: number } | null>(null);
+
+    const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
       const rect = e.currentTarget.getBoundingClientRect();
+      cardRectRef.current = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+    };
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+      let rect = cardRectRef.current;
+      if (!rect) {
+        const r = e.currentTarget.getBoundingClientRect();
+        rect = { left: r.left, top: r.top, width: r.width, height: r.height };
+        cardRectRef.current = rect;
+      }
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
       const xPct = mouseX / rect.width - 0.5;
@@ -89,6 +101,7 @@ const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
     };
 
     const handleMouseLeave = () => {
+      cardRectRef.current = null;
       x.set(0);
       y.set(0);
     };
@@ -134,6 +147,7 @@ const GradientCard = React.forwardRef<HTMLDivElement, GradientCardProps>(
         }}
         whileHover={{ scale: 1.025 }}
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className={cn("h-full [perspective:1000px]", containerClassName)}

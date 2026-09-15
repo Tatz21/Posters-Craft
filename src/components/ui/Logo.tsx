@@ -34,15 +34,26 @@ export const Logo: React.FC<LogoProps> = ({ className = '', size = 'md', showTex
         <div className="absolute inset-0 bg-[#F27D26]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
         {!imgError ? (
-          <img
-            src="/assets/logo-mark.png"
-            alt="PostersCraft Logo Mark"
-            className="w-full h-full object-contain relative z-10 select-none transition-transform duration-300 group-hover:scale-105"
-            style={{
-              imageRendering: '-webkit-optimize-contrast',
-            }}
-            onError={() => setImgError(true)}
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcSet="/assets/logo-mark-small.webp 1x, /assets/logo-mark@2x.webp 2x"
+            />
+            <img
+              src="/assets/logo-mark-small.png"
+              srcSet="/assets/logo-mark-small.png 1x, /assets/logo-mark.png 2x"
+              alt="PostersCraft Studio Logo Mark"
+              width={64}
+              height={28}
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-contain relative z-10 select-none transition-transform duration-300 group-hover:scale-105"
+              style={{
+                imageRendering: '-webkit-optimize-contrast',
+              }}
+              onError={() => setImgError(true)}
+            />
+          </picture>
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <div className="w-4 h-4 border-2 border-white/90 rotate-45 flex items-center justify-center">

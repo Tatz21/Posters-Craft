@@ -83,9 +83,14 @@ export const LocationsIndexPage: React.FC = () => {
 
           {/* Search Input */}
           <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <label htmlFor="location-search-input" className="sr-only">
+              Search location by city or state
+            </label>
+            <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="location-search-input"
               type="text"
+              aria-label={`Search ${activeTab === 'wb' ? 'city in West Bengal' : 'state'}`}
               placeholder={`Search ${activeTab === 'wb' ? 'city in West Bengal' : 'state'}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}

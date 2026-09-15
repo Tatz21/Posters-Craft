@@ -305,6 +305,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isSidebarOpen }
             <a
               href={siteConfig.contact.phoneLink}
               data-cursor="pointer"
+              aria-label={`Call PostersCraft direct studio line: ${siteConfig.contact.phoneFormatted}`}
               className={`hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all shadow-sm group ${
                 isLight
                   ? 'text-neutral-800 hover:text-black bg-white hover:bg-neutral-100 border border-black/10 hover:border-[#F27D26]/40'
@@ -334,13 +335,16 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, isSidebarOpen }
             {/* Mobile Hamburger Toggle */}
             <button
               type="button"
+              id="mobile-menu-toggle-button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className={`lg:hidden p-2 rounded-xl focus:outline-none transition-colors ml-1 ${
                 isLight
                   ? 'text-neutral-800 hover:text-black hover:bg-black/5'
                   : 'text-white/70 hover:text-white hover:bg-white/10'
               }`}
-              aria-label="Toggle mobile menu"
+              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-navigation-menu"
               data-cursor="pointer"
             >
               {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

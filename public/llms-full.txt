@@ -1,0 +1,57 @@
+# PostersCraft — Complete LLM Context
+
+> Full-service Web Development, App Development, SEO, Creative Production & Digital Marketing Agency based in Kolkata, India.
+> Primary URL: https://posterscraft.com/
+
+## Company Overview
+PostersCraft is a premier creative technology studio and digital marketing agency founded in 2019 and headquartered in Kolkata, West Bengal, India. We architect and build high-performance custom web applications, mobile applications (iOS & Android), headless e-commerce storefronts, high-converting digital advertising campaigns, organic search engine optimization (SEO) roadmaps, broadcast-quality video productions, and complete brand identity guidelines.
+
+## Core Capabilities & Services
+
+### 1. Web Development (https://posterscraft.com/web-development)
+- Technologies: React, Next.js, Node.js, TypeScript, Tailwind CSS, Vite, Express, REST & GraphQL APIs
+- Performance Benchmarks: Sub-second First Contentful Paint (FCP), 95+ PageSpeed scores, zero layout shift (CLS), mobile-first responsive design
+- Architecture: Headless CMS integrations (Sanity, Strapi, Contentful), Supabase/PostgreSQL backends, micro-interactions with Framer Motion
+- Security: Zero client-side API secret exposure, strict CSP policies, HTTPS encryption
+
+### 2. Mobile App Development (https://posterscraft.com/mobile-app-development)
+- Technologies: Flutter, React Native, Swift (iOS), Kotlin (Android)
+- Deliverables: Offline-first data caching, push notifications, biometric authentication, app store deployment (Apple App Store & Google Play)
+
+### 3. SEO & Performance Marketing (https://posterscraft.com/seo-marketing)
+- Organic Search: Deep technical audits, Schema.org JSON-LD microdata, Core Web Vitals optimization, programmatic city/location pages
+- Paid Media: Over ₹1Cr+ ad spend managed across Meta Ads (Facebook & Instagram) and Google Ads (Search, Display, Performance Max)
+- Tracking & Analytics: Server-side GTM, Meta Conversions API (CAPI), Google Analytics 4, heatmaps with Microsoft Clarity
+
+### 4. Video Production & Post-Production (https://posterscraft.com/video-editing)
+- Formats: 4K YouTube mastered edits, viral Instagram Reels & YouTube Shorts, commercial brand films, corporate interviews
+- Software & Hardware: DaVinci Resolve Studio color grading, Adobe Premiere Pro, After Effects motion design
+- Physical Studio: 1,200 sq.ft. multi-cam production facility in Baguiati, Kolkata equipped with Godox/Aputure cinema lighting and motorized seamless backdrops
+
+### 5. In-House Products & Developer Utilities (https://posterscraft.com/products)
+- PostersCraft QR Generator (https://posterscraft-qr-generator.vercel.app/): Instant client-side branded QR code generation for URLs, Wi-Fi, vCards, UPI payments, with SVG/PNG exports.
+- Repo Readme Bot (https://repo-readme-bot.vercel.app/): Autonomous AI documentation engine that analyzes GitHub repositories and generates formatted Markdown READMEs with Shields.io badges.
+- FaviGenerator (https://favigenerator.vercel.app/): Complete favicon compilation suite creating .ico packages, Apple touch icons, and PWA manifests.
+- Lumina Studio OS (https://luminastudio.in): Booking, proofing, and asset workflow operating system for professional studios.
+
+## West Bengal City Hubs
+- Kolkata: https://posterscraft.com/locations/kolkata
+- Howrah: https://posterscraft.com/locations/howrah
+- Siliguri: https://posterscraft.com/locations/siliguri
+- Durgapur: https://posterscraft.com/locations/durgapur
+- Asansol: https://posterscraft.com/locations/asansol
+- Bidhannagar (Salt Lake): https://posterscraft.com/locations/bidhannagar
+- New Town: https://posterscraft.com/locations/new-town
+- Rajarhat: https://posterscraft.com/locations/rajarhat
+- Kharagpur: https://posterscraft.com/locations/kharagpur
+- Bardhaman: https://posterscraft.com/locations/bardhaman
+- All Locations: https://posterscraft.com/locations
+
+## Verified Contact Details
+- Direct Phone: +91 8981104129
+- WhatsApp: https://wa.me/918981104129
+- Official Email: contact@posterscraft.com
+- Main Headquarters: South Bankimpally, Madhyamgram, West Bengal, India
+- Studio Facility: VIP Road, Baguiati, Kolkata, West Bengal, India
+- Instagram: https://www.instagram.com/posterscraft_official/
+- Associated Creative Studios: Lumina Studio (https://www.luminastudio.in), The Timeliners Kolkata (https://www.thetimelinerskolkata.com)

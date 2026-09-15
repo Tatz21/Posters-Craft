@@ -189,6 +189,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               href="https://repo-readme-bot.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Visit featured tool: Repo Readme Bot (opens in new tab)"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#252525] border border-white/10 text-xs font-mono text-white/80 hover:text-white transition-all shadow-sm group"
             >
               <span>Featured: Repo Readme Bot</span>

@@ -47,10 +47,24 @@ export const HeroSection: React.FC = () => {
   const smoothMouseX = useSpring(mouseX, springConfig);
   const smoothMouseY = useSpring(mouseY, springConfig);
 
+  const rectCacheRef = React.useRef<{ left: number; top: number; width: number; height: number } | null>(null);
+
+  const handleMouseEnter = () => {
+    if (containerRef.current) {
+      const r = containerRef.current.getBoundingClientRect();
+      rectCacheRef.current = { left: r.left, top: r.top, width: r.width, height: r.height };
+    }
+  };
+
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (shouldReduceMotion) return;
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
+    let rect = rectCacheRef.current;
+    if (!rect) {
+      const r = containerRef.current?.getBoundingClientRect();
+      if (!r) return;
+      rect = { left: r.left, top: r.top, width: r.width, height: r.height };
+      rectCacheRef.current = rect;
+    }
     const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
     const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     mouseX.set(x);
@@ -58,6 +72,7 @@ export const HeroSection: React.FC = () => {
   };
 
   const handleMouseLeave = () => {
+    rectCacheRef.current = null;
     mouseX.set(0);
     mouseY.set(0);
   };
@@ -112,6 +127,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       ref={containerRef}
+      onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-white/10 bg-[#0A0A0A]"

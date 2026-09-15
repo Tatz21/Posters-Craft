@@ -99,8 +99,9 @@ export const ClientsPage: React.FC = () => {
                       href={client.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white text-xs transition-colors"
-                      title="Visit Client Website"
+                      className="text-white/40 hover:text-white text-xs transition-colors p-1"
+                      aria-label={`Visit official website for ${client.name}`}
+                      title={`Visit official website for ${client.name}`}
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>

@@ -101,11 +101,16 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
           {/* Search Box */}
           {showSearch && (
             <div className="relative w-full lg:w-72">
-              <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <label htmlFor="portfolio-search-input" className="sr-only">
+                Search portfolio projects or tags
+              </label>
+              <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="portfolio-search-input"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search projects or tags"
                 placeholder="Search projects or tags..."
                 className="w-full pl-10 pr-4 py-2 bg-[#141414] border border-white/10 focus:border-white/30 rounded-full text-xs text-white placeholder-white/40 focus:outline-none transition-colors font-mono"
               />
@@ -152,7 +157,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center backdrop-blur-md border border-white/10 transition-colors"
-                        title="Visit Live Client Website"
+                        aria-label={`Visit live website for ${project.title} (${project.client})`}
+                        title={`Visit live website for ${project.title} (${project.client})`}
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
@@ -294,6 +300,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
                     href={selectedProject.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Visit live website for ${selectedProject.title} (${selectedProject.client})`}
+                    title={`Visit live website for ${selectedProject.title} (${selectedProject.client})`}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#1F1F1F] hover:bg-[#2A2A2A] text-xs font-bold uppercase tracking-wider text-white border border-white/10 transition-colors"
                   >
                     <span>Visit Live Site</span>

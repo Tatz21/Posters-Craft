@@ -22,6 +22,7 @@ export const ScrollProgressBar: React.FC = () => {
   useEffect(() => {
     if (isReadingPage) return;
 
+    let rafId: number | null = null;
     const updateProgress = () => {
       const mainEl = document.querySelector('main');
       let progress = 0;
@@ -41,25 +42,39 @@ export const ScrollProgressBar: React.FC = () => {
 
       const clamped = Math.min(1, Math.max(0, progress));
       scrollProgress.set(clamped);
-      setIsVisible(clamped > 0.005);
+      setIsVisible((prev) => {
+        const next = clamped > 0.005;
+        return prev !== next ? next : prev;
+      });
+    };
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateProgress();
+      });
     };
 
     const mainEl = document.querySelector('main');
     if (mainEl) {
-      mainEl.addEventListener('scroll', updateProgress, { passive: true });
+      mainEl.addEventListener('scroll', handleScroll, { passive: true });
     }
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
     // Initial check
-    updateProgress();
+    handleScroll();
 
     return () => {
-      if (mainEl) {
-        mainEl.removeEventListener('scroll', updateProgress);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
       }
-      window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('resize', updateProgress);
+      if (mainEl) {
+        mainEl.removeEventListener('scroll', handleScroll);
+      }
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
     };
   }, [scrollProgress, isReadingPage]);
 

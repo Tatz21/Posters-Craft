@@ -422,6 +422,7 @@ export const ProductsPage: React.FC = () => {
                 href="https://repo-readme-bot.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Launch Repo Readme Bot (opens in new tab)"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-emerald-500/20"
               >
                 <span>Featured Tool: Repo Readme Bot</span>
@@ -429,7 +430,19 @@ export const ProductsPage: React.FC = () => {
               </a>
 
               <a
+                href="https://posterscraft-qr-generator.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Launch PostersCraft QR Generator (opens in new tab)"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F27D26] hover:bg-[#e06810] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-orange-500/20"
+              >
+                <span>New: QR Generator</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+
+              <a
                 href="#catalog-grid"
+                aria-label={`Browse all ${allItems.length} offerings in catalog`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A1A1A] hover:bg-[#252525] border border-white/10 text-white/80 hover:text-white font-bold text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Browse All {allItems.length} Offerings</span>
@@ -480,6 +493,7 @@ export const ProductsPage: React.FC = () => {
                     href="https://repo-readme-bot.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Visit repo-readme-bot.vercel.app in a new tab"
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold text-xs uppercase tracking-widest transition-all shadow-lg group"
                   >
                     <span>Visit repo-readme-bot.vercel.app</span>
@@ -489,6 +503,7 @@ export const ProductsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleOpenHoverView(softwareProducts[0])}
+                    aria-label="Open quick overview modal for Repo Readme Bot"
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-widest transition-colors"
                   >
                     Quick Hover View

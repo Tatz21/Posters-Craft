@@ -65,12 +65,20 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
       return 0;
     };
 
-    const handleScroll = () => {
-      const current = Math.min(1, Math.max(0, getScrollProgress()));
-      scrollProgress.set(current);
-      const roundedPercent = Math.round(current * 100);
-      setPercent(roundedPercent);
-      setIsVisible(current > 0.02);
+    let rafId: number | null = null;
+    const triggerUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        const current = Math.min(1, Math.max(0, getScrollProgress()));
+        scrollProgress.set(current);
+        const roundedPercent = Math.round(current * 100);
+        setPercent((prev) => (prev !== roundedPercent ? roundedPercent : prev));
+        setIsVisible((prev) => {
+          const next = current > 0.02;
+          return prev !== next ? next : prev;
+        });
+      });
     };
 
     // Attach listeners to all possible scroll targets
@@ -78,32 +86,35 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
     const modalReadingEl = document.querySelector('[data-reading-content]');
 
     if (containerRef?.current) {
-      containerRef.current.addEventListener('scroll', handleScroll, { passive: true });
+      containerRef.current.addEventListener('scroll', triggerUpdate, { passive: true });
     }
     if (mainEl) {
-      mainEl.addEventListener('scroll', handleScroll, { passive: true });
+      mainEl.addEventListener('scroll', triggerUpdate, { passive: true });
     }
     if (modalReadingEl) {
-      modalReadingEl.addEventListener('scroll', handleScroll, { passive: true });
+      modalReadingEl.addEventListener('scroll', triggerUpdate, { passive: true });
     }
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
+    window.addEventListener('scroll', triggerUpdate, { passive: true });
+    window.addEventListener('resize', triggerUpdate, { passive: true });
 
     // Initial check
-    handleScroll();
+    triggerUpdate();
 
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
       if (containerRef?.current) {
-        containerRef.current.removeEventListener('scroll', handleScroll);
+        containerRef.current.removeEventListener('scroll', triggerUpdate);
       }
       if (mainEl) {
-        mainEl.removeEventListener('scroll', handleScroll);
+        mainEl.removeEventListener('scroll', triggerUpdate);
       }
       if (modalReadingEl) {
-        modalReadingEl.removeEventListener('scroll', handleScroll);
+        modalReadingEl.removeEventListener('scroll', triggerUpdate);
       }
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('scroll', triggerUpdate);
+      window.removeEventListener('resize', triggerUpdate);
     };
   }, [containerRef, scrollProgress]);
 

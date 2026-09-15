@@ -104,11 +104,16 @@ export const FaqPage: React.FC = () => {
 
           {/* Search Box */}
           <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <label htmlFor="faq-search-input" className="sr-only">
+              Search frequently asked questions or keywords
+            </label>
+            <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              id="faq-search-input"
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search questions or keywords"
               placeholder="Search questions or keywords..."
               className="w-full pl-10 pr-9 py-2.5 bg-[#141414] border border-white/10 focus:border-[#F27D26]/50 rounded-full text-xs text-[#F5F5F0] placeholder-white/40 focus:outline-none transition-colors"
             />
@@ -117,6 +122,7 @@ export const FaqPage: React.FC = () => {
                 type="button"
                 onClick={() => setSearchQuery('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-0.5"
+                aria-label="Clear FAQ search"
                 title="Clear search"
               >
                 <X className="w-3.5 h-3.5" />

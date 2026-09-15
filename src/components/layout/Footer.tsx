@@ -164,6 +164,8 @@ export const Footer: React.FC = () => {
                     href={siteConfig.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Visit PostersCraft official Instagram profile (@posterscraft_official)"
+                    title="PostersCraft Instagram (@posterscraft_official)"
                     className="hover:text-white transition-colors flex items-center gap-1.5"
                   >
                     <Instagram className="w-3.5 h-3.5 text-[#F27D26]" />
@@ -173,6 +175,8 @@ export const Footer: React.FC = () => {
                     href={siteConfig.socials.luminaStudio}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Visit Lumina Studio official partner website"
+                    title="Lumina Studio Official Website"
                     className="hover:text-white transition-colors flex items-center gap-1.5"
                   >
                     <ExternalLink className="w-3 h-3 text-white/60" />
@@ -182,6 +186,8 @@ export const Footer: React.FC = () => {
                     href={siteConfig.socials.theTimeliners}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Visit The Timeliners Kolkata photography partner website"
+                    title="The Timeliners Kolkata Official Website"
                     className="hover:text-white transition-colors flex items-center gap-1.5"
                   >
                     <ExternalLink className="w-3 h-3 text-white/60" />

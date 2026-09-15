@@ -206,16 +206,17 @@ Notes: ${notes}`;
           </div>
 
           {/* 1. Service Selection */}
-          <div className="space-y-3">
-            <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+          <div className="space-y-3" role="group" aria-labelledby="brief-service-heading">
+            <span id="brief-service-heading" className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
               1. Select Primary Service or Capability:
-            </label>
+            </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {availableServices.map((srv) => (
                 <button
                   key={srv}
                   type="button"
                   onClick={() => setSelectedService(srv)}
+                  aria-pressed={selectedService === srv}
                   className={`p-3.5 rounded-2xl text-left text-xs font-medium border transition-all ${
                     selectedService === srv
                       ? 'bg-[#E4E3E0] border-transparent text-black font-bold shadow-md'
@@ -231,10 +232,12 @@ Notes: ${notes}`;
           {/* 2. Budget & Timeline */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+              <label htmlFor="brief-budget-select" className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
                 2. Target Budget Range:
               </label>
               <select
+                id="brief-budget-select"
+                aria-label="Target Budget Range"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white focus:outline-none font-mono"
@@ -248,10 +251,12 @@ Notes: ${notes}`;
             </div>
 
             <div className="space-y-2">
-              <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+              <label htmlFor="brief-timeline-select" className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
                 3. Expected Timeline:
               </label>
               <select
+                id="brief-timeline-select"
+                aria-label="Expected Timeline"
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
                 className="w-full px-4 py-3 rounded-xl bg-[#0D0D0D] border border-white/10 focus:border-white/30 text-xs sm:text-sm text-white focus:outline-none font-mono"
@@ -267,14 +272,20 @@ Notes: ${notes}`;
 
           {/* 3. Contact Details */}
           <div className="space-y-4 pt-2">
-            <label className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
+            <span className="block text-xs font-mono uppercase tracking-[0.15em] text-[#F27D26] font-bold">
               4. Contact &amp; Business Information:
-            </label>
+            </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
+                <label htmlFor="brief-full-name" className="sr-only">
+                  Your Full Name
+                </label>
                 <input
+                  id="brief-full-name"
                   type="text"
                   required
+                  autoComplete="name"
+                  aria-label="Your Full Name"
                   placeholder="Your Full Name *"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
@@ -283,9 +294,15 @@ Notes: ${notes}`;
               </div>
 
               <div>
+                <label htmlFor="brief-email" className="sr-only">
+                  Official Email Address
+                </label>
                 <input
+                  id="brief-email"
                   type="email"
                   required
+                  autoComplete="email"
+                  aria-label="Official Email Address"
                   placeholder="Official Email Address *"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -294,9 +311,15 @@ Notes: ${notes}`;
               </div>
 
               <div>
+                <label htmlFor="brief-phone" className="sr-only">
+                  Phone / WhatsApp Number
+                </label>
                 <input
+                  id="brief-phone"
                   type="tel"
                   required
+                  autoComplete="tel"
+                  aria-label="Phone or WhatsApp Number"
                   placeholder="Phone / WhatsApp Number *"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
@@ -305,8 +328,14 @@ Notes: ${notes}`;
               </div>
 
               <div>
+                <label htmlFor="brief-company" className="sr-only">
+                  Brand / Company Name
+                </label>
                 <input
+                  id="brief-company"
                   type="text"
+                  autoComplete="organization"
+                  aria-label="Brand or Company Name"
                   placeholder="Brand / Company Name"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
@@ -316,8 +345,13 @@ Notes: ${notes}`;
             </div>
 
             <div>
+              <label htmlFor="brief-notes" className="sr-only">
+                Project Goals and Notes
+              </label>
               <textarea
+                id="brief-notes"
                 rows={3}
+                aria-label="Project Goals and Notes"
                 placeholder="Tell us about your project goals, references, or existing site..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}

@@ -91,8 +91,9 @@ export const ClientsMarquee: React.FC = () => {
                         href={activeClient.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white/40 hover:text-white text-sm"
-                        title="Visit Client Website"
+                        className="text-white/40 hover:text-white text-sm p-1"
+                        aria-label={`Visit official website for ${activeClient.name}`}
+                        title={`Visit official website for ${activeClient.name}`}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>

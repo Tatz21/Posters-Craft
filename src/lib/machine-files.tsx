@@ -93,45 +93,51 @@ PostersCraft is a premier full-service creative technology, full-stack software 
 ## Website
 - Primary URL: ${domain}/
 
-## Core Public Pages
-- Homepage: ${domain}/ (Studio showcase, core capabilities, client marquee, interactive project brief calculator)
-- About Us: ${domain}/about (Agency history since 2019, team values, technical benchmarks, Kolkata studio locations)
-- Services Directory: ${domain}/services (Full catalog of digital, creative, and software engineering capabilities)
-- Studio Facilities: ${domain}/studio (1,200 sq.ft. post-production, multi-cam shooting bays, DaVinci Resolve grading suite in Baguiati)
-- Portfolio & Work: ${domain}/portfolio (Curated showcase of web apps, mobile apps, e-commerce stores, video projects, and branding)
-- Clients & Partners: ${domain}/clients (100+ businesses served across India, UAE, and international markets)
-- Case Studies: ${domain}/case-studies (Measurable client outcomes, ROI metrics, architectural transformations)
-- Blog & Insights: ${domain}/blog (Technical articles, SEO breakdowns, video editing workflows, and design systems)
-- Pricing & Packages: ${domain}/pricing (Transparent tiered packages with turnaround times and milestone schedules)
-- FAQ: ${domain}/faq (Answers to common questions regarding timelines, IP ownership, payments, and revisions)
-- Contact & Brief: ${domain}/contact (Project intake brief, estimate calculator, office locations, WhatsApp & phone)
+## Core Pages
+- [Homepage](${domain}/): Studio showcase, core agency capabilities, client marquee, interactive project brief calculator
+- [Services Directory](${domain}/services): Full catalog of software engineering, digital marketing, and creative production capabilities
+- [In-House Products & Labs](${domain}/products): Autonomous developer utilities, AI tools, and studio software
+- [Studio Facilities](${domain}/studio): 1,200 sq.ft. post-production, multi-cam shooting bays, DaVinci Resolve grading suite in Baguiati, Kolkata
+- [Portfolio & Works](${domain}/portfolio): Curated showcase of web apps, mobile apps, e-commerce stores, video projects, and branding
+- [Clients & Partners](${domain}/clients): 100+ businesses served across India, UAE, and international markets
+- [Case Studies](${domain}/case-studies): Measurable client outcomes, ROI metrics, architectural transformations
+- [Pricing & Packages](${domain}/pricing): Transparent tiered packages with turnaround times and milestone schedules
+- [About PostersCraft](${domain}/about): Agency history since 2019, engineering benchmarks, Kolkata headquarters
+- [Blog & Insights](${domain}/blog): Technical articles, SEO breakdowns, video editing workflows, and design systems
+- [FAQ](${domain}/faq): Answers to common questions regarding timelines, IP ownership, payments, and revisions
+- [Contact & Project Brief](${domain}/contact): Project intake brief, estimate calculator, office locations, WhatsApp & phone
+
+## In-House Products & Developer Tools
+- [PostersCraft QR Generator](https://posterscraft-qr-generator.vercel.app/): Professional high-resolution custom QR code generator with brand styling, color gradients, center logos, and vector SVG/PNG export
+- [Repo Readme Bot](https://repo-readme-bot.vercel.app/): Autonomous AI GitHub documentation engine that analyzes repositories and generates production-ready READMEs with Shields.io badges
+- [FaviGenerator](https://favigenerator.vercel.app/): Instant favicon generation suite creating .ico bundles, Apple touch icons, and web app manifests from any image
+- [Lumina Studio OS](https://luminastudio.in): Automated booking, client proofing, and asset management operating system for photography and production studios
 
 ## Specialized Services
-- Web Development: ${domain}/web-development (Best Web Development Agency in Kolkata: Custom React/Next.js, Headless CMS, E-commerce, High-speed APIs)
-- Mobile App Development: ${domain}/mobile-app-development (Best Mobile App Development Company in Kolkata: Cross-platform Flutter & React Native, Native iOS/Android)
-- SEO & Performance Marketing: ${domain}/seo-marketing (Best Digital Marketing Agency in Kolkata: Technical audits, On-page/Off-page SEO, Google Ads, Meta Ads)
-- Creative Production: ${domain}/creative-production (Poster design, packaging, 3D motion graphics, commercial photography)
-- Video Editing: ${domain}/video-editing (YouTube 4K mastering, viral Instagram Reels/Shorts, color grading)
-- Ad Creatives: ${domain}/ad-creatives (High-converting display, carousel, and video ad creatives for paid media)
-- Brand Identity: ${domain}/branding (Brand guidelines, logo systems, typography, color palettes, stationery)
-- Social Campaigns: ${domain}/social-campaigns (30-day content calendars, community management, influencer outreach)
-- Event Management: ${domain}/event-management (Corporate conferences, product launches, exhibitions, wedding productions)
-- Studio Booking: ${domain}/studio-booking (Hourly/daily studio rental with lighting, backdrops, and cinema gear in Baguiati)
-- Regional & National Service Directory: ${domain}/locations (Dedicated location hubs across 20 West Bengal cities and 30 Indian states)
+- [Web Development](${domain}/web-development): Best Web Development Agency in Kolkata: Custom React/Next.js, Headless CMS, E-commerce, High-speed APIs
+- [Mobile App Development](${domain}/mobile-app-development): Best Mobile App Development Company in Kolkata: Cross-platform Flutter & React Native, Native iOS/Android
+- [SEO & Performance Marketing](${domain}/seo-marketing): Best Digital Marketing Agency in Kolkata: Technical audits, On-page/Off-page SEO, Google Ads, Meta Ads
+- [Creative Production](${domain}/creative-production): Poster design, packaging, 3D motion graphics, commercial photography
+- [Video Editing](${domain}/video-editing): YouTube 4K mastering, viral Instagram Reels/Shorts, color grading
+- [Ad Creatives](${domain}/ad-creatives): High-converting display, carousel, and video ad creatives for paid media
+- [Brand Identity](${domain}/branding): Brand guidelines, logo systems, typography, color palettes, stationery
+- [Social Campaigns](${domain}/social-campaigns): 30-day content calendars, community management, influencer outreach
+- [Event Management](${domain}/event-management): Corporate conferences, product launches, exhibitions, wedding productions
+- [Studio Booking](${domain}/studio-booking): Hourly/daily studio rental with lighting, backdrops, and cinema gear in Baguiati
+- [Regional Service Directory](${domain}/locations): Dedicated location hubs across 20 West Bengal cities and 30 Indian states
 
-## Regional & City Service Hubs (West Bengal & India)
-PostersCraft operates dedicated service architectures for all primary cities in West Bengal and major states in India:
-- Kolkata: ${domain}/locations/kolkata (Best Digital Marketing Agency, Web Development Company, App Development Agency in Kolkata)
-- Howrah: ${domain}/locations/howrah (Best Digital Marketing Agency, Web Development Company in Howrah)
-- Siliguri: ${domain}/locations/siliguri (Best Digital Marketing Agency, Web Development Company in Siliguri)
-- Durgapur: ${domain}/locations/durgapur (Best Digital Marketing Agency, Web Development Company in Durgapur)
-- Asansol: ${domain}/locations/asansol (Best Digital Marketing Agency, Web Development Company in Asansol)
-- Bidhannagar (Salt Lake): ${domain}/locations/bidhannagar (Digital Marketing Company & App Developers in Bidhannagar)
-- New Town: ${domain}/locations/new-town (Enterprise Web Development & Performance Marketing in New Town)
-- Rajarhat: ${domain}/locations/rajarhat (Custom Software & Digital Marketing Agency in Rajarhat)
-- Kharagpur: ${domain}/locations/kharagpur (Website Development & Mobile Apps in Kharagpur)
-- Bardhaman: ${domain}/locations/bardhaman (Digital Marketing & Ecommerce Web Development in Bardhaman)
-- Berhampore, Malda, Haldia, Darjeeling, Jalpaiguri, Chandannagar, Serampore, Hooghly, Barasat, Kalyani: ${domain}/locations
+## City & Regional Hubs (West Bengal)
+- [Kolkata](${domain}/locations/kolkata): Best Digital Marketing Agency, Web Development Company, App Development Agency in Kolkata
+- [Howrah](${domain}/locations/howrah): Best Digital Marketing Agency, Web Development Company in Howrah
+- [Siliguri](${domain}/locations/siliguri): Best Digital Marketing Agency, Web Development Company in Siliguri
+- [Durgapur](${domain}/locations/durgapur): Best Digital Marketing Agency, Web Development Company in Durgapur
+- [Asansol](${domain}/locations/asansol): Best Digital Marketing Agency, Web Development Company in Asansol
+- [Bidhannagar (Salt Lake)](${domain}/locations/bidhannagar): Digital Marketing Company & App Developers in Bidhannagar
+- [New Town](${domain}/locations/new-town): Enterprise Web Development & Performance Marketing in New Town
+- [Rajarhat](${domain}/locations/rajarhat): Custom Software & Digital Marketing Agency in Rajarhat
+- [Kharagpur](${domain}/locations/kharagpur): Website Development & Mobile Apps in Kharagpur
+- [Bardhaman](${domain}/locations/bardhaman): Digital Marketing & Ecommerce Web Development in Bardhaman
+- [All Locations Directory](${domain}/locations): Complete index of all 20 West Bengal city hubs and national Indian state coverage
 
 ## National Service Matrix (All India)
 PostersCraft delivers remote and enterprise digital marketing, React/Next.js web development, and Flutter cross-platform mobile apps across all 28 Indian States, Delhi NCR, and Jammu & Kashmir.
@@ -146,9 +152,10 @@ PostersCraft delivers remote and enterprise digital marketing, React/Next.js web
   - Associated Studios: Lumina Studio (https://www.luminastudio.in/), The Timeliners Kolkata (https://www.thetimelinerskolkata.com/)
 
 ## Machine-Readable Endpoints
-- Sitemap XML: ${domain}/sitemap.xml
-- Robots Directives: ${domain}/robots.txt
-- LLMs Text Context: ${domain}/llms.txt
+- [Sitemap XML](${domain}/sitemap.xml): Complete URL index of all pages, services, and location hubs
+- [Robots Directives](${domain}/robots.txt): Search engine and AI crawler access rules
+- [LLMs Text Context](${domain}/llms.txt): Core summary and markdown links
+- [Full LLM Documentation](${domain}/llms-full.txt): Comprehensive plain-text documentation of services and technical capabilities
 `;
 }
 

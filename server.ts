@@ -49,8 +49,13 @@ async function startServer() {
   });
 
   app.get('/llms.txt', (_req: Request, res: Response) => {
-    res.type('text/plain');
+    res.type('text/plain; charset=utf-8');
     res.sendFile(path.resolve(process.cwd(), 'public', 'llms.txt'));
+  });
+
+  app.get('/llms-full.txt', (_req: Request, res: Response) => {
+    res.type('text/plain; charset=utf-8');
+    res.sendFile(path.resolve(process.cwd(), 'public', 'llms-full.txt'));
   });
 
   // Contact & Project Brief Form Submission API using Resend
