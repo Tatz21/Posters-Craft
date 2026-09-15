@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { useRouter } from '../../lib/router';
 import { useSeo } from '../../lib/seo';
 import { Header } from './Header';
@@ -11,7 +11,10 @@ import { Breadcrumbs } from '../breadcrumbs/Breadcrumbs';
 import { generateLocalBusinessSchema } from '../../lib/schema';
 import { ScrollProgressBar } from '../ui/ScrollProgressBar';
 import { CustomCursor } from '../ui/CustomCursor';
-import { SeoMetadataInspector } from '../seo/SeoMetadataInspector';
+
+const SeoMetadataInspector = lazy(() =>
+  import('../seo/SeoMetadataInspector').then((m) => ({ default: m.SeoMetadataInspector }))
+);
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -130,10 +133,14 @@ export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
       <FloatingActions />
 
       {/* Centralized SEO Metadata Manager & SERP Inspector Drawer */}
-      <SeoMetadataInspector
-        isOpen={isSeoInspectorOpen}
-        onClose={() => setIsSeoInspectorOpen(false)}
-      />
+      {isSeoInspectorOpen && (
+        <Suspense fallback={null}>
+          <SeoMetadataInspector
+            isOpen={isSeoInspectorOpen}
+            onClose={() => setIsSeoInspectorOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

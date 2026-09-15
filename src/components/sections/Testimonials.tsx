@@ -353,18 +353,19 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
                         href={currentStory.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-white/40 hover:text-[#F27D26] transition-colors p-1"
-                        aria-label={`Visit ${currentStory.clientName} website`}
+                        className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-white/[0.05] border border-white/10 hover:bg-white/10 text-neutral-300 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                        aria-label={`Visit ${currentStory.clientName} website in a new tab`}
+                        title={`Visit ${currentStory.clientName} website`}
                       >
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-white/50 font-mono">
+                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-neutral-300 font-mono">
                     <span>{currentStory.industry}</span>
                     {currentStory.location && (
                       <>
-                        <span>•</span>
+                        <span className="text-neutral-500">•</span>
                         <span>{currentStory.location}</span>
                       </>
                     )}
@@ -446,16 +447,20 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
                       setDirection(idx > activeIndex ? 1 : -1);
                       setCurrentIndex(idx);
                     }}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      isActive
-                        ? 'w-8 bg-[#F27D26]'
-                        : 'w-2 bg-white/20 hover:bg-white/40'
-                    }`}
+                    className="min-w-[36px] min-h-[44px] py-3 px-1 flex items-center justify-center focus:outline-none"
                     aria-label={`Go to slide ${idx + 1}: ${item.clientName}`}
-                  />
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 block ${
+                        isActive
+                          ? 'w-8 bg-[#F27D26]'
+                          : 'w-2.5 bg-white/30 hover:bg-white/60'
+                      }`}
+                    />
+                  </button>
                 );
               })}
-              <span className="text-xs font-mono text-white/40 ml-2">
+              <span className="text-xs font-mono text-neutral-300 ml-2">
                 0{activeIndex + 1} / 0{filteredItems.length}
               </span>
             </div>
@@ -464,15 +469,15 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
             <div className="flex items-center gap-4 text-xs">
               <Link
                 href={ROUTES.CLIENTS}
-                className="inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
               >
                 <span>View all 100+ clients</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#F27D26]" />
               </Link>
-              <span className="text-white/20">•</span>
+              <span className="text-neutral-500">•</span>
               <Link
                 href={ROUTES.CASE_STUDIES}
-                className="inline-flex items-center gap-1.5 text-white/70 hover:text-white transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
               >
                 <span>In-depth case studies</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#F27D26]" />

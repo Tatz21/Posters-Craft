@@ -1,32 +1,67 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, Suspense, lazy } from 'react';
 import { RouterProvider, useRouter } from './lib/router';
 import { ThemeProvider } from './lib/theme';
 import { ToastProvider } from './components/ui/Toast';
-import { runSeoAudit } from './lib/seo-audit';
 import { Layout } from './components/layout/Layout';
 import { ROUTES } from './lib/links';
 import { getServiceBySlug } from './content/services';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// Page imports
+// HomePage is loaded immediately for optimal First Contentful Paint
 import { HomePage } from './pages/HomePage';
-import { ServicesIndexPage } from './pages/ServicesIndexPage';
-import { ServiceDetailPage } from './pages/ServiceDetailPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { StudioPage } from './pages/StudioPage';
-import { PortfolioPage } from './pages/PortfolioPage';
-import { ClientsPage } from './pages/ClientsPage';
-import { CaseStudiesPage } from './pages/CaseStudiesPage';
-import { PricingPage } from './pages/PricingPage';
-import { AboutPage } from './pages/AboutPage';
-import { BlogPage } from './pages/BlogPage';
-import { FaqPage } from './pages/FaqPage';
-import { ContactPage } from './pages/ContactPage';
-import { LegalPage } from './pages/LegalPage';
-import { LocationsIndexPage } from './pages/LocationsIndexPage';
-import { LocationDetailPage } from './pages/LocationDetailPage';
-import { MachineFileViewerPage } from './pages/MachineFileViewerPage';
-import { NotFoundPage } from './pages/NotFoundPage';
+
+// Route-level code splitting for all secondary pages to minimize unused JavaScript
+const ServicesIndexPage = lazy(() =>
+  import('./pages/ServicesIndexPage').then((m) => ({ default: m.ServicesIndexPage }))
+);
+const ServiceDetailPage = lazy(() =>
+  import('./pages/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
+);
+const ProductsPage = lazy(() =>
+  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
+);
+const StudioPage = lazy(() =>
+  import('./pages/StudioPage').then((m) => ({ default: m.StudioPage }))
+);
+const PortfolioPage = lazy(() =>
+  import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))
+);
+const ClientsPage = lazy(() =>
+  import('./pages/ClientsPage').then((m) => ({ default: m.ClientsPage }))
+);
+const CaseStudiesPage = lazy(() =>
+  import('./pages/CaseStudiesPage').then((m) => ({ default: m.CaseStudiesPage }))
+);
+const PricingPage = lazy(() =>
+  import('./pages/PricingPage').then((m) => ({ default: m.PricingPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+);
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const LegalPage = lazy(() =>
+  import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
+);
+const LocationsIndexPage = lazy(() =>
+  import('./pages/LocationsIndexPage').then((m) => ({ default: m.LocationsIndexPage }))
+);
+const LocationDetailPage = lazy(() =>
+  import('./pages/LocationDetailPage').then((m) => ({ default: m.LocationDetailPage }))
+);
+const MachineFileViewerPage = lazy(() =>
+  import('./pages/MachineFileViewerPage').then((m) => ({ default: m.MachineFileViewerPage }))
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
+);
 
 const AppContent: React.FC = () => {
   const { currentPath } = useRouter();
@@ -152,9 +187,21 @@ const AppContent: React.FC = () => {
   };
 
   useEffect(() => {
-    // Automated SEO validation script in dev mode
-    if (typeof window !== 'undefined') {
-      runSeoAudit(true);
+    // Run SEO audit only in development mode during idle time to avoid long main-thread tasks
+    if (typeof window !== 'undefined' && Boolean((import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV)) {
+      const runDeferred = () => {
+        import('./lib/seo-audit')
+          .then(({ runSeoAudit }) => {
+            runSeoAudit(false);
+          })
+          .catch(() => {});
+      };
+
+      if ('requestIdleCallback' in window) {
+        (window as unknown as { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(runDeferred);
+      } else {
+        setTimeout(runDeferred, 2000);
+      }
     }
   }, []);
 
@@ -169,7 +216,19 @@ const AppContent: React.FC = () => {
           transition={{ duration: 0.22, ease: 'easeOut' }}
           className="w-full"
         >
-          {renderRoute()}
+          <Suspense
+            fallback={
+              <div
+                className="min-h-[50vh] flex items-center justify-center py-20"
+                aria-busy="true"
+                aria-label="Loading page content"
+              >
+                <div className="w-8 h-8 rounded-full border-2 border-[#F27D26] border-t-transparent animate-spin" />
+              </div>
+            }
+          >
+            {renderRoute()}
+          </Suspense>
         </motion.div>
       </AnimatePresence>
     </Layout>
@@ -187,4 +246,3 @@ export default function App() {
     </ThemeProvider>
   );
 }
-

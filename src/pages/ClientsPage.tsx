@@ -99,11 +99,11 @@ export const ClientsPage: React.FC = () => {
                       href={client.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/40 hover:text-white text-xs transition-colors p-1"
-                      aria-label={`Visit official website for ${client.name}`}
+                      className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-neutral-300 hover:text-[#F27D26] hover:bg-white/10 transition-colors inline-flex items-center justify-center"
+                      aria-label={`Visit official website for ${client.name} in a new tab`}
                       title={`Visit official website for ${client.name}`}
                     >
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="w-4 h-4" />
                     </a>
                   )}
                 </div>

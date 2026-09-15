@@ -235,8 +235,8 @@ export const PortfolioSection: React.FC<PortfolioSectionProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#1F1F1F] border border-white/10 text-white/60 hover:text-white flex items-center justify-center transition-colors"
-                aria-label="Close modal"
+                className="absolute top-4 right-4 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#1F1F1F] border border-white/10 text-neutral-300 hover:text-white flex items-center justify-center transition-colors text-base"
+                aria-label="Close project modal"
               >
                 ✕
               </button>
