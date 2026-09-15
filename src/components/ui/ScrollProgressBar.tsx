@@ -23,29 +23,37 @@ export const ScrollProgressBar: React.FC = () => {
     if (isReadingPage) return;
 
     let rafId: number | null = null;
+    let cachedMaxScroll = 0;
+    let lastHeightCheck = 0;
+
+    const getMainElement = () => document.querySelector('main');
+
     const updateProgress = () => {
-      const mainEl = document.querySelector('main');
-      let progress = 0;
+      const now = performance.now();
+      const mainEl = getMainElement();
+      const scrollTop = (mainEl ? mainEl.scrollTop : 0) || window.scrollY || 0;
 
-      if (mainEl && mainEl.scrollHeight > mainEl.clientHeight) {
-        const maxScroll = mainEl.scrollHeight - mainEl.clientHeight;
-        if (maxScroll > 0) {
-          progress = mainEl.scrollTop / maxScroll;
+      if (scrollTop <= 0) {
+        scrollProgress.set(0);
+        setIsVisible(false);
+        return;
+      }
+
+      // Throttle DOM geometry queries to at most once every 500ms to avoid layout thrashing
+      if (now - lastHeightCheck > 500 || cachedMaxScroll <= 0) {
+        lastHeightCheck = now;
+        let max = 0;
+        if (mainEl && mainEl.scrollHeight > mainEl.clientHeight) {
+          max = mainEl.scrollHeight - mainEl.clientHeight;
+        } else {
+          max = document.documentElement.scrollHeight - window.innerHeight;
         }
+        cachedMaxScroll = max > 0 ? max : 1;
       }
 
-      const windowMax = document.documentElement.scrollHeight - window.innerHeight;
-      if (windowMax > 0) {
-        const windowProgress = window.scrollY / windowMax;
-        progress = Math.max(progress, windowProgress);
-      }
-
-      const clamped = Math.min(1, Math.max(0, progress));
-      scrollProgress.set(clamped);
-      setIsVisible((prev) => {
-        const next = clamped > 0.005;
-        return prev !== next ? next : prev;
-      });
+      const progress = Math.min(1, Math.max(0, scrollTop / cachedMaxScroll));
+      scrollProgress.set(progress);
+      setIsVisible(progress > 0.005);
     };
 
     const handleScroll = () => {
@@ -56,15 +64,17 @@ export const ScrollProgressBar: React.FC = () => {
       });
     };
 
-    const mainEl = document.querySelector('main');
+    const handleResize = () => {
+      cachedMaxScroll = 0;
+      handleScroll();
+    };
+
+    const mainEl = getMainElement();
     if (mainEl) {
       mainEl.addEventListener('scroll', handleScroll, { passive: true });
     }
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-
-    // Initial check
-    handleScroll();
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
       if (rafId !== null) {
@@ -74,7 +84,7 @@ export const ScrollProgressBar: React.FC = () => {
         mainEl.removeEventListener('scroll', handleScroll);
       }
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
+      window.removeEventListener('resize', handleResize);
     };
   }, [scrollProgress, isReadingPage]);
 

@@ -30,11 +30,10 @@ export const HeroSection: React.FC = () => {
 
   // ---------------------------------------------------------------------------
   // Parallax Scroll Tracking: Measures vertical scroll progress over the hero
+  // Uses window scroll without target ref to avoid forced reflow (getBoundingClientRect) on mount
   // ---------------------------------------------------------------------------
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end start'],
-  });
+  const { scrollY } = useScroll();
+  const scrollYProgress = useTransform(scrollY, [0, 800], [0, 1]);
 
   // ---------------------------------------------------------------------------
   // Pointer Parallax Tracking: Normalized coordinates (-1 to 1) for desktop hover

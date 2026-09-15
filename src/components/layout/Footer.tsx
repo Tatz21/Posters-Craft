@@ -132,68 +132,68 @@ export const Footer: React.FC = () => {
               </div>
 
               {/* West Bengal Hubs */}
-              <div className="pt-2 space-y-2">
-                <span className="text-xs font-mono font-semibold text-neutral-200 uppercase tracking-wider block">
+              <div className="pt-2 space-y-3">
+                <span className="text-xs font-mono font-bold text-neutral-100 uppercase tracking-wider block">
                   REGIONAL SERVICE HUBS:
                 </span>
-                <div className="flex flex-wrap gap-2 text-xs">
+                <div className="flex flex-wrap gap-2.5 text-xs">
                   <Link
                     href="/locations/kolkata"
-                    className="min-h-[36px] px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono font-medium text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     Kolkata
                   </Link>
                   <Link
                     href="/locations/howrah"
-                    className="min-h-[36px] px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono font-medium text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     Howrah
                   </Link>
                   <Link
                     href="/locations/siliguri"
-                    className="min-h-[36px] px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono font-medium text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     Siliguri
                   </Link>
                   <Link
                     href="/locations/durgapur"
-                    className="min-h-[36px] px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono font-medium text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     Durgapur
                   </Link>
                   <Link
                     href="/locations/new-town"
-                    className="min-h-[36px] px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono font-medium text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     New Town
                   </Link>
                   <Link
                     href="/locations/asansol"
-                    className="min-h-[36px] px-3 py-1.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-mono text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono font-medium text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     Asansol
                   </Link>
                 </div>
                 <Link
                   href={ROUTES.LOCATIONS}
-                  className="min-h-[44px] py-2 inline-flex items-center text-xs text-[#F27D26] hover:underline font-mono font-bold"
+                  className="min-h-[48px] py-3 inline-flex items-center text-xs text-[#F27D26] hover:underline font-mono font-bold focus:outline-none"
                 >
                   View All 20 WB Cities &amp; 30 States →
                 </Link>
               </div>
 
               <div className="pt-2">
-                <span className="text-xs font-mono font-semibold text-neutral-200 uppercase tracking-wider block mb-2.5">
+                <span className="text-xs font-mono font-bold text-neutral-100 uppercase tracking-wider block mb-3">
                   OFFICIAL NETWORK:
                 </span>
-                <div className="flex flex-col space-y-2">
+                <div className="flex flex-col space-y-3">
                   <a
                     href={siteConfig.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Visit PostersCraft official Instagram profile (@posterscraft_official)"
                     title="PostersCraft Instagram (@posterscraft_official)"
-                    className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-neutral-200 hover:text-white transition-colors flex items-center gap-2.5"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.10] border border-white/10 text-xs font-semibold text-neutral-200 hover:text-white transition-colors flex items-center gap-3 focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     <Instagram className="w-4 h-4 text-[#F27D26] flex-shrink-0" />
                     <span>Instagram @posterscraft_official</span>
@@ -205,7 +205,7 @@ export const Footer: React.FC = () => {
                     rel="noopener noreferrer"
                     aria-label="Visit Lumina Studio official partner website"
                     title="Lumina Studio Official Website"
-                    className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-neutral-200 hover:text-white transition-colors flex items-center gap-2.5"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.10] border border-white/10 text-xs font-semibold text-neutral-200 hover:text-white transition-colors flex items-center gap-3 focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     <ExternalLink className="w-4 h-4 text-[#F27D26] flex-shrink-0" />
                     <span>Lumina Studio</span>
@@ -217,7 +217,7 @@ export const Footer: React.FC = () => {
                     rel="noopener noreferrer"
                     aria-label="Visit The Timeliners Kolkata photography partner website"
                     title="The Timeliners Kolkata Official Website"
-                    className="min-h-[44px] px-3.5 py-2.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-neutral-200 hover:text-white transition-colors flex items-center gap-2.5"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.05] hover:bg-white/[0.10] border border-white/10 text-xs font-semibold text-neutral-200 hover:text-white transition-colors flex items-center gap-3 focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
                   >
                     <ExternalLink className="w-4 h-4 text-[#F27D26] flex-shrink-0" />
                     <span>The Timeliners Kolkata</span>
@@ -230,13 +230,13 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-300 gap-4">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-200 gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-neutral-300">© {new Date().getFullYear()} PostersCraft Studio. All rights reserved.</span>
+            <span className="font-medium text-neutral-200">© {new Date().getFullYear()} PostersCraft Studio. All rights reserved.</span>
           </div>
 
           {/* Technical and Machine Links */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs">
             {footerSections.legal.map((item) => {
               const isFile = item.href.endsWith('.xml') || item.href.endsWith('.txt');
               return (
@@ -245,10 +245,10 @@ export const Footer: React.FC = () => {
                   href={item.href}
                   target={isFile ? '_blank' : undefined}
                   rel={isFile ? 'noopener noreferrer' : undefined}
-                  className="min-h-[44px] py-2 px-1 text-neutral-300 hover:text-white transition-colors inline-flex items-center gap-1.5 font-medium"
+                  className="min-h-[48px] py-3 px-2 text-neutral-200 hover:text-white transition-colors inline-flex items-center gap-1.5 font-medium focus:outline-none focus:underline"
                 >
                   <span>{item.label}</span>
-                  {isFile && <ExternalLink className="w-3 h-3 text-neutral-300" />}
+                  {isFile && <ExternalLink className="w-3.5 h-3.5 text-neutral-400" />}
                 </Link>
               );
             })}

@@ -66,19 +66,46 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
     };
 
     let rafId: number | null = null;
+    let cachedMax = 0;
+    let lastHeightCheck = 0;
+
     const triggerUpdate = () => {
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        const current = Math.min(1, Math.max(0, getScrollProgress()));
+        const now = performance.now();
+        if (now - lastHeightCheck > 500 || cachedMax <= 0) {
+          lastHeightCheck = now;
+          // Calculate max scrollable distance
+          const el = containerRef?.current || (document.querySelector('[data-reading-content]') as HTMLElement | null) || (document.querySelector('main') as HTMLElement | null);
+          if (el && el.scrollHeight > el.clientHeight) {
+            cachedMax = el.scrollHeight - el.clientHeight;
+          } else {
+            cachedMax = document.documentElement.scrollHeight - window.innerHeight;
+          }
+        }
+
+        const el = containerRef?.current || (document.querySelector('[data-reading-content]') as HTMLElement | null) || (document.querySelector('main') as HTMLElement | null);
+        const scrollTop = (el ? el.scrollTop : 0) || window.scrollY || 0;
+
+        if (scrollTop <= 0 || cachedMax <= 0) {
+          scrollProgress.set(0);
+          setPercent(0);
+          setIsVisible(false);
+          return;
+        }
+
+        const current = Math.min(1, Math.max(0, scrollTop / cachedMax));
         scrollProgress.set(current);
         const roundedPercent = Math.round(current * 100);
         setPercent((prev) => (prev !== roundedPercent ? roundedPercent : prev));
-        setIsVisible((prev) => {
-          const next = current > 0.02;
-          return prev !== next ? next : prev;
-        });
+        setIsVisible(current > 0.02);
       });
+    };
+
+    const handleResize = () => {
+      cachedMax = 0;
+      triggerUpdate();
     };
 
     // Attach listeners to all possible scroll targets
@@ -95,10 +122,7 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
       modalReadingEl.addEventListener('scroll', triggerUpdate, { passive: true });
     }
     window.addEventListener('scroll', triggerUpdate, { passive: true });
-    window.addEventListener('resize', triggerUpdate, { passive: true });
-
-    // Initial check
-    triggerUpdate();
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
       if (rafId !== null) {
@@ -114,7 +138,7 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
         modalReadingEl.removeEventListener('scroll', triggerUpdate);
       }
       window.removeEventListener('scroll', triggerUpdate);
-      window.removeEventListener('resize', triggerUpdate);
+      window.removeEventListener('resize', handleResize);
     };
   }, [containerRef, scrollProgress]);
 

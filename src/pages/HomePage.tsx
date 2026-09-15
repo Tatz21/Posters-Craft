@@ -1,27 +1,36 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import { HeroSection } from '../components/hero/HeroSection';
 import { ServicesGrid } from '../components/sections/ServicesGrid';
-import { ProductsSection } from '../components/sections/ProductsSection';
-import { TechStackCarousel } from '../components/sections/TechStackCarousel';
-import { PortfolioSection } from '../components/sections/PortfolioSection';
-import { Testimonials } from '../components/sections/Testimonials';
-import { ClientsMarquee } from '../components/sections/ClientsMarquee';
-import { ProjectBriefForm } from '../components/sections/ProjectBriefForm';
-import { CTASection } from '../components/sections/CTASection';
 import { Link } from '../lib/router';
 import { ROUTES } from '../lib/links';
-import { siteConfig } from '../config/site';
 import {
-  Camera,
   MapPin,
   Clock,
-  ShieldCheck,
-  Zap,
-  ArrowRight,
-  Code2,
-  CheckCircle2,
 } from 'lucide-react';
+
+// Below-the-fold sections are lazy loaded to minimize initial JavaScript bundle and eliminate render blocking
+const ProductsSection = lazy(() =>
+  import('../components/sections/ProductsSection').then((m) => ({ default: m.ProductsSection }))
+);
+const TechStackCarousel = lazy(() =>
+  import('../components/sections/TechStackCarousel').then((m) => ({ default: m.TechStackCarousel }))
+);
+const PortfolioSection = lazy(() =>
+  import('../components/sections/PortfolioSection').then((m) => ({ default: m.PortfolioSection }))
+);
+const Testimonials = lazy(() =>
+  import('../components/sections/Testimonials').then((m) => ({ default: m.Testimonials }))
+);
+const ClientsMarquee = lazy(() =>
+  import('../components/sections/ClientsMarquee').then((m) => ({ default: m.ClientsMarquee }))
+);
+const ProjectBriefForm = lazy(() =>
+  import('../components/sections/ProjectBriefForm').then((m) => ({ default: m.ProjectBriefForm }))
+);
+const CTASection = lazy(() =>
+  import('../components/sections/CTASection').then((m) => ({ default: m.CTASection }))
+);
 
 const sectionVariants = {
   hidden: { opacity: 0, y: 36 },
@@ -64,7 +73,9 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <ProductsSection id="products" />
+        <Suspense fallback={<div className="min-h-[200px]" />}>
+          <ProductsSection id="products" />
+        </Suspense>
       </motion.div>
 
       {/* 4. Dedicated Studio Spotlight Banner */}
@@ -125,7 +136,9 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <TechStackCarousel />
+        <Suspense fallback={<div className="min-h-[160px]" />}>
+          <TechStackCarousel />
+        </Suspense>
       </motion.div>
 
       {/* 5. Portfolio Deployments */}
@@ -135,7 +148,9 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <PortfolioSection limit={6} showSearch={false} />
+        <Suspense fallback={<div className="min-h-[300px]" />}>
+          <PortfolioSection limit={6} showSearch={false} />
+        </Suspense>
       </motion.div>
 
       {/* 6. Testimonials - Carousel of Client Success Stories */}
@@ -145,7 +160,9 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <Testimonials id="testimonials" />
+        <Suspense fallback={<div className="min-h-[240px]" />}>
+          <Testimonials id="testimonials" />
+        </Suspense>
       </motion.div>
 
       {/* 7. Clients Network & Verified Case Outcomes */}
@@ -155,7 +172,9 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <ClientsMarquee />
+        <Suspense fallback={<div className="min-h-[120px]" />}>
+          <ClientsMarquee />
+        </Suspense>
       </motion.div>
 
       {/* 7. Interactive Project Brief Builder Section */}
@@ -167,7 +186,9 @@ export const HomePage: React.FC = () => {
         className="py-20 sm:py-28 bg-[#0A0A0A] border-b border-white/10"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ProjectBriefForm />
+          <Suspense fallback={<div className="min-h-[260px]" />}>
+            <ProjectBriefForm />
+          </Suspense>
         </div>
       </motion.section>
 
@@ -178,7 +199,9 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <CTASection />
+        <Suspense fallback={<div className="min-h-[180px]" />}>
+          <CTASection />
+        </Suspense>
       </motion.div>
     </div>
   );
