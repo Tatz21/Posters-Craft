@@ -207,19 +207,19 @@ const AppContent: React.FC = () => {
 
   return (
     <Layout>
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={normalizedPath}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22, ease: 'easeOut' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
           className="w-full"
         >
           <Suspense
             fallback={
               <div
-                className="min-h-[50vh] flex items-center justify-center py-20"
+                className="min-h-[80vh] flex items-center justify-center py-20"
                 aria-busy="true"
                 aria-label="Loading page content"
               >

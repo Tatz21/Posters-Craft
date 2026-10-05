@@ -23,7 +23,9 @@ interface LayoutProps {
 
 export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
   const { currentPath } = useRouter();
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 1280 : false
+  );
   const [isSeoInspectorOpen, setIsSeoInspectorOpen] = useState<boolean>(false);
 
   // Synchronize SEO & Schema for current route
@@ -32,15 +34,11 @@ export const Layout: React.FC<LayoutProps> = ({ children, showCTA = true }) => {
   // Desktop sidebar auto-open, responsive close on mobile
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 1280) {
-        setIsSidebarOpen(true);
-      } else {
-        setIsSidebarOpen(false);
-      }
+      const shouldBeOpen = window.innerWidth >= 1280;
+      setIsSidebarOpen((prev) => (prev === shouldBeOpen ? prev : shouldBeOpen));
     };
 
-    handleResize();
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 

@@ -141,7 +141,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : gridScrollY,
             x: shouldReduceMotion ? 0 : gridMouseX,
-            marginTop: shouldReduceMotion ? 0 : gridMouseY,
           }}
           className="hero-grid-pattern absolute -inset-x-12 -inset-y-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_55%_at_50%_15%,#000_65%,transparent_100%)] opacity-85"
         />
@@ -151,7 +150,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : primaryGlowScrollY,
             x: shouldReduceMotion ? 0 : primaryGlowMouseX,
-            marginTop: shouldReduceMotion ? 0 : primaryGlowMouseY,
             scale: shouldReduceMotion ? 1 : primaryGlowScale,
           }}
           className="absolute -top-16 left-1/2 -translate-x-1/2 w-[650px] sm:w-[900px] h-[380px] bg-[#F27D26]/12 blur-[150px] rounded-full"
@@ -162,7 +160,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : secondaryGlowScrollY,
             x: shouldReduceMotion ? 0 : secondaryGlowMouseX,
-            marginTop: shouldReduceMotion ? 0 : secondaryGlowMouseY,
           }}
           className="absolute top-28 -right-24 w-[480px] h-[340px] bg-white/[0.04] blur-[130px] rounded-full"
         />
@@ -172,7 +169,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : tertiaryGlowScrollY,
             x: shouldReduceMotion ? 0 : tertiaryGlowMouseX,
-            marginTop: shouldReduceMotion ? 0 : tertiaryGlowMouseY,
           }}
           className="absolute bottom-10 -left-20 w-[420px] h-[280px] bg-[#F27D26]/[0.06] blur-[120px] rounded-full"
         />
@@ -182,7 +178,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : floatReticle1Y,
             x: shouldReduceMotion ? 0 : floatReticle1MouseX,
-            marginTop: shouldReduceMotion ? 0 : floatReticle1MouseY,
           }}
           className="absolute top-24 left-6 sm:left-14 hidden sm:flex items-center gap-2 font-mono text-[10px] text-white/25"
         >
@@ -195,7 +190,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : floatRingsY,
             x: shouldReduceMotion ? 0 : floatRingsMouseX,
-            marginTop: shouldReduceMotion ? 0 : floatRingsMouseY,
             rotate: shouldReduceMotion ? 0 : floatRingsRotate,
           }}
           className="absolute top-16 right-8 lg:right-28 hidden md:flex items-center justify-center opacity-30"
@@ -217,7 +211,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : floatBadgeY,
             x: shouldReduceMotion ? 0 : floatBadgeMouseX,
-            marginTop: shouldReduceMotion ? 0 : floatBadgeMouseY,
           }}
           className="absolute bottom-12 left-8 sm:left-20 hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.02] border border-white/[0.08] backdrop-blur-xs font-mono text-[10px] text-white/30"
         >
@@ -230,7 +223,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : particle1Y,
             x: shouldReduceMotion ? 0 : particleMouseX,
-            marginTop: shouldReduceMotion ? 0 : particleMouseY,
           }}
           className="absolute top-1/3 left-1/4 w-1 h-1 rounded-full bg-[#F27D26]/70 blur-[0.5px]"
         />
@@ -238,7 +230,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : particle2Y,
             x: shouldReduceMotion ? 0 : particleMouseX,
-            marginTop: shouldReduceMotion ? 0 : particleMouseY,
           }}
           className="absolute top-2/3 right-1/3 w-1.5 h-1.5 rounded-full bg-white/40 blur-[0.5px]"
         />
@@ -246,7 +237,6 @@ export const HeroSection: React.FC = () => {
           style={{
             y: shouldReduceMotion ? 0 : particle3Y,
             x: shouldReduceMotion ? 0 : particleMouseX,
-            marginTop: shouldReduceMotion ? 0 : particleMouseY,
           }}
           className="absolute top-1/2 right-1/4 w-1 h-1 rounded-full bg-[#E4E3E0]/50 blur-[0.5px]"
         />
@@ -425,7 +415,7 @@ export const HeroSection: React.FC = () => {
                   </div>
                   <div className="text-white/80 text-[11px] flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#F27D26]" />
-                    <span>Build succeeded in 840ms. Zero layout shifts.</span>
+                    <span>Production build ready for deployment.</span>
                   </div>
                 </div>
 

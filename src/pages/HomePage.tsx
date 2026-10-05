@@ -47,14 +47,10 @@ const sectionVariants = {
 export const HomePage: React.FC = () => {
   return (
     <div className="space-y-0 overflow-hidden">
-      {/* 1. Hero Section (Immediate Entrance) */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, ease: 'easeOut' }}
-      >
+      {/* 1. Hero Section (Immediate Entrance without layout shift) */}
+      <div>
         <HeroSection />
-      </motion.div>
+      </div>
 
       {/* 2. Core Services Grid */}
       <motion.div
@@ -73,7 +69,7 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <Suspense fallback={<div className="min-h-[200px]" />}>
+        <Suspense fallback={<div className="min-h-[820px] bg-[#0A0A0A] border-b border-white/10" />}>
           <ProductsSection id="products" />
         </Suspense>
       </motion.div>
@@ -136,7 +132,7 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <Suspense fallback={<div className="min-h-[160px]" />}>
+        <Suspense fallback={<div className="min-h-[380px] bg-[#0A0A0A] border-b border-white/10" />}>
           <TechStackCarousel />
         </Suspense>
       </motion.div>
@@ -148,7 +144,7 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <Suspense fallback={<div className="min-h-[300px]" />}>
+        <Suspense fallback={<div className="min-h-[860px] bg-[#0A0A0A] border-b border-white/10" />}>
           <PortfolioSection limit={6} showSearch={false} />
         </Suspense>
       </motion.div>
@@ -160,7 +156,7 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <Suspense fallback={<div className="min-h-[240px]" />}>
+        <Suspense fallback={<div className="min-h-[560px] bg-[#0A0A0A] border-b border-white/10" />}>
           <Testimonials id="testimonials" />
         </Suspense>
       </motion.div>
@@ -172,7 +168,7 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <Suspense fallback={<div className="min-h-[120px]" />}>
+        <Suspense fallback={<div className="min-h-[420px] bg-[#0A0A0A] border-b border-white/10" />}>
           <ClientsMarquee />
         </Suspense>
       </motion.div>
@@ -186,7 +182,7 @@ export const HomePage: React.FC = () => {
         className="py-20 sm:py-28 bg-[#0A0A0A] border-b border-white/10"
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={<div className="min-h-[260px]" />}>
+          <Suspense fallback={<div className="min-h-[640px]" />}>
             <ProjectBriefForm />
           </Suspense>
         </div>
@@ -199,7 +195,7 @@ export const HomePage: React.FC = () => {
         viewport={{ once: true, margin: '-70px' }}
         variants={sectionVariants}
       >
-        <Suspense fallback={<div className="min-h-[180px]" />}>
+        <Suspense fallback={<div className="min-h-[380px] bg-[#0A0A0A]" />}>
           <CTASection />
         </Suspense>
       </motion.div>
