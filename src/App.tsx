@@ -135,6 +135,15 @@ const AppContent: React.FC = () => {
       case '/llms-full.txt':
         return <MachineFileViewerPage filePath="/llms.txt" />;
 
+      // Search Console Query & Canonical Aliases (Instant resolution)
+      case '/digital-marketing-agency-barasat':
+      case '/digital-marketing-agency-in-barasat':
+        return <LocationDetailPage slug="barasat" />;
+
+      case '/postercraft':
+      case '/posters-craft':
+        return <HomePage />;
+
       // 10 Dedicated Service Detail Pages
       case ROUTES.WEB_DEV:
         return <ServiceDetailPage slug="web-development" />;

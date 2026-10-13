@@ -173,6 +173,12 @@ export const Footer: React.FC = () => {
                   >
                     Asansol
                   </Link>
+                  <Link
+                    href="/locations/barasat"
+                    className="min-h-[48px] px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] border border-white/10 text-xs font-mono font-medium text-neutral-200 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#F27D26]"
+                  >
+                    Barasat
+                  </Link>
                 </div>
                 <Link
                   href={ROUTES.LOCATIONS}

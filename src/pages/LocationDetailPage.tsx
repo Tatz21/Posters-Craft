@@ -40,10 +40,20 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
   useEffect(() => {
     if (!location) return;
 
+    const canonicalUrl = `https://posterscraft.com/locations/${slug}`;
     const pageTitle = `${location.services.digitalMarketingAgency} & ${location.services.websiteDevelopmentCompany} | PostersCraft`;
     document.title = pageTitle;
 
-    // Update meta tags dynamically
+    // Update canonical link tag
+    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalUrl);
+
+    // Update meta description dynamically
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
       metaDesc = document.createElement('meta');
@@ -51,6 +61,12 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       document.head.appendChild(metaDesc);
     }
     metaDesc.setAttribute('content', location.metaDescription);
+
+    // Update og:url and og:title
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+    let ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', pageTitle);
 
     // Dynamic JSON-LD Structured Data Schema for Local SEO & AI Search Engines
     const schemaScriptId = `schema-location-${slug}`;
@@ -66,11 +82,13 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       '@context': 'https://schema.org',
       '@graph': [
         {
-          '@type': 'ProfessionalService',
+          '@type': ['LocalBusiness', 'ProfessionalService'],
           '@id': `https://posterscraft.com/locations/${slug}#service`,
           name: `PostersCraft - ${location.name}`,
+          legalName: 'PostersCraft Digital Studio',
+          alternateName: ['postercraft', 'Posters Craft', 'PostersCraft Studio'],
           description: location.description,
-          url: `https://posterscraft.com/locations/${slug}`,
+          url: canonicalUrl,
           telephone: siteConfig.contact.phone,
           email: siteConfig.contact.email,
           priceRange: '₹₹',

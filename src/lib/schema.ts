@@ -15,6 +15,8 @@ export interface LocalBusinessSchemaOptions {
  */
 export const LOCAL_BUSINESS_BASE_DATA = {
   name: 'PostersCraft',
+  legalName: 'PostersCraft Digital Studio',
+  alternateName: ['postercraft', 'Posters Craft', 'PostersCraft Studio', 'PostersCraft Agency'],
   url: 'https://posterscraft.com',
   logo: 'https://posterscraft.com/favicon.png',
   image: 'https://posterscraft.com/og-image.jpg',
@@ -100,6 +102,8 @@ export const generateLocalBusinessSchema = (options?: LocalBusinessSchemaOptions
     '@type': ['LocalBusiness', 'ProfessionalService'],
     '@id': `${LOCAL_BUSINESS_BASE_DATA.url}#localbusiness`,
     name: currentName,
+    legalName: LOCAL_BUSINESS_BASE_DATA.legalName,
+    alternateName: LOCAL_BUSINESS_BASE_DATA.alternateName,
     url: currentUrl,
     logo: LOCAL_BUSINESS_BASE_DATA.logo,
     image: LOCAL_BUSINESS_BASE_DATA.image,

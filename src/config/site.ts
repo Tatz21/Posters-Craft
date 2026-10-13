@@ -3,6 +3,8 @@ export const siteConfig = {
   fullName: 'PostersCraft - Web Development, App Development & Digital Marketing Studio',
   description: 'PostersCraft specializes in web development, mobile app development, SEO optimization, creative production, video editing, and digital marketing solutions. Based in Kolkata, serving global clients.',
   url: 'https://posterscraft.com',
+  canonicalDomain: 'posterscraft.com',
+  brandAliases: ['postercraft', 'Posters Craft', 'PostersCraft Studio', 'PostersCraft Agency'],
   ogImage: 'https://posterscraft.com/og-image.jpg',
   logoUrl: 'https://posterscraft.com/favicon.png',
   sinceYear: 2019,

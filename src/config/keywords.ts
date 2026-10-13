@@ -451,6 +451,42 @@ export const WEST_BENGAL_LOCATIONS: Record<string, LocationData> = WEST_BENGAL_C
   {} as Record<string, LocationData>
 );
 
+// High-priority local landing profile for Barasat (Targeting GSC query: "digital marketing agency in barasat")
+if (WEST_BENGAL_LOCATIONS['barasat']) {
+  WEST_BENGAL_LOCATIONS['barasat'] = {
+    ...WEST_BENGAL_LOCATIONS['barasat'],
+    description:
+      'PostersCraft is the leading digital marketing agency in Barasat and premier website development company in Barasat, North 24 Parganas. Located adjacent to Barasat in Madhyamgram & VIP Road, we scale businesses with high-converting Google Ads, Meta campaigns, technical SEO, and custom web engineering.',
+    metaDescription:
+      'Best digital marketing agency in Barasat & website development company in Barasat. High-ROI SEO, Google Ads, Meta campaigns, and React web apps by PostersCraft.',
+    services: {
+      digitalMarketingAgency: 'Best Digital Marketing Agency in Barasat',
+      digitalMarketingCompany: 'Digital Marketing Company in Barasat',
+      seoCompany: 'Top SEO Company in Barasat & North 24 Parganas',
+      websiteDevelopmentCompany: 'Best Website Development Company in Barasat',
+      webDevelopmentAgency: 'Web Development Agency in Barasat',
+      appDevelopmentCompany: 'Mobile App Development Company in Barasat',
+      mobileAppDevelopmentAgency: 'App Development Agency in Barasat',
+      ecommerceDevelopmentCompany: 'Ecommerce Web & App Development in Barasat',
+    },
+    keywords: [
+      'digital marketing agency in barasat',
+      'best digital marketing agency in barasat',
+      'digital marketing company in barasat',
+      'digital marketing in barasat',
+      'seo agency in barasat',
+      'website development company in barasat',
+      'web development agency in barasat',
+      'social media marketing in barasat',
+      'google ads agency barasat',
+      'web designer in barasat',
+      'app development company in barasat',
+      'Champadali Barasat marketing agency',
+      'Colony More Barasat web development',
+    ],
+  };
+}
+
 // Pre-generated map of 30 Indian states & UTs
 export const INDIAN_STATE_LOCATIONS: Record<string, LocationData> = INDIAN_STATE_NAMES.reduce(
   (acc, state) => {

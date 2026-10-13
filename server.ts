@@ -27,6 +27,75 @@ async function startServer() {
   // Standard middleware
   app.use(express.json());
 
+  // Canonical Domain, Protocol & Clean URL Redirection Middleware
+  // Resolves Google Search Console's "Alternative page with proper canonical tag" issue:
+  // - Enforces https://posterscraft.com as the canonical authority
+  // - 301 redirects www.posterscraft.com to posterscraft.com
+  // - 301 redirects http:// to https://
+  // - 301 redirects trailing /index.html and trailing slashes on sub-paths
+  // - 301 redirects local keyword search variants (/digital-marketing-agency-barasat -> /locations/barasat)
+  // - 301 redirects brand misspelling variants (/postercraft -> /)
+  // - Appends HTTP Link: <https://posterscraft.com/...>; rel="canonical" header
+  app.use((req: Request, res: Response, next) => {
+    const host = (req.headers.host || '').toLowerCase();
+    const isWww = host.startsWith('www.');
+    const forwardedProto = req.headers['x-forwarded-proto'];
+    const isHttp = forwardedProto === 'http';
+    const isProduction = process.env.NODE_ENV === 'production';
+    const rawUrl = req.url || '/';
+    const [pathname, search] = rawUrl.split('?');
+    const queryString = search ? `?${search}` : '';
+
+    const isAssetOrApi =
+      pathname.startsWith('/api/') ||
+      pathname.startsWith('/assets/') ||
+      pathname.startsWith('/@') ||
+      pathname.startsWith('/src/');
+
+    if (!isAssetOrApi) {
+      // Rule A: 301 redirect www -> non-www
+      if (isWww) {
+        const nonWwwHost = host.replace(/^www\./, '');
+        return res.redirect(301, `https://${nonWwwHost}${rawUrl}`);
+      }
+
+      // Rule B: 301 redirect HTTP -> HTTPS for custom domain
+      if (isProduction && isHttp && host.includes('posterscraft.com')) {
+        return res.redirect(301, `https://${host}${rawUrl}`);
+      }
+
+      // Rule C: 301 redirect /index.html -> /
+      if (pathname === '/index.html') {
+        return res.redirect(301, `/${queryString}`);
+      }
+
+      // Rule D: 301 redirect non-root trailing slash
+      if (pathname.length > 1 && pathname.endsWith('/')) {
+        const cleanPath = pathname.slice(0, -1);
+        return res.redirect(301, `${cleanPath}${queryString}`);
+      }
+
+      // Rule E: 301 redirect specific keyword & brand queries identified in Search Console
+      if (
+        pathname === '/digital-marketing-agency-barasat' ||
+        pathname === '/digital-marketing-agency-in-barasat'
+      ) {
+        return res.redirect(301, `/locations/barasat${queryString}`);
+      }
+
+      if (pathname === '/postercraft' || pathname === '/posters-craft') {
+        return res.redirect(301, `/${queryString}`);
+      }
+
+      // Rule F: Set HTTP Link header rel="canonical"
+      const cleanPath =
+        pathname === '/' ? '/' : pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+      res.setHeader('Link', `<https://posterscraft.com${cleanPath}>; rel="canonical"`);
+    }
+
+    next();
+  });
+
   // Health check API
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({

@@ -509,6 +509,55 @@ export class SeoMetadataManager {
       return this.getMetadataForLocation(locSlug, customContext);
     }
 
+    // If route is not recognized in static routes, services, or locations, return proper 404 metadata
+    if (!this.config.routes[normalized]) {
+      if (normalized !== '/' && normalized !== '') {
+        const canonical404 = `${this.config.site.siteUrl}${normalized}`;
+        return {
+          route: normalized,
+          isServicePage: false,
+          title: '404 - Page Not Found | PostersCraft',
+          metaTitle: '404 - Page Not Found | PostersCraft',
+          metaDescription:
+            'The requested page could not be found on PostersCraft. Explore our web engineering, digital marketing, and creative production services.',
+          h1: '404 - Page Not Found',
+          canonical: canonical404,
+          keywords: this.config.site.defaultKeywords,
+          robots: 'noindex, nofollow',
+          googlebot: 'noindex, nofollow',
+          og: {
+            title: '404 - Page Not Found | PostersCraft',
+            description: 'The requested page could not be found on PostersCraft.',
+            url: canonical404,
+            type: 'website',
+            image: this.config.site.defaultOgImage,
+            siteName: this.config.site.siteName,
+            locale: this.config.site.locale,
+          },
+          twitter: {
+            card: 'summary',
+            creator: this.config.site.twitterHandle,
+            title: '404 - Page Not Found | PostersCraft',
+            description: 'The requested page could not be found on PostersCraft.',
+            image: this.config.site.defaultOgImage,
+          },
+          jsonLd: [],
+          breadcrumbs: [
+            { name: 'Home', item: `${this.config.site.siteUrl}/` },
+            { name: '404 Not Found', item: canonical404 },
+          ],
+          crawlability: this.analyzeCrawlability({
+            title: '404 - Page Not Found | PostersCraft',
+            metaDescription:
+              'The requested page could not be found on PostersCraft. Explore our web engineering, digital marketing, and creative production services.',
+            canonical: canonical404,
+            robots: 'noindex, nofollow',
+            jsonLd: [],
+          }),
+        };
+      }
+    }
+
     // Standard static route lookup
     const routeConfig =
       this.config.routes[normalized] ||
@@ -627,6 +676,8 @@ export class SeoMetadataManager {
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
         name: `PostersCraft - ${name} Digital Marketing & Web Development Hub`,
+        legalName: 'PostersCraft Digital Studio',
+        alternateName: ['postercraft', 'Posters Craft', 'PostersCraft Studio'],
         url: canonical,
         telephone: this.config.site.contact.telephone,
         email: this.config.site.contact.email,
