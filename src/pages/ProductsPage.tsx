@@ -56,7 +56,7 @@ export const ProductsPage: React.FC = () => {
       badgeColor: '#10B981',
       description: 'Autonomous AI GitHub Documentation Engine. Parses AST repositories, extracts tech stacks, detects project structure, and generates production-ready markdown READMEs in seconds.',
       ctaText: 'Launch Repo Readme Bot',
-      ctaHref: 'https://repo-readme-bot.vercel.app/',
+      ctaHref: 'https://repo-readme-bot.mondaldebdip007.workers.dev/',
       gradient: 'purple',
       isExternal: true,
       metrics: 'Active Web Application • Free',
@@ -419,7 +419,7 @@ export const ProductsPage: React.FC = () => {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
-                href="https://repo-readme-bot.vercel.app/"
+                href="https://repo-readme-bot.mondaldebdip007.workers.dev/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Launch Repo Readme Bot (opens in new tab)"
@@ -490,13 +490,13 @@ export const ProductsPage: React.FC = () => {
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
-                    href="https://repo-readme-bot.vercel.app/"
+                    href="https://repo-readme-bot.mondaldebdip007.workers.dev/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Visit repo-readme-bot.vercel.app in a new tab"
+                    aria-label="Visit repo-readme-bot.mondaldebdip007.workers.dev in a new tab"
                     className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold text-xs uppercase tracking-widest transition-all shadow-lg group"
                   >
-                    <span>Visit repo-readme-bot.vercel.app</span>
+                    <span>Visit repo-readme-bot.mondaldebdip007.workers.dev</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </a>
 
@@ -519,7 +519,7 @@ export const ProductsPage: React.FC = () => {
                   title="Repo Readme Bot"
                   description="Generate comprehensive, clean, and beautiful GitHub READMEs with automated AST file parsing and shields badges."
                   ctaText="Launch Application"
-                  ctaHref="https://repo-readme-bot.vercel.app/"
+                  ctaHref="https://repo-readme-bot.mondaldebdip007.workers.dev/"
                   gradient="purple"
                   className="h-full"
                   hoverViewText="Hover View"
@@ -552,7 +552,7 @@ export const ProductsPage: React.FC = () => {
 
                     <div className="mt-6 pt-3 border-t border-black/10 flex items-center justify-between">
                       <span className="text-xs font-mono font-bold text-neutral-900">
-                        repo-readme-bot.vercel.app
+                        repo-readme-bot.mondaldebdip007.workers.dev
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-900 group-hover:underline">
                         Launch <ArrowRight className="w-3.5 h-3.5" />

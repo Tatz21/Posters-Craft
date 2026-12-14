@@ -10,7 +10,7 @@ export const demoCardData = [
     title: "Repo Readme Bot",
     description: "Generate comprehensive, beautifully styled GitHub READMEs in seconds using autonomous AI code parsing and live preview.",
     ctaText: "Launch Application",
-    ctaHref: "https://repo-readme-bot.vercel.app/",
+    ctaHref: "https://repo-readme-bot.mondaldebdip007.workers.dev/",
     gradient: "purple" as const,
   },
   {

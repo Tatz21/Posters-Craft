@@ -29,7 +29,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     badgeText: 'AI Developer Tool • Live',
     badgeColor: '#10B981', // Emerald
     ctaText: 'Launch Repo Readme Bot',
-    ctaHref: 'https://repo-readme-bot.vercel.app/',
+    ctaHref: 'https://repo-readme-bot.mondaldebdip007.workers.dev/',
     gradient: 'purple',
     status: 'live',
     external: true,
@@ -186,7 +186,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
 
           <div className="flex items-center gap-3">
             <a
-              href="https://repo-readme-bot.vercel.app/"
+              href="https://repo-readme-bot.mondaldebdip007.workers.dev/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit featured tool: Repo Readme Bot (opens in new tab)"

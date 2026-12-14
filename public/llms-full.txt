@@ -30,7 +30,7 @@ PostersCraft is a premier creative technology studio and digital marketing agenc
 
 ### 5. In-House Products & Developer Utilities (https://posterscraft.com/products)
 - PostersCraft QR Generator (https://posterscraft-qr-generator.vercel.app/): Instant client-side branded QR code generation for URLs, Wi-Fi, vCards, UPI payments, with SVG/PNG exports.
-- Repo Readme Bot (https://repo-readme-bot.vercel.app/): Autonomous AI documentation engine that analyzes GitHub repositories and generates formatted Markdown READMEs with Shields.io badges.
+- Repo Readme Bot (https://repo-readme-bot.mondaldebdip007.workers.dev/): Autonomous AI documentation engine that analyzes GitHub repositories and generates formatted Markdown READMEs with Shields.io badges.
 - FaviGenerator (https://favigenerator.vercel.app/): Complete favicon compilation suite creating .ico packages, Apple touch icons, and PWA manifests.
 - Lumina Studio OS (https://luminastudio.in): Booking, proofing, and asset workflow operating system for professional studios.
 
