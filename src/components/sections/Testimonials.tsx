@@ -221,7 +221,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
       x: 0,
       opacity: 1,
       transition: {
-        x: { type: 'spring', stiffness: 350, damping: 30 },
+        x: { type: 'spring' as const, stiffness: 350, damping: 30 },
         opacity: { duration: 0.35 },
       },
     },
@@ -229,7 +229,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
       x: dir > 0 ? -40 : 40,
       opacity: 0,
       transition: {
-        x: { type: 'spring', stiffness: 350, damping: 30 },
+        x: { type: 'spring' as const, stiffness: 350, damping: 30 },
         opacity: { duration: 0.25 },
       },
     }),
@@ -238,7 +238,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
   return (
     <section
       id={id}
-      className="py-20 sm:py-28 bg-[#0A0A0A] border-b border-white/10 relative overflow-hidden"
+      className="py-20 sm:py-28 bg-[#F6F3EC] border-b border-[#D8D2C5] relative overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onKeyDown={handleKeyDown}
@@ -246,27 +246,27 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
       aria-label="Client Success Stories Carousel"
     >
       {/* Ambient Studio Lighting Backdrop */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#F27D26]/[0.03] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#D9381E]/[0.03] rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#F27D26] animate-pulse" />
-              <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em]">
+              <span className="w-2 h-2 rounded-full bg-[#D9381E] animate-pulse" />
+              <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em]">
                 Verified Client Stories
               </p>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[#F5F5F0] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[#141311] tracking-tight">
               {title || (
                 <>
                   Proven Results.{' '}
-                  <span className="font-serif italic text-white">Lasting Partnerships.</span>
+                  <span className="font-serif italic text-[#D9381E]">Lasting Partnerships.</span>
                 </>
               )}
             </h2>
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#524E46] leading-relaxed">
               {subtitle ||
                 'Hear how our engineering team, creative production suite, and search specialists drive measurable ROI and accelerated growth for ambitious organizations.'}
             </p>
@@ -277,7 +277,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
             <button
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
-              className="p-2.5 rounded-full bg-[#141414] border border-white/10 text-white/60 hover:text-white hover:border-white/20 transition-all text-xs flex items-center justify-center"
+              className="p-2.5 rounded-full bg-white border border-[#D8D2C5] text-[#524E46] hover:text-[#141311] hover:border-[#B9B1A1] transition-all text-xs flex items-center justify-center"
               aria-label={isPaused ? 'Resume auto-play' : 'Pause auto-play'}
               title={isPaused ? 'Resume auto-play' : 'Pause auto-play'}
             >
@@ -287,7 +287,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
               <button
                 type="button"
                 onClick={handlePrev}
-                className="p-3 rounded-full bg-[#141414] border border-white/10 text-white/70 hover:text-white hover:border-[#F27D26]/60 hover:bg-[#1A1A1A] transition-all"
+                className="p-3 rounded-full bg-white border border-[#D8D2C5] text-[#524E46] hover:text-[#141311] hover:border-[#D9381E]/60 hover:bg-[#EDE8DC] transition-all"
                 aria-label="Previous client testimonial"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -295,7 +295,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
               <button
                 type="button"
                 onClick={handleNext}
-                className="p-3 rounded-full bg-[#141414] border border-white/10 text-white/70 hover:text-white hover:border-[#F27D26]/60 hover:bg-[#1A1A1A] transition-all"
+                className="p-3 rounded-full bg-white border border-[#D8D2C5] text-[#524E46] hover:text-[#141311] hover:border-[#D9381E]/60 hover:bg-[#EDE8DC] transition-all"
                 aria-label="Next client testimonial"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -316,8 +316,8 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
               }}
               className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all ${
                 selectedCategory === cat
-                  ? 'bg-[#F27D26] text-black shadow-md shadow-[#F27D26]/20'
-                  : 'bg-[#141414] text-white/60 hover:text-white hover:bg-[#1A1A1A] border border-white/10'
+                  ? 'bg-[#D9381E] text-[#F6F3EC]'
+                  : 'bg-white text-[#524E46] hover:text-[#141311] hover:bg-[#EDE8DC] border border-[#D8D2C5]'
               }`}
             >
               {cat}
@@ -326,9 +326,9 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
         </div>
 
         {/* Carousel Showcase Card */}
-        <div className="relative min-h-[420px] sm:min-h-[380px] rounded-3xl bg-[#141414] border border-white/10 p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden flex flex-col justify-between">
+        <div className="relative min-h-[420px] sm:min-h-[380px] rounded-3xl bg-white border border-[#D8D2C5] p-6 sm:p-10 lg:p-12 shadow-2xl overflow-hidden flex flex-col justify-between">
           {/* Subtle Accent Glow */}
-          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#F27D26]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-72 h-72 bg-[#D9381E]/10 rounded-full blur-3xl pointer-events-none" />
 
           {/* Animated Slide Container */}
           <AnimatePresence mode="wait" custom={direction}>
@@ -342,10 +342,10 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
               className="space-y-8"
             >
               {/* Top Row: Client Info & Metric Badge */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8D2C5] pb-6">
                 <div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xl sm:text-2xl font-bold text-[#F5F5F0]">
+                    <span className="text-xl sm:text-2xl font-bold text-[#141311]">
                       {currentStory.clientName}
                     </span>
                     {currentStory.website && (
@@ -353,7 +353,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
                         href={currentStory.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-white/[0.05] border border-white/10 hover:bg-white/10 text-neutral-300 hover:text-[#F27D26] transition-colors inline-flex items-center justify-center"
+                        className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-white/[0.05] border border-[#D8D2C5] hover:bg-[#EDE8DC] text-[#524E46] hover:text-[#D9381E] transition-colors inline-flex items-center justify-center"
                         aria-label={`Visit ${currentStory.clientName} website in a new tab`}
                         title={`Visit ${currentStory.clientName} website`}
                       >
@@ -361,7 +361,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
                       </a>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-neutral-300 font-mono">
+                  <div className="flex flex-wrap items-center gap-2 mt-1 text-xs text-[#524E46] font-mono">
                     <span>{currentStory.industry}</span>
                     {currentStory.location && (
                       <>
@@ -382,9 +382,9 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
               </div>
 
               {/* Central Testimonial Quote */}
-              <div className="relative pl-6 sm:pl-8 border-l-2 border-[#F27D26]">
-                <Quote className="absolute -top-3 -left-3.5 w-6 h-6 text-[#F27D26] fill-[#F27D26]/20" />
-                <p className="text-lg sm:text-2xl font-serif italic text-white/90 leading-relaxed">
+              <div className="relative pl-6 sm:pl-8 border-l-2 border-[#D9381E]">
+                <Quote className="absolute -top-3 -left-3.5 w-6 h-6 text-[#D9381E] fill-[#D9381E]/20" />
+                <p className="text-lg sm:text-2xl font-serif italic text-[#141311] leading-relaxed">
                   &ldquo;{currentStory.quote}&rdquo;
                 </p>
               </div>
@@ -393,22 +393,22 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-4">
                 {/* Author Info & Star Rating */}
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#1F1F1F] border border-white/10 flex items-center justify-center text-[#F27D26] font-bold font-mono text-base">
+                  <div className="w-12 h-12 rounded-full bg-[#EDE8DC] border border-[#D8D2C5] flex items-center justify-center text-[#D9381E] font-bold font-mono text-base">
                     {currentStory.author.charAt(0)}
                   </div>
                   <div>
-                    <div className="text-sm font-bold text-[#F5F5F0]">
+                    <div className="text-sm font-bold text-[#141311]">
                       {currentStory.author}
                     </div>
-                    <div className="text-xs text-white/50">
+                    <div className="text-xs text-[#736D63]">
                       {currentStory.role}, {currentStory.clientName}
                     </div>
                     {/* Stars */}
-                    <div className="flex items-center gap-1 mt-1 text-[#F27D26]">
+                    <div className="flex items-center gap-1 mt-1 text-[#D9381E]">
                       {[...Array(currentStory.rating)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-[#F27D26]" />
+                        <Star key={i} className="w-3.5 h-3.5 fill-[#D9381E]" />
                       ))}
-                      <span className="text-[10px] text-white/40 font-mono ml-1.5 font-medium">
+                      <span className="text-[10px] text-[#736D63] font-mono ml-1.5 font-medium">
                         Verified 5.0 Review
                       </span>
                     </div>
@@ -417,13 +417,13 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
 
                 {/* Studio Services Applied */}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] text-white/40 uppercase font-mono tracking-wider mr-1">
+                  <span className="text-[10px] text-[#736D63] uppercase font-mono tracking-wider mr-1">
                     Services:
                   </span>
                   {currentStory.services.map((svc) => (
                     <span
                       key={svc}
-                      className="text-[11px] font-mono px-3 py-1 rounded-full bg-[#1F1F1F] text-white/70 border border-white/5"
+                      className="text-[11px] font-mono px-3 py-1 rounded-full bg-[#EDE8DC] text-[#524E46] border border-[#E6E0D3]"
                     >
                       {svc}
                     </span>
@@ -434,7 +434,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
           </AnimatePresence>
 
           {/* Auto-play Visual Progress & Indicator Pips */}
-          <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-[#D8D2C5] flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Slide Index Indicators */}
             <div className="flex items-center gap-2">
               {filteredItems.map((item, idx) => {
@@ -453,14 +453,14 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
                     <span
                       className={`h-2 rounded-full transition-all duration-300 block ${
                         isActive
-                          ? 'w-8 bg-[#F27D26]'
-                          : 'w-2.5 bg-white/30 hover:bg-white/60'
+                          ? 'w-8 bg-[#D9381E]'
+                          : 'w-2.5 bg-[#EDE8DC] hover:bg-[#EDE8DC]'
                       }`}
                     />
                   </button>
                 );
               })}
-              <span className="text-xs font-mono text-neutral-300 ml-2">
+              <span className="text-xs font-mono text-[#524E46] ml-2">
                 0{activeIndex + 1} / 0{filteredItems.length}
               </span>
             </div>
@@ -469,18 +469,18 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
             <div className="flex items-center gap-4 text-xs">
               <Link
                 href={ROUTES.CLIENTS}
-                className="min-h-[44px] inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-1.5 text-[#524E46] hover:text-[#141311] transition-colors"
               >
                 <span>View all 100+ clients</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#F27D26]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#D9381E]" />
               </Link>
               <span className="text-neutral-500">•</span>
               <Link
                 href={ROUTES.CASE_STUDIES}
-                className="min-h-[44px] inline-flex items-center gap-1.5 text-neutral-300 hover:text-white transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-1.5 text-[#524E46] hover:text-[#141311] transition-colors"
               >
                 <span>In-depth case studies</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#F27D26]" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#D9381E]" />
               </Link>
             </div>
           </div>
@@ -488,21 +488,21 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
 
         {/* High-Contrast Social Proof Metrics Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-10">
-          <div className="p-5 rounded-2xl bg-[#141414] border border-white/5 text-center">
-            <div className="text-2xl sm:text-3xl font-light font-mono text-[#F5F5F0]">100+</div>
-            <div className="text-xs text-white/50 font-sans mt-1">Clients &amp; Partners</div>
+          <div className="p-5 rounded-2xl bg-white border border-[#E6E0D3] text-center">
+            <div className="text-2xl sm:text-3xl font-light font-mono text-[#141311]">100+</div>
+            <div className="text-xs text-[#736D63] font-sans mt-1">Clients &amp; Partners</div>
           </div>
-          <div className="p-5 rounded-2xl bg-[#141414] border border-white/5 text-center">
+          <div className="p-5 rounded-2xl bg-white border border-[#E6E0D3] text-center">
             <div className="text-2xl sm:text-3xl font-light font-mono text-[#10B981]">5.0★</div>
-            <div className="text-xs text-white/50 font-sans mt-1">Average Client Rating</div>
+            <div className="text-xs text-[#736D63] font-sans mt-1">Average Client Rating</div>
           </div>
-          <div className="p-5 rounded-2xl bg-[#141414] border border-white/5 text-center">
-            <div className="text-2xl sm:text-3xl font-light font-mono text-[#F27D26]">50+</div>
-            <div className="text-xs text-white/50 font-sans mt-1">Platforms &amp; Apps Shipped</div>
+          <div className="p-5 rounded-2xl bg-white border border-[#E6E0D3] text-center">
+            <div className="text-2xl sm:text-3xl font-light font-mono text-[#D9381E]">50+</div>
+            <div className="text-xs text-[#736D63] font-sans mt-1">Platforms &amp; Apps Shipped</div>
           </div>
-          <div className="p-5 rounded-2xl bg-[#141414] border border-white/5 text-center">
-            <div className="text-2xl sm:text-3xl font-light font-mono text-[#F5F5F0]">100%</div>
-            <div className="text-xs text-white/50 font-sans mt-1">On-Time Milestones</div>
+          <div className="p-5 rounded-2xl bg-white border border-[#E6E0D3] text-center">
+            <div className="text-2xl sm:text-3xl font-light font-mono text-[#141311]">100%</div>
+            <div className="text-xs text-[#736D63] font-sans mt-1">On-Time Milestones</div>
           </div>
         </div>
       </div>

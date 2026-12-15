@@ -26,12 +26,9 @@ export const ScrollProgressBar: React.FC = () => {
     let cachedMaxScroll = 0;
     let lastHeightCheck = 0;
 
-    const getMainElement = () => document.querySelector('main');
-
     const updateProgress = () => {
       const now = performance.now();
-      const mainEl = getMainElement();
-      const scrollTop = (mainEl ? mainEl.scrollTop : 0) || window.scrollY || 0;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
 
       if (scrollTop <= 0) {
         scrollProgress.set(0);
@@ -39,15 +36,9 @@ export const ScrollProgressBar: React.FC = () => {
         return;
       }
 
-      // Throttle DOM geometry queries to at most once every 500ms to avoid layout thrashing
       if (now - lastHeightCheck > 500 || cachedMaxScroll <= 0) {
         lastHeightCheck = now;
-        let max = 0;
-        if (mainEl && mainEl.scrollHeight > mainEl.clientHeight) {
-          max = mainEl.scrollHeight - mainEl.clientHeight;
-        } else {
-          max = document.documentElement.scrollHeight - window.innerHeight;
-        }
+        const max = document.documentElement.scrollHeight - window.innerHeight;
         cachedMaxScroll = max > 0 ? max : 1;
       }
 
@@ -69,28 +60,17 @@ export const ScrollProgressBar: React.FC = () => {
       handleScroll();
     };
 
-    const mainEl = getMainElement();
-    if (mainEl) {
-      mainEl.addEventListener('scroll', handleScroll, { passive: true });
-    }
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
-      if (mainEl) {
-        mainEl.removeEventListener('scroll', handleScroll);
-      }
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
     };
   }, [scrollProgress, isReadingPage]);
 
-  if (isReadingPage) {
-    return null;
-  }
+  if (isReadingPage) return null;
 
   return (
     <div
@@ -98,7 +78,7 @@ export const ScrollProgressBar: React.FC = () => {
       aria-hidden="true"
     >
       <motion.div
-        className="h-full bg-gradient-to-r from-[#F27D26] via-[#ff914d] to-[#F27D26] shadow-[0_0_10px_rgba(242,125,38,0.8)]"
+        className="h-full bg-[#D9381E]"
         style={{
           scaleX,
           transformOrigin: '0%',

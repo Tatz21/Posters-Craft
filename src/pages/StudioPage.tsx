@@ -104,41 +104,41 @@ export const StudioPage: React.FC = () => {
     <div className="py-12 space-y-20">
       {/* Studio Hero */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#141414] border border-white/10 p-6 sm:p-12 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#F27D26]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-3xl bg-white border border-[#D8D2C5] p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#D9381E]/5 rounded-full blur-3xl pointer-events-none" />
 
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-4">
+          <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] mb-4">
             Baguiati VIP Road Creative Studio
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
-              <h1 className="text-3xl sm:text-5xl font-light text-[#F5F5F0] tracking-tight leading-tight">
-                Kolkata&apos;s 1,200 Sq.Ft. <span className="font-serif italic text-white">Production Studio &amp; Podcast Lab</span>
+              <h1 className="text-3xl sm:text-5xl font-light text-[#141311] tracking-tight leading-tight">
+                Kolkata&apos;s 1,200 Sq.Ft. <span className="font-serif italic text-[#D9381E]">Production Studio &amp; Podcast Lab</span>
               </h1>
-              <p className="text-base sm:text-lg text-white/60 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-[#524E46] leading-relaxed max-w-2xl">
                 A dedicated, sound-treated creative facility designed for professional photographers,
                 filmmakers, D2C brands, and content creators. Book hourly or full-day slots with
                 professional lighting and equipment included.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-white/60">
-                <span className="flex items-center gap-1.5 text-white/80">
-                  <MapPin className="w-4 h-4 text-[#F27D26]" />
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-mono text-[#524E46]">
+                <span className="flex items-center gap-1.5 text-[#141311]">
+                  <MapPin className="w-4 h-4 text-[#D9381E]" />
                   Baguiati Main Rd (near VIP Road), Kolkata 700059
                 </span>
-                <span className="flex items-center gap-1.5 text-white/80">
-                  <Clock className="w-4 h-4 text-[#F27D26]" />
+                <span className="flex items-center gap-1.5 text-[#141311]">
+                  <Clock className="w-4 h-4 text-[#D9381E]" />
                   Open Mon - Sun: 9:00 AM - 9:00 PM
                 </span>
               </div>
             </div>
 
-            <div className="lg:col-span-4 p-6 rounded-2xl bg-[#0A0A0A] border border-white/10 space-y-4">
-              <span className="text-xs font-mono text-[#F27D26] uppercase tracking-widest block font-bold">
+            <div className="lg:col-span-4 p-6 rounded-2xl bg-[#F6F3EC] border border-[#D8D2C5] space-y-4">
+              <span className="text-xs font-mono text-[#D9381E] uppercase tracking-widest block font-bold">
                 Instant Slot Reservation
               </span>
-              <p className="text-xs text-white/50 leading-relaxed">
+              <p className="text-xs text-[#736D63] leading-relaxed">
                 Check available dates with our studio coordinator via WhatsApp or phone call.
               </p>
 
@@ -147,7 +147,7 @@ export const StudioPage: React.FC = () => {
                   href={`https://wa.me/918981104129?text=${encodeURIComponent('Hi PostersCraft, I would like to check studio slot availability at Baguiati.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md"
+                  className="w-full py-3 px-4 rounded-full bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md"
                 >
                   <MessageCircle className="w-4 h-4 text-black" />
                   <span>Check Dates on WhatsApp</span>
@@ -155,9 +155,9 @@ export const StudioPage: React.FC = () => {
 
                 <a
                   href={siteConfig.contact.phoneLink}
-                  className="w-full py-3 px-4 rounded-full bg-[#1F1F1F] hover:bg-[#282828] text-white text-xs font-mono flex items-center justify-center gap-2 border border-white/10"
+                  className="w-full py-3 px-4 rounded-full bg-[#EDE8DC] hover:bg-[#E6E0D3] text-[#141311] text-xs font-mono flex items-center justify-center gap-2 border border-[#D8D2C5]"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#F27D26]" />
+                  <Phone className="w-3.5 h-3.5 text-[#D9381E]" />
                   <span>Call {siteConfig.contact.phoneFormatted}</span>
                 </a>
               </div>
@@ -169,13 +169,13 @@ export const StudioPage: React.FC = () => {
       {/* Studio Facilities & Amenities */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-2">
+          <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] mb-2">
             Facility Architecture
           </p>
-          <h2 className="text-2xl sm:text-4xl font-light tracking-tight text-[#F5F5F0]">
-            Built for Flawless <span className="font-serif italic text-white">Media Production</span>
+          <h2 className="text-2xl sm:text-4xl font-light tracking-tight text-[#141311]">
+            Built for Flawless <span className="font-serif italic text-[#D9381E]">Media Production</span>
           </h2>
-          <p className="text-xs sm:text-sm text-white/60 mt-2">
+          <p className="text-xs sm:text-sm text-[#524E46] mt-2">
             Every square foot is engineered for seamless photography, videography, and livestreaming.
           </p>
         </div>
@@ -186,13 +186,13 @@ export const StudioPage: React.FC = () => {
             return (
               <div
                 key={spec.title}
-                className="p-6 rounded-2xl bg-[#141414] border border-white/10 hover:border-white/20 transition-all space-y-3"
+                className="p-6 rounded-2xl bg-white border border-[#D8D2C5] hover:border-[#B9B1A1] transition-all space-y-3"
               >
-                <div className="w-10 h-10 rounded-full bg-[#1F1F1F] border border-white/10 flex items-center justify-center text-[#F27D26]">
+                <div className="w-10 h-10 rounded-full bg-[#EDE8DC] border border-[#D8D2C5] flex items-center justify-center text-[#D9381E]">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-[#F5F5F0] text-base">{spec.title}</h3>
-                <p className="text-xs text-white/55 leading-relaxed">{spec.desc}</p>
+                <h3 className="font-bold text-[#141311] text-base">{spec.title}</h3>
+                <p className="text-xs text-[#524E46] leading-relaxed">{spec.desc}</p>
               </div>
             );
           })}
@@ -202,13 +202,13 @@ export const StudioPage: React.FC = () => {
       {/* Pricing Packages */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-2">
+          <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] mb-2">
             Rental Rates
           </p>
-          <h2 className="text-2xl sm:text-4xl font-light tracking-tight text-[#F5F5F0]">
-            Transparent <span className="font-serif italic text-white">Rental Pricing</span>
+          <h2 className="text-2xl sm:text-4xl font-light tracking-tight text-[#141311]">
+            Transparent <span className="font-serif italic text-[#D9381E]">Rental Pricing</span>
           </h2>
-          <p className="text-xs sm:text-sm text-white/60 mt-2">
+          <p className="text-xs sm:text-sm text-[#524E46] mt-2">
             No surprise add-ons. Standard lighting, backdrops, and an on-site technician are always included.
           </p>
         </div>
@@ -219,34 +219,34 @@ export const StudioPage: React.FC = () => {
               key={pkg.id}
               className={`rounded-3xl p-7 sm:p-9 flex flex-col justify-between border transition-all ${
                 pkg.popular
-                  ? 'bg-[#171717] border-white/30 shadow-2xl relative'
-                  : 'bg-[#141414] border-white/10'
+                  ? 'bg-[#171717] border-[#D8D2C5] shadow-2xl relative'
+                  : 'bg-white border-[#D8D2C5]'
               }`}
             >
               {pkg.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#E4E3E0] text-black text-[10px] font-bold font-mono uppercase tracking-widest">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#141311] text-[#F6F3EC] text-[10px] font-bold font-mono uppercase tracking-widest">
                   Most Popular
                 </span>
               )}
 
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <h3 className="font-bold text-[#F5F5F0] text-lg">{pkg.name}</h3>
-                  <span className="text-xs font-mono text-white/60 bg-[#1F1F1F] px-2.5 py-0.5 rounded-full border border-white/5">
+                  <h3 className="font-bold text-[#141311] text-lg">{pkg.name}</h3>
+                  <span className="text-xs font-mono text-[#524E46] bg-[#EDE8DC] px-2.5 py-0.5 rounded-full border border-[#E6E0D3]">
                     {pkg.duration}
                   </span>
                 </div>
-                <p className="text-xs text-white/50 mb-6">{pkg.desc}</p>
+                <p className="text-xs text-[#736D63] mb-6">{pkg.desc}</p>
 
                 <div className="mb-6">
-                  <span className="text-3xl font-bold font-mono text-[#F27D26]">{pkg.price}</span>
-                  <span className="text-xs text-white/40 font-mono ml-1.5">/ session</span>
+                  <span className="text-3xl font-bold font-mono text-[#D9381E]">{pkg.price}</span>
+                  <span className="text-xs text-[#736D63] font-mono ml-1.5">/ session</span>
                 </div>
 
-                <ul className="space-y-3 mb-8 border-t border-white/10 pt-4">
+                <ul className="space-y-3 mb-8 border-t border-[#D8D2C5] pt-4">
                   {pkg.features.map((feat, i) => (
-                    <li key={i} className="flex items-center gap-2.5 text-xs text-white/70">
-                      <CheckCircle2 className="w-4 h-4 text-[#F27D26] flex-shrink-0" />
+                    <li key={i} className="flex items-center gap-2.5 text-xs text-[#524E46]">
+                      <CheckCircle2 className="w-4 h-4 text-[#D9381E] flex-shrink-0" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -259,8 +259,8 @@ export const StudioPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className={`w-full py-3.5 rounded-full font-bold text-xs uppercase tracking-widest text-center transition-all ${
                   pkg.popular
-                    ? 'bg-[#E4E3E0] hover:bg-white text-black shadow-lg'
-                    : 'bg-[#1F1F1F] hover:bg-[#282828] text-white border border-white/10'
+                    ? 'bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] shadow-lg'
+                    : 'bg-[#EDE8DC] hover:bg-[#E6E0D3] text-[#141311] border border-[#D8D2C5]'
                 }`}
               >
                 Reserve This Slot →

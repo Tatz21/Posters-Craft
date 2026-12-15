@@ -83,18 +83,18 @@ export const HoverViewModal: React.FC<HoverViewModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-[#141414] border border-white/15 rounded-3xl shadow-2xl overflow-hidden z-10"
+            className="relative w-full max-w-2xl max-h-[90vh] flex flex-col bg-white border border-[#D8D2C5] rounded-3xl shadow-2xl overflow-hidden z-10"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header with gradient ambiance */}
-            <div className={`p-6 sm:p-8 bg-gradient-to-br ${gradientClasses} border-b border-white/10 relative`}>
+            <div className={`p-6 sm:p-8 bg-gradient-to-br ${gradientClasses} border-b border-[#D8D2C5] relative`}>
               <div className="flex items-center justify-between gap-4">
                 {/* Badge */}
                 {data.badgeText && (
-                  <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-mono font-medium text-white backdrop-blur-md border border-white/10">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-[#EDE8DC] px-3 py-1 text-xs font-mono font-medium text-[#141311] backdrop-blur-md border border-[#D8D2C5]">
                     <span
                       className="h-2 w-2 rounded-full flex-shrink-0"
-                      style={{ backgroundColor: data.badgeColor || '#F27D26' }}
+                      style={{ backgroundColor: data.badgeColor || '#D9381E' }}
                     />
                     <span>{data.badgeText}</span>
                   </div>
@@ -103,18 +103,18 @@ export const HoverViewModal: React.FC<HoverViewModalProps> = ({
                 {/* Close Button */}
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white flex items-center justify-center transition-colors ml-auto"
+                  className="w-8 h-8 rounded-full bg-[#EDE8DC] hover:bg-[#E6E0D3] text-[#524E46] hover:text-[#141311] flex items-center justify-center transition-colors ml-auto"
                   aria-label="Close hover view"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-white mt-4 tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#141311] mt-4 tracking-tight">
                 {data.title}
               </h3>
               {data.metrics && (
-                <p className="text-xs font-mono text-[#F27D26] mt-1 font-semibold uppercase tracking-wider">
+                <p className="text-xs font-mono text-[#D9381E] mt-1 font-semibold uppercase tracking-wider">
                   {data.metrics}
                 </p>
               )}
@@ -122,19 +122,19 @@ export const HoverViewModal: React.FC<HoverViewModalProps> = ({
 
             {/* Content Body */}
             <div className="p-6 sm:p-8 space-y-6 overflow-y-auto">
-              <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#141311] leading-relaxed">
                 {data.description}
               </p>
 
               {/* Highlights */}
               {data.highlights && data.highlights.length > 0 && (
                 <div className="space-y-2.5 pt-2">
-                  <h4 className="text-xs font-mono text-white/50 uppercase tracking-wider font-bold">
+                  <h4 className="text-xs font-mono text-[#736D63] uppercase tracking-wider font-bold">
                     Key Features &amp; Specifications
                   </h4>
                   <div className="space-y-2">
                     {data.highlights.map((h, i) => (
-                      <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-white/90">
+                      <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#141311]">
                         <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </div>
@@ -145,14 +145,14 @@ export const HoverViewModal: React.FC<HoverViewModalProps> = ({
 
               {/* URL preview if external */}
               {data.ctaHref && data.ctaHref.startsWith('http') && (
-                <div className="p-4 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-4">
+                <div className="p-4 rounded-xl bg-black/40 border border-[#D8D2C5] flex items-center justify-between gap-4">
                   <div className="truncate">
-                    <span className="text-[10px] font-mono text-white/40 block">Target Application URL:</span>
+                    <span className="text-[10px] font-mono text-[#736D63] block">Target Application URL:</span>
                     <span className="text-xs font-mono text-[#10B981] truncate">{data.ctaHref}</span>
                   </div>
                   <button
                     onClick={handleCopyLink}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#EDE8DC] hover:bg-[#E6E0D3] text-xs text-[#141311] transition-colors"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-[#10B981]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -162,10 +162,10 @@ export const HoverViewModal: React.FC<HoverViewModalProps> = ({
             </div>
 
             {/* Modal Actions Footer */}
-            <div className="p-4 sm:p-6 bg-[#0E0E0E] border-t border-white/10 flex items-center justify-between gap-3">
+            <div className="p-4 sm:p-6 bg-[#EDE8DC] border-t border-[#D8D2C5] flex items-center justify-between gap-3">
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-full text-xs font-mono text-white/60 hover:text-white transition-colors"
+                className="px-5 py-2.5 rounded-full text-xs font-mono text-[#524E46] hover:text-[#141311] transition-colors"
               >
                 Close Preview
               </button>
@@ -175,7 +175,7 @@ export const HoverViewModal: React.FC<HoverViewModalProps> = ({
                   href={data.ctaHref}
                   target={data.ctaHref.startsWith('http') ? '_blank' : undefined}
                   rel={data.ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F27D26] hover:bg-[#ff8e3d] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-orange-500/25 group"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-orange-500/25 group"
                   onClick={onClose}
                 >
                   <span>{data.ctaText || 'Launch Application'}</span>

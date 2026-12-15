@@ -171,7 +171,7 @@ export const seoConfig: SeoConfigFile = {
       category: 'Engineering',
       startingPrice: '₹15,000',
       turnaround: '2 - 4 Weeks',
-      title: 'Web Development Agency in Kolkata | Custom Websites & Web Apps | PostersCraft',
+      title: 'Web Development Agency in Kolkata | Custom Web Apps | PostersCraft',
       metaTitle: 'Web Development Agency in Kolkata | PostersCraft Studio',
       metaDescription:
         'PostersCraft is the best web development agency in Kolkata. Expert custom web development with React & Next.js starting at ₹15,000 with 100% code ownership.',
@@ -182,10 +182,6 @@ export const seoConfig: SeoConfigFile = {
       targetKeywords: [
         'web development agency in kolkata',
         'web development',
-        'best website development agency in kolkata',
-        'website development company kolkata',
-        'custom web development kolkata',
-        'ecommerce website development company kolkata',
       ],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
@@ -217,20 +213,16 @@ export const seoConfig: SeoConfigFile = {
       category: 'Engineering',
       startingPrice: '₹35,000',
       turnaround: '4 - 8 Weeks',
-      title: 'Best Mobile App Development Company in Kolkata | Flutter & React Native | PostersCraft',
+      title: 'Mobile App Development Company in Kolkata | PostersCraft',
       metaTitle: 'Best Mobile App Development Company in Kolkata | PostersCraft',
       metaDescription:
-        'PostersCraft is the best mobile app development company in Kolkata. Native iOS and Android apps with Flutter and React Native starting at ₹35,000 with offline support.',
+        'PostersCraft is a mobile app development company in Kolkata. Native iOS and Android apps with Flutter and React Native starting at ₹35,000.',
       h1: 'Best Mobile App Development Company in Kolkata - Cross-Platform & Native Apps',
       canonical: 'https://posterscraft.com/mobile-app-development',
       keywords:
         'best app development agency in Kolkata, best app development company in Kolkata, mobile app development company Kolkata, mobile app development agency Kolkata, app development company Kolkata, app developers Kolkata, Android app development company Kolkata, iOS app development company Kolkata, Flutter app development company Kolkata, React Native app development company Kolkata, cross platform app development Kolkata',
       targetKeywords: [
-        'best app development agency in kolkata',
-        'mobile app development company kolkata',
-        'app development agency kolkata',
-        'flutter app development company kolkata',
-        'android app development company kolkata',
+        'mobile app development company in kolkata',
       ],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
@@ -252,7 +244,7 @@ export const seoConfig: SeoConfigFile = {
       category: 'Growth',
       startingPrice: '₹12,000/mo',
       turnaround: 'Monthly Retainer',
-      title: 'Best Digital Marketing Agency in Kolkata | SEO & Performance Marketing | PostersCraft',
+      title: 'Digital Marketing Agency in Kolkata | SEO & Ads | PostersCraft',
       metaTitle: 'Best Digital Marketing Agency in Kolkata | Full-Service Marketing Agency',
       metaDescription:
         'PostersCraft is the best digital marketing agency in Kolkata. Data-driven SEO, Google Ads, and Meta campaigns to scale qualified leads and revenue.',
@@ -261,12 +253,8 @@ export const seoConfig: SeoConfigFile = {
       keywords:
         'best marketing agency in Kolkata, best digital marketing agency in Kolkata, best digital marketing company in Kolkata, digital marketing agency Kolkata, digital marketing company Kolkata, marketing agency in Kolkata, marketing company in Kolkata, best SEO company in Kolkata, best SEO agency in Kolkata, SEO services Kolkata, social media marketing agency Kolkata, Google Ads agency Kolkata, performance marketing agency Kolkata, full service digital marketing agency Kolkata',
       targetKeywords: [
-        'marketing agency in kolkata',
-        'marketing agency',
-        'best digital marketing agency in kolkata',
-        'best digital marketing company in kolkata',
-        'digital marketing agency kolkata',
-        'best seo company in kolkata',
+        'digital marketing agency in kolkata',
+        'seo',
       ],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
@@ -301,7 +289,7 @@ export const seoConfig: SeoConfigFile = {
       canonical: 'https://posterscraft.com/creative-production',
       keywords:
         'poster design Kolkata, product photography studio, banner design agency, commercial packaging Kolkata, graphic design studio',
-      targetKeywords: ['poster design kolkata', 'graphic design studio kolkata', 'creative production baguiati'],
+      targetKeywords: ['visual design'],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
         { name: 'Services', item: 'https://posterscraft.com/services' },
@@ -330,7 +318,7 @@ export const seoConfig: SeoConfigFile = {
       canonical: 'https://posterscraft.com/video-editing',
       keywords:
         'video editing services Kolkata, YouTube video editor, reels editing agency, wedding video editing Kolkata, DaVinci Resolve grading',
-      targetKeywords: ['video editing kolkata', 'reels editor kolkata', 'youtube video editing studio'],
+      targetKeywords: ['video editing'],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
         { name: 'Services', item: 'https://posterscraft.com/services' },
@@ -359,7 +347,7 @@ export const seoConfig: SeoConfigFile = {
       canonical: 'https://posterscraft.com/ad-creatives',
       keywords:
         'ad creative design, Facebook ad design agency, high CTR banner ads, carousel ad designs, Meta ad creatives Kolkata',
-      targetKeywords: ['ad creatives design', 'meta ads design kolkata', 'high ctr creatives'],
+      targetKeywords: ['ad creatives'],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
         { name: 'Services', item: 'https://posterscraft.com/services' },
@@ -388,7 +376,7 @@ export const seoConfig: SeoConfigFile = {
       canonical: 'https://posterscraft.com/branding',
       keywords:
         'logo design Kolkata, brand identity studio, corporate branding Kolkata, brand style guide design, visual identity designer',
-      targetKeywords: ['brand identity design kolkata', 'logo design agency', 'corporate branding services'],
+      targetKeywords: ['branding'],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
         { name: 'Services', item: 'https://posterscraft.com/services' },
@@ -417,7 +405,7 @@ export const seoConfig: SeoConfigFile = {
       canonical: 'https://posterscraft.com/social-campaigns',
       keywords:
         'social media management Kolkata, Instagram growth agency, influencer marketing Kolkata, social media strategy, SMM services',
-      targetKeywords: ['social media management kolkata', 'instagram marketing agency', 'content calendar creation'],
+      targetKeywords: ['social media'],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
         { name: 'Services', item: 'https://posterscraft.com/services' },
@@ -446,7 +434,7 @@ export const seoConfig: SeoConfigFile = {
       canonical: 'https://posterscraft.com/event-management',
       keywords:
         'event management Kolkata, corporate event planner, wedding event management Kolkata, stage fabrication Kolkata, AV rental Kolkata',
-      targetKeywords: ['event management kolkata', 'corporate event organizers', 'stage production kolkata'],
+      targetKeywords: ['event', 'production'],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
         { name: 'Services', item: 'https://posterscraft.com/services' },
@@ -475,7 +463,7 @@ export const seoConfig: SeoConfigFile = {
       canonical: 'https://posterscraft.com/studio-booking',
       keywords:
         'studio rent Baguiati, photo studio hire Kolkata, green screen studio rental, video shoot space Kolkata, camera equipment hire',
-      targetKeywords: ['studio rent baguiati', 'photography studio kolkata', 'podcast studio rental'],
+      targetKeywords: ['studio', 'rental'],
       breadcrumbs: [
         { name: 'Home', item: 'https://posterscraft.com/' },
         { name: 'Services', item: 'https://posterscraft.com/services' },
@@ -504,7 +492,6 @@ export const seoConfig: SeoConfigFile = {
         'web development agency in kolkata, marketing agency in kolkata, marketing agency, web development, custom web development, digital marketing agency, React developer Kolkata',
       targetKeywords: [
         'web development agency in kolkata',
-        'marketing agency in kolkata',
         'marketing agency',
         'web development',
       ],
@@ -512,7 +499,7 @@ export const seoConfig: SeoConfigFile = {
       breadcrumbs: [{ name: 'Home', item: 'https://posterscraft.com/' }],
     },
     [ROUTES.ABOUT]: {
-      title: 'About PostersCraft | Web Development Agency in Kolkata & Marketing Agency',
+      title: 'About PostersCraft | Web Development Agency in Kolkata',
       metaTitle: 'About PostersCraft | Web Development Agency & Marketing Agency',
       metaDescription:
         'Discover PostersCraft: leading web development agency in Kolkata and full-service marketing agency since 2019. We engineer custom web development and growth.',
@@ -522,9 +509,6 @@ export const seoConfig: SeoConfigFile = {
         'web development agency in kolkata, marketing agency in kolkata, marketing agency, web development, digital agency Kolkata, creative agency Madhyamgram',
       targetKeywords: [
         'web development agency in kolkata',
-        'marketing agency in kolkata',
-        'marketing agency',
-        'web development',
       ],
       schemaType: 'AboutPage',
       breadcrumbs: [
@@ -533,7 +517,7 @@ export const seoConfig: SeoConfigFile = {
       ],
     },
     [ROUTES.SERVICES]: {
-      title: 'Services | Web Development Agency in Kolkata & Marketing Agency | PostersCraft',
+      title: 'Services | Web & Marketing Agency in Kolkata | PostersCraft',
       metaTitle: 'Services | Web Development Agency & Marketing Agency in Kolkata',
       metaDescription:
         'Explore PostersCraft: top web development agency in Kolkata and premier marketing agency in Kolkata. Custom web development, mobile apps, SEO, and growth marketing.',
@@ -542,10 +526,8 @@ export const seoConfig: SeoConfigFile = {
       keywords:
         'web development agency in kolkata, marketing agency in kolkata, marketing agency, web development, digital marketing agency Kolkata',
       targetKeywords: [
-        'web development agency in kolkata',
-        'marketing agency in kolkata',
         'marketing agency',
-        'web development',
+        'kolkata',
       ],
       schemaType: 'CollectionPage',
       breadcrumbs: [
@@ -557,7 +539,7 @@ export const seoConfig: SeoConfigFile = {
       title: 'Digital Products & Developer Tools | PostersCraft Studio',
       metaTitle: 'In-House Products & Developer Tools | PostersCraft',
       metaDescription:
-        'Explore PostersCraft in-house software products, developer tools, and creator utilities, including PostersCraft QR Generator, Repo Readme Bot, FaviGenerator, and Lumina Studio OS.',
+        'Explore PostersCraft in-house software products and creator utilities, including QR Generator, Repo Readme Bot, FaviGenerator, and Lumina Studio OS.',
       h1: 'PostersCraft Products & Capabilities',
       canonical: 'https://posterscraft.com/products',
       keywords:
@@ -572,7 +554,7 @@ export const seoConfig: SeoConfigFile = {
       title: 'Production Studio & Video Editing Suite Kolkata | PostersCraft',
       metaTitle: 'Our Studio | Video Editing & Production House | PostersCraft',
       metaDescription:
-        'Visit PostersCraft state-of-the-art creative studio in Baguiati, Kolkata. 1,200 sq.ft. space equipped with 4K camera gear, professional lighting, and DaVinci Resolve grading suites.',
+        'Book PostersCraft’s 1,200 sq.ft. Baguiati creative studio in Kolkata with 4K camera gear, Godox & Aputure lighting, and DaVinci Resolve suites.',
       h1: '1,200 Sq. Ft. Creative Studio & Post-Production House',
       canonical: 'https://posterscraft.com/studio',
       keywords:
@@ -689,7 +671,7 @@ export const seoConfig: SeoConfigFile = {
       ],
     },
     [ROUTES.LOCATIONS]: {
-      title: 'Digital Marketing, Web & App Development Across India | PostersCraft Locations',
+      title: 'Service Locations in West Bengal & India | PostersCraft',
       metaTitle: 'Service Locations & Hubs in West Bengal & India | PostersCraft',
       metaDescription:
         'Browse PostersCraft digital marketing agency, website development company, and mobile app development hubs across 20 West Bengal cities and 30 Indian states.',
@@ -698,10 +680,7 @@ export const seoConfig: SeoConfigFile = {
       keywords:
         'best digital marketing agency in Kolkata, website development company Kolkata, app development West Bengal, digital marketing agency near me, web development India',
       targetKeywords: [
-        'digital marketing agency',
-        'web development company',
-        'app development company',
-        'west bengal',
+        'india',
       ],
       schemaType: 'CollectionPage',
       breadcrumbs: [

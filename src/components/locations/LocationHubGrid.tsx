@@ -154,17 +154,17 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
         {title && (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#F27D26]" />
+              <h3 className="text-sm sm:text-base font-bold text-[#141311] flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#D9381E]" />
                 <span>{title}</span>
               </h3>
-              {subtitle && <p className="text-xs text-white/50 mt-0.5">{subtitle}</p>}
+              {subtitle && <p className="text-xs text-[#736D63] mt-0.5">{subtitle}</p>}
             </div>
             {showViewAllLink && (
               <Link
                 id={`${id}-view-all-pills`}
                 href={ROUTES.LOCATIONS}
-                className="text-xs font-mono text-[#F27D26] hover:underline flex items-center gap-1 shrink-0"
+                className="text-xs font-mono text-[#D9381E] hover:underline flex items-center gap-1 shrink-0"
               >
                 <span>All Locations</span>
                 <ArrowRight className="w-3 h-3" />
@@ -180,9 +180,9 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
               id={`${id}-pill-${hub.slug}`}
               href={hub.path}
               title={`Digital Marketing Agency & Web Development in ${hub.name}`}
-              className="px-3 py-1.5 rounded-xl bg-[#141414] hover:bg-[#1E1E1E] border border-white/10 hover:border-[#F27D26]/40 text-xs text-white/70 hover:text-white transition-all font-mono flex items-center gap-1.5 group"
+              className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#1E1E1E] border border-[#D8D2C5] hover:border-[#D9381E]/40 text-xs text-[#524E46] hover:text-[#141311] transition-all font-mono flex items-center gap-1.5 group"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F27D26]/60 group-hover:bg-[#F27D26]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D9381E]/60 group-hover:bg-[#D9381E]" />
               <span>{hub.name}</span>
             </Link>
           ))}
@@ -199,18 +199,18 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               {badge && (
-                <span className="text-[10px] font-mono text-[#F27D26] uppercase tracking-[0.2em] font-bold block mb-1">
+                <span className="text-[10px] font-mono text-[#D9381E] uppercase tracking-[0.2em] font-bold block mb-1">
                   {badge}
                 </span>
               )}
-              {title && <h3 className="text-base sm:text-lg font-bold text-white">{title}</h3>}
-              {subtitle && <p className="text-xs text-white/50 mt-1">{subtitle}</p>}
+              {title && <h3 className="text-base sm:text-lg font-bold text-[#141311]">{title}</h3>}
+              {subtitle && <p className="text-xs text-[#736D63] mt-1">{subtitle}</p>}
             </div>
             {showViewAllLink && (
               <Link
                 id={`${id}-view-all-compact`}
                 href={ROUTES.LOCATIONS}
-                className="text-xs font-mono text-[#F27D26] hover:underline flex items-center gap-1 shrink-0 self-start sm:self-auto"
+                className="text-xs font-mono text-[#D9381E] hover:underline flex items-center gap-1 shrink-0 self-start sm:self-auto"
               >
                 <span>View Full Index</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -226,24 +226,24 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
               id={`${id}-compact-${hub.slug}`}
               href={hub.path}
               title={hub.anchorText}
-              className="p-3.5 rounded-xl bg-[#141414] border border-white/10 hover:border-[#F27D26]/50 transition-all group flex items-center justify-between hover:-translate-y-0.5"
+              className="p-3.5 rounded-xl bg-white border border-[#D8D2C5] hover:border-[#D9381E]/50 transition-all group flex items-center justify-between hover:-translate-y-0.5"
             >
               <div className="min-w-0 pr-2">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-bold text-white group-hover:text-[#F27D26] transition-colors truncate">
+                  <span className="text-xs font-bold text-[#141311] group-hover:text-[#D9381E] transition-colors truncate">
                     {hub.name}
                   </span>
                   {hub.distanceFromStudio && showDistance && (
-                    <span className="text-[10px] font-mono text-white/40 shrink-0">
+                    <span className="text-[10px] font-mono text-[#736D63] shrink-0">
                       • {hub.distanceFromStudio}
                     </span>
                   )}
                 </div>
-                <p className="text-[10px] text-white/50 truncate mt-0.5">
+                <p className="text-[10px] text-[#736D63] truncate mt-0.5">
                   Digital Marketing &amp; Web Dev
                 </p>
               </div>
-              <ChevronRight className="w-4 h-4 text-white/30 group-hover:text-[#F27D26] group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ChevronRight className="w-4 h-4 text-[#736D63] group-hover:text-[#D9381E] group-hover:translate-x-0.5 transition-all shrink-0" />
             </Link>
           ))}
         </div>
@@ -258,18 +258,18 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             {badge && (
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141414] border border-white/10 text-xs font-mono text-[#F27D26]">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D8D2C5] text-xs font-mono text-[#D9381E]">
                 <MapPin className="w-3 h-3" />
                 <span>{badge}</span>
               </div>
             )}
             {title && (
-              <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F0] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-light text-[#141311] tracking-tight">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#524E46] leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -279,7 +279,7 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
             <Link
               id={`${id}-view-all`}
               href={ROUTES.LOCATIONS}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#141414] hover:bg-[#1A1A1A] border border-white/10 hover:border-[#F27D26]/40 text-xs font-mono text-[#F27D26] transition-all shrink-0 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#EDE8DC] border border-[#D8D2C5] hover:border-[#D9381E]/40 text-xs font-mono text-[#D9381E] transition-all shrink-0 self-start sm:self-auto"
             >
               <span>Explore All {cities.length} Hubs</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -294,22 +294,22 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
           <article
             key={hub.slug}
             id={`${id}-card-${hub.slug}`}
-            className="p-5 rounded-2xl bg-[#141414] border border-white/10 hover:border-[#F27D26]/50 transition-all group flex flex-col justify-between space-y-4 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#F27D26]/5 relative"
+            className="p-5 rounded-2xl bg-white border border-[#D8D2C5] hover:border-[#D9381E]/50 transition-all group flex flex-col justify-between space-y-4 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#D9381E]/5 relative"
           >
             <div className="space-y-2.5">
               {/* Header: Region & Arrow */}
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-[#F27D26] uppercase tracking-wider font-bold">
+                <span className="text-[10px] font-mono text-[#D9381E] uppercase tracking-wider font-bold">
                   {hub.state}
                 </span>
-                <span className="text-[10px] font-mono text-white/40">
+                <span className="text-[10px] font-mono text-[#736D63]">
                   {hub.distanceFromStudio && showDistance ? hub.distanceFromStudio : 'Service Hub'}
                 </span>
               </div>
 
               {/* Title & Target Query Link */}
               <div>
-                <h3 className="text-base font-bold text-white group-hover:text-[#F27D26] transition-colors">
+                <h3 className="text-base font-bold text-[#141311] group-hover:text-[#D9381E] transition-colors">
                   <Link
                     id={`${id}-link-${hub.slug}`}
                     href={hub.path}
@@ -319,23 +319,23 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
                     {hub.name}
                   </Link>
                 </h3>
-                <p className="text-xs text-white/50 mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#736D63] mt-1 line-clamp-2 leading-relaxed">
                   Best Digital Marketing Agency, Web Development Company &amp; Mobile Apps in {hub.name}.
                 </p>
               </div>
             </div>
 
             {/* Service Tags & CTA */}
-            <div className="space-y-3 pt-3 border-t border-white/5">
+            <div className="space-y-3 pt-3 border-t border-[#D8D2C5]">
               {showServices && (
                 <div className="flex flex-wrap gap-1">
-                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/70">
+                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#EDE8DC] text-[#524E46]">
                     SEO &amp; Ads
                   </span>
-                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/70">
+                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#EDE8DC] text-[#524E46]">
                     React Web
                   </span>
-                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-white/5 text-white/70">
+                  <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#EDE8DC] text-[#524E46]">
                     Flutter Apps
                   </span>
                 </div>
@@ -343,10 +343,10 @@ export const LocationHubGrid: React.FC<LocationHubGridProps> = ({
 
               <Link
                 href={hub.path}
-                className="text-xs font-mono text-[#F27D26] flex items-center justify-between pt-1 group-hover:underline"
+                className="text-xs font-mono text-[#D9381E] flex items-center justify-between pt-1 group-hover:underline"
               >
                 <span>View {hub.name} Services</span>
-                <ArrowRight className="w-3.5 h-3.5 text-white/40 group-hover:text-[#F27D26] group-hover:translate-x-1 transition-all" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#736D63] group-hover:text-[#D9381E] group-hover:translate-x-1 transition-all" />
               </Link>
             </div>
           </article>

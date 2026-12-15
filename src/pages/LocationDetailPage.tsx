@@ -192,13 +192,13 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
   if (!location) {
     return (
       <div className="py-24 max-w-4xl mx-auto px-4 text-center space-y-6">
-        <h1 className="text-3xl font-light text-white">Location Hub Not Found</h1>
-        <p className="text-white/60">
+        <h1 className="text-3xl font-light text-[#141311]">Location Hub Not Found</h1>
+        <p className="text-[#524E46]">
           The requested regional service page does not exist. Browse our regional directory.
         </p>
         <Link
           href={ROUTES.LOCATIONS}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#E4E3E0] text-black font-bold text-xs uppercase tracking-wider"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#141311] text-[#F6F3EC] font-bold text-xs uppercase tracking-wider"
         >
           <span>View All Locations</span>
           <ArrowRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       subtitle: location.services.digitalMarketingCompany,
       description: `Drive measurable client acquisitions in ${location.name} with ROI-driven performance marketing, Meta Ads, and data-backed growth strategies.`,
       icon: TrendingUp,
-      accent: '#F27D26',
+      accent: '#D9381E',
       badge: 'High ROI Growth',
       tags: ['Google Ads', 'Meta Ads', 'Lead Generation', 'Funnel Design'],
     },
@@ -231,7 +231,7 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       subtitle: location.services.webDevelopmentAgency,
       description: `Bespoke websites built with modern React, Next.js, and TypeScript. Lightning-fast performance (<1s loading) with 100% intellectual property ownership.`,
       icon: Code2,
-      accent: '#F27D26',
+      accent: '#D9381E',
       badge: 'Modern Tech Stack',
       tags: ['React', 'Next.js', 'WordPress', 'TypeScript', 'Node.js'],
     },
@@ -249,7 +249,7 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       subtitle: `Online Store & Marketplace Engineering in ${location.name}`,
       description: `High-conversion online stores with seamless payment gateway integrations (Razorpay, Stripe), automated inventory, and frictionless checkouts.`,
       icon: ShoppingCart,
-      accent: '#F27D26',
+      accent: '#D9381E',
       badge: 'Direct-to-Consumer',
       tags: ['Shopify', 'WooCommerce', 'Custom Cart', 'Razorpay'],
     },
@@ -268,26 +268,26 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
     <div className="py-12 space-y-20">
       {/* Breadcrumb Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-white/40 font-mono">
-          <Link href={ROUTES.HOME} className="hover:text-white transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#736D63] font-mono">
+          <Link href={ROUTES.HOME} className="hover:text-[#141311] transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <Link href={ROUTES.LOCATIONS} className="hover:text-white transition-colors">
+          <Link href={ROUTES.LOCATIONS} className="hover:text-[#141311] transition-colors">
             Locations
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-[#F27D26] font-semibold">{location.name}</span>
+          <span className="text-[#D9381E] font-semibold">{location.name}</span>
         </nav>
       </div>
 
       {/* Hero Header with Exact H1 Keyword Targeting */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#141414] border border-white/10 p-8 sm:p-14 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#F27D26]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="rounded-3xl bg-white border border-[#D8D2C5] p-8 sm:p-14 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#D9381E]/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A1A1A] border border-white/10 text-xs font-mono text-[#F27D26]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDE8DC] border border-[#D8D2C5] text-xs font-mono text-[#D9381E]">
               <MapPin className="w-3.5 h-3.5" />
               <span>
                 {location.type === 'city' ? `West Bengal City Service Hub` : `National Regional Desk`} — {location.name}
@@ -295,31 +295,31 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
             </div>
 
             {/* Exact target H1 matches the primary user search terms */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-light text-[#F5F5F0] tracking-tight leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-light text-[#141311] tracking-tight leading-tight">
               {location.services.digitalMarketingAgency} &amp;{' '}
-              <span className="font-serif italic text-white">
+              <span className="font-serif italic text-[#D9381E]">
                 {location.services.websiteDevelopmentCompany}
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#524E46] leading-relaxed">
               {location.description} Backed by our 1,200 sq.ft. creative production facility and a
               dedicated engineering team, we provide enterprise web development, cross-platform
               mobile apps, and high-impact SEO for ambitious brands in {location.name}.
             </p>
 
             {/* Quick Badges */}
-            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-white/70">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#F27D26]" />
+            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs font-mono text-[#524E46]">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#EDE8DC] border border-[#D8D2C5]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#D9381E]" />
                 100% Code Ownership
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#F27D26]" />
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#EDE8DC] border border-[#D8D2C5]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#D9381E]" />
                 ₹70L+ Managed Ad Spend
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 border border-white/10">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#F27D26]" />
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#EDE8DC] border border-[#D8D2C5]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#D9381E]" />
                 4-Hour Response Guarantee
               </span>
             </div>
@@ -328,7 +328,7 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
             <div className="pt-4 flex flex-wrap items-center gap-3">
               <a
                 href="#brief-form"
-                className="px-7 py-3.5 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-2"
+                className="px-7 py-3.5 rounded-full bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-2"
               >
                 <span>Get a Quote for {location.name}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -338,9 +338,9 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
                 href={`https://wa.me/918981104129?text=${encodeURIComponent(`Hi PostersCraft, I am inquiring from ${location.name} regarding web/app/marketing services.`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-full bg-[#1A1A1A] hover:bg-[#222222] text-white font-bold text-xs uppercase tracking-wider border border-white/10 transition-all flex items-center gap-2"
+                className="px-6 py-3.5 rounded-full bg-[#EDE8DC] hover:bg-[#E6E0D3] text-[#141311] font-bold text-xs uppercase tracking-wider border border-[#D8D2C5] transition-all flex items-center gap-2"
               >
-                <MessageCircle className="w-4 h-4 text-[#F27D26]" />
+                <MessageCircle className="w-4 h-4 text-[#D9381E]" />
                 <span>WhatsApp Direct</span>
               </a>
             </div>
@@ -351,14 +351,14 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       {/* Structured Service Pillars in this Location */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="text-center sm:text-left max-w-2xl">
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-2 font-mono">
+          <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] mb-2 font-mono">
             Core Service Matrix
           </p>
-          <h2 className="text-2xl sm:text-4xl font-light text-[#F5F5F0] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-light text-[#141311] tracking-tight">
             Full-Spectrum Digital Services in{' '}
-            <span className="font-serif italic text-white">{location.name}</span>
+            <span className="font-serif italic text-[#D9381E]">{location.name}</span>
           </h2>
-          <p className="text-xs sm:text-sm text-white/50 mt-2">
+          <p className="text-xs sm:text-sm text-[#736D63] mt-2">
             Every service is custom-engineered to outrank competitors and maximize revenue in local
             and global markets.
           </p>
@@ -370,33 +370,33 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
             return (
               <div
                 key={idx}
-                className="p-7 rounded-3xl bg-[#141414] border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between space-y-6 group"
+                className="p-7 rounded-3xl bg-white border border-[#D8D2C5] hover:border-[#B9B1A1] transition-all flex flex-col justify-between space-y-6 group"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className="w-12 h-12 rounded-2xl bg-[#1C1C1C] border border-white/10 flex items-center justify-center text-white">
-                      <Icon className="w-5 h-5 text-[#F27D26]" />
+                    <div className="w-12 h-12 rounded-2xl bg-[#EDE8DC] border border-[#D8D2C5] flex items-center justify-center text-[#141311]">
+                      <Icon className="w-5 h-5 text-[#D9381E]" />
                     </div>
-                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-white/5 text-white/60 uppercase">
+                    <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#EDE8DC] text-[#524E46] uppercase">
                       {card.badge}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-[#F27D26] transition-colors leading-snug">
+                    <h3 className="text-lg font-bold text-[#141311] group-hover:text-[#D9381E] transition-colors leading-snug">
                       {card.title}
                     </h3>
-                    <p className="text-xs font-mono text-[#F27D26] mt-0.5">{card.subtitle}</p>
+                    <p className="text-xs font-mono text-[#D9381E] mt-0.5">{card.subtitle}</p>
                   </div>
 
-                  <p className="text-xs text-white/60 leading-relaxed">{card.description}</p>
+                  <p className="text-xs text-[#524E46] leading-relaxed">{card.description}</p>
                 </div>
 
-                <div className="pt-4 border-t border-white/5 flex flex-wrap gap-1.5">
+                <div className="pt-4 border-t border-[#E6E0D3] flex flex-wrap gap-1.5">
                   {card.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0A0A0A] border border-white/5 text-white/50"
+                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#F6F3EC] border border-[#E6E0D3] text-[#736D63]"
                     >
                       {tag}
                     </span>
@@ -410,16 +410,16 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
 
       {/* Why Choose PostersCraft in this Location */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-8 sm:p-14 rounded-3xl bg-[#101010] border border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="p-8 sm:p-14 rounded-3xl bg-white border border-[#D8D2C5] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <span className="text-xs font-mono text-[#F27D26] uppercase tracking-widest font-bold">
+            <span className="text-xs font-mono text-[#D9381E] uppercase tracking-widest font-bold">
               Engineering Advantage
             </span>
-            <h2 className="text-2xl sm:text-4xl font-light text-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-light text-[#141311] leading-tight">
               Why Brands in <span className="font-serif italic">{location.name}</span> Choose
               PostersCraft
             </h2>
-            <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#524E46] leading-relaxed">
               Unlike traditional agencies that outsource or rely on bloated templates, PostersCraft
               operates as a modern product studio. We write clean, accessible TypeScript code,
               implement zero-bloat Tailwind designs, and orchestrate omnichannel advertising
@@ -427,27 +427,27 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-[#161616] border border-white/5 space-y-1">
-                <div className="text-xs font-bold text-white">Direct Lead Engineering</div>
-                <p className="text-[11px] text-white/50">
+              <div className="p-4 rounded-xl bg-[#EDE8DC] border border-[#E6E0D3] space-y-1">
+                <div className="text-xs font-bold text-[#141311]">Direct Lead Engineering</div>
+                <p className="text-[11px] text-[#736D63]">
                   Talk directly with senior developers and marketing directors, not junior account managers.
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#161616] border border-white/5 space-y-1">
-                <div className="text-xs font-bold text-white">1,200 Sq.Ft. Studio Facility</div>
-                <p className="text-[11px] text-white/50">
+              <div className="p-4 rounded-xl bg-[#EDE8DC] border border-[#E6E0D3] space-y-1">
+                <div className="text-xs font-bold text-[#141311]">1,200 Sq.Ft. Studio Facility</div>
+                <p className="text-[11px] text-[#736D63]">
                   Access to cinema cameras, Godox lighting grids, and DaVinci color grading suites in Kolkata.
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#161616] border border-white/5 space-y-1">
-                <div className="text-xs font-bold text-white">AI Search Optimized</div>
-                <p className="text-[11px] text-white/50">
+              <div className="p-4 rounded-xl bg-[#EDE8DC] border border-[#E6E0D3] space-y-1">
+                <div className="text-xs font-bold text-[#141311]">AI Search Optimized</div>
+                <p className="text-[11px] text-[#736D63]">
                   Structured JSON-LD schema so your brand is referenced in Google AI Overviews and ChatGPT.
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#161616] border border-white/5 space-y-1">
-                <div className="text-xs font-bold text-white">Transparent Milestones</div>
-                <p className="text-[11px] text-white/50">
+              <div className="p-4 rounded-xl bg-[#EDE8DC] border border-[#E6E0D3] space-y-1">
+                <div className="text-xs font-bold text-[#141311]">Transparent Milestones</div>
+                <p className="text-[11px] text-[#736D63]">
                   Weekly sprint updates, staging deployment previews, and 100% intellectual property ownership.
                 </p>
               </div>
@@ -455,31 +455,31 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
           </div>
 
           {/* Quick Metrics Column */}
-          <div className="lg:col-span-5 p-7 rounded-2xl bg-[#161616] border border-white/10 space-y-6">
-            <h3 className="text-sm font-bold text-white font-mono uppercase tracking-wider flex items-center gap-2">
-              <Award className="w-4 h-4 text-[#F27D26]" />
+          <div className="lg:col-span-5 p-7 rounded-2xl bg-[#EDE8DC] border border-[#D8D2C5] space-y-6">
+            <h3 className="text-sm font-bold text-[#141311] font-mono uppercase tracking-wider flex items-center gap-2">
+              <Award className="w-4 h-4 text-[#D9381E]" />
               <span>Studio Track Record</span>
             </h3>
 
             <div className="space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                <span className="text-xs text-white/60">Years in Operation</span>
-                <span className="text-sm font-bold text-white font-mono">Since 2019</span>
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E0D3]">
+                <span className="text-xs text-[#524E46]">Years in Operation</span>
+                <span className="text-sm font-bold text-[#141311] font-mono">Since 2019</span>
               </div>
-              <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                <span className="text-xs text-white/60">Websites Delivered</span>
-                <span className="text-sm font-bold text-[#F27D26] font-mono">50+ Products</span>
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E0D3]">
+                <span className="text-xs text-[#524E46]">Websites Delivered</span>
+                <span className="text-sm font-bold text-[#D9381E] font-mono">50+ Products</span>
               </div>
-              <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                <span className="text-xs text-white/60">Managed Ad Spend</span>
-                <span className="text-sm font-bold text-white font-mono">₹70L+ Across Meta/Google</span>
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E0D3]">
+                <span className="text-xs text-[#524E46]">Managed Ad Spend</span>
+                <span className="text-sm font-bold text-[#141311] font-mono">₹70L+ Across Meta/Google</span>
               </div>
-              <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                <span className="text-xs text-white/60">Videos &amp; Reels Edited</span>
-                <span className="text-sm font-bold text-white font-mono">1,000+ Mastered</span>
+              <div className="flex items-center justify-between pb-3 border-b border-[#E6E0D3]">
+                <span className="text-xs text-[#524E46]">Videos &amp; Reels Edited</span>
+                <span className="text-sm font-bold text-[#141311] font-mono">1,000+ Mastered</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-xs text-white/60">Delivery Timeline Guarantee</span>
+                <span className="text-xs text-[#524E46]">Delivery Timeline Guarantee</span>
                 <span className="text-sm font-bold text-emerald-400 font-mono">99% On-Time</span>
               </div>
             </div>
@@ -490,14 +490,14 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       {/* Localized FAQ Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] font-mono">
+          <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] font-mono">
             Frequently Asked Questions
           </p>
-          <h2 className="text-2xl sm:text-4xl font-light text-[#F5F5F0] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-light text-[#141311] tracking-tight">
             Common Questions About Services in{' '}
-            <span className="font-serif italic text-white">{location.name}</span>
+            <span className="font-serif italic text-[#D9381E]">{location.name}</span>
           </h2>
-          <p className="text-xs sm:text-sm text-white/50">
+          <p className="text-xs sm:text-sm text-[#736D63]">
             Answers structured for Google voice search, generative engine optimization (GEO), and direct client queries.
           </p>
         </div>
@@ -506,13 +506,13 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
           {location.faqs.map((faq, idx) => (
             <div
               key={idx}
-              className="p-6 rounded-2xl bg-[#141414] border border-white/10 space-y-2 hover:border-white/20 transition-all"
+              className="p-6 rounded-2xl bg-white border border-[#D8D2C5] space-y-2 hover:border-[#B9B1A1] transition-all"
             >
-              <h3 className="text-sm sm:text-base font-bold text-white flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-[#F27D26] flex-shrink-0 mt-0.5" />
+              <h3 className="text-sm sm:text-base font-bold text-[#141311] flex items-start gap-2.5">
+                <HelpCircle className="w-4 h-4 text-[#D9381E] flex-shrink-0 mt-0.5" />
                 <span>{faq.question}</span>
               </h3>
-              <p className="text-xs sm:text-sm text-white/60 pl-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#524E46] pl-6 leading-relaxed">
                 {faq.answer}
               </p>
             </div>
@@ -523,13 +523,13 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       {/* Project Brief Form Embedded */}
       <section id="brief-form" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] font-mono">
+          <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] font-mono">
             Get Started
           </p>
-          <h2 className="text-2xl sm:text-4xl font-light text-white">
+          <h2 className="text-2xl sm:text-4xl font-light text-[#141311]">
             Start Your Project in <span className="font-serif italic">{location.name}</span>
           </h2>
-          <p className="text-xs sm:text-sm text-white/50">
+          <p className="text-xs sm:text-sm text-[#736D63]">
             Submit your requirements below for an upfront quote and technical roadmap.
           </p>
         </div>
@@ -540,20 +540,20 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
       </section>
 
       {/* Other West Bengal Locations Inter-linking */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 border-t border-white/10 space-y-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 border-t border-[#D8D2C5] space-y-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              <Globe2 className="w-5 h-5 text-[#F27D26]" />
+            <h3 className="text-lg font-bold text-[#141311] flex items-center gap-2">
+              <Globe2 className="w-5 h-5 text-[#D9381E]" />
               <span>Explore Other Service Hubs in West Bengal</span>
             </h3>
-            <p className="text-xs text-white/50 mt-1">
+            <p className="text-xs text-[#736D63] mt-1">
               Browse our local digital marketing, web engineering &amp; app development hubs across Bengal.
             </p>
           </div>
           <Link
             href={ROUTES.LOCATIONS}
-            className="text-xs font-mono text-[#F27D26] hover:underline flex items-center gap-1.5 shrink-0"
+            className="text-xs font-mono text-[#D9381E] hover:underline flex items-center gap-1.5 shrink-0"
           >
             <span>View All Regional Centers</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -572,8 +572,8 @@ export const LocationDetailPage: React.FC<LocationDetailPageProps> = ({ slug }) 
         />
 
         {/* All Remaining West Bengal Cities Quick Index */}
-        <div className="pt-4 border-t border-white/5">
-          <p className="text-[11px] font-mono text-white/40 uppercase tracking-wider font-bold mb-3">
+        <div className="pt-4 border-t border-[#E6E0D3]">
+          <p className="text-[11px] font-mono text-[#736D63] uppercase tracking-wider font-bold mb-3">
             All Regional Coverage
           </p>
           <LocationHubGrid

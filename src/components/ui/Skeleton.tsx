@@ -3,11 +3,13 @@ import React from 'react';
 interface SkeletonProps {
   className?: string;
   variant?: 'rectangular' | 'circular' | 'rounded';
+  style?: React.CSSProperties;
 }
 
 export const Skeleton: React.FC<SkeletonProps> = ({
   className = '',
   variant = 'rounded',
+  style,
 }) => {
   const radiusClass =
     variant === 'circular'
@@ -18,6 +20,7 @@ export const Skeleton: React.FC<SkeletonProps> = ({
 
   return (
     <div
+      style={style}
       className={`relative overflow-hidden bg-neutral-200/80 dark:bg-[#161616] border border-black/[0.04] dark:border-white/[0.04] ${radiusClass} ${className}`}
       aria-hidden="true"
     >

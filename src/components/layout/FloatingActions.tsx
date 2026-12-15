@@ -10,7 +10,7 @@ export const FloatingActions: React.FC = () => {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setShowScrollTop(window.scrollY > 300);
+          setShowScrollTop(window.scrollY > 360);
           ticking = false;
         });
         ticking = true;
@@ -26,39 +26,36 @@ export const FloatingActions: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-16 lg:bottom-10 right-4 z-40 flex flex-col items-center space-y-2.5">
-      {/* Scroll to Top */}
+    <div className="fixed bottom-20 lg:bottom-8 right-4 z-40 flex flex-col items-center space-y-2.5">
       {showScrollTop && (
         <button
           type="button"
           onClick={scrollToTop}
           aria-label="Scroll to top of page"
-          className="w-10 h-10 rounded-full bg-[#141414]/90 text-white/70 hover:text-white hover:bg-[#202020] border border-white/10 shadow-xl flex items-center justify-center transition-all animate-in fade-in zoom-in duration-200"
+          className="w-10 h-10 rounded-full bg-white text-[#141311] hover:bg-[#EDE8DC] border border-[#D8D2C5] shadow-md flex items-center justify-center transition-colors"
         >
           <ArrowUp className="w-4 h-4" />
         </button>
       )}
 
-      {/* Direct Phone Call */}
       <a
         href={siteConfig.contact.phoneLink}
         aria-label="Call PostersCraft"
-        className="w-11 h-11 rounded-full bg-[#1A1A1A] hover:bg-[#262626] border border-white/20 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105"
+        className="w-11 h-11 rounded-full bg-[#171614] hover:bg-[#2B2824] text-[#F6F3EC] shadow-md flex items-center justify-center transition-transform hover:scale-105"
         title="Call +91 8981104129"
       >
-        <Phone className="w-5 h-5 text-[#F27D26]" />
+        <Phone className="w-4 h-4 text-[#D9381E]" />
       </a>
 
-      {/* WhatsApp Chat Button */}
       <a
         href={siteConfig.contact.whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with PostersCraft on WhatsApp"
-        className="w-12 h-12 rounded-full bg-[#F27D26] hover:bg-[#ff8e3d] text-white shadow-xl shadow-[#F27D26]/30 flex items-center justify-center transition-transform hover:scale-110"
+        className="w-12 h-12 rounded-full bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] shadow-lg flex items-center justify-center transition-transform hover:scale-105"
         title="Instant WhatsApp Support"
       >
-        <MessageCircle className="w-6 h-6" />
+        <MessageCircle className="w-5 h-5" />
       </a>
     </div>
   );

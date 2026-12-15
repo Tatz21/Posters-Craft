@@ -45,7 +45,7 @@ const HighlightMatch: React.FC<{ text: string; query?: string }> = ({ text, quer
         regex.test(part) ? (
           <mark
             key={i}
-            className="bg-[#F27D26]/25 text-[#F27D26] px-1 py-0.5 rounded font-semibold"
+            className="bg-[#D9381E]/25 text-[#D9381E] px-1 py-0.5 rounded font-semibold"
           >
             {part}
           </mark>
@@ -135,13 +135,13 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
     <div className={`space-y-4 ${className}`}>
       {/* Top utility action bar */}
       {showControls && items.length > 1 && (
-        <div className="flex items-center justify-between gap-3 px-1 py-1 text-xs text-white/50 border-b border-white/5 pb-3">
+        <div className="flex items-center justify-between gap-3 px-1 py-1 text-xs text-[#736D63] border-b border-[#D8D2C5] pb-3">
           <div className="flex items-center gap-2 font-mono">
-            <span className="text-white/40">Showing</span>
-            <span className="text-[#F27D26] font-bold">{items.length}</span>
+            <span className="text-[#736D63]">Showing</span>
+            <span className="text-[#D9381E] font-bold">{items.length}</span>
             <span>questions</span>
             {openIds.size > 0 && (
-              <span className="hidden sm:inline text-white/30">
+              <span className="hidden sm:inline text-[#736D63]">
                 • {openIds.size} open
               </span>
             )}
@@ -165,8 +165,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               title="Toggle single or multiple question expansion"
               className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-mono transition-colors ${
                 multipleMode
-                  ? 'border-[#F27D26]/40 bg-[#F27D26]/10 text-[#F27D26]'
-                  : 'border-white/10 bg-white/5 text-white/60 hover:text-white'
+                  ? 'border-[#D9381E]/40 bg-[#D9381E]/10 text-[#D9381E]'
+                  : 'border-[#D8D2C5] bg-[#EDE8DC] text-[#524E46] hover:text-[#141311]'
               }`}
             >
               <span>Multi-view:</span>
@@ -178,18 +178,18 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               <button
                 type="button"
                 onClick={collapseAll}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-colors cursor-pointer text-[11px]"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EDE8DC] hover:bg-[#EDE8DC] border border-[#D8D2C5] text-[#524E46] hover:text-[#141311] transition-colors cursor-pointer text-[11px]"
               >
-                <Minimize2 className="w-3 h-3 text-[#F27D26]" />
+                <Minimize2 className="w-3 h-3 text-[#D9381E]" />
                 <span>Collapse All</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={expandAll}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white/70 hover:text-white transition-colors cursor-pointer text-[11px]"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EDE8DC] hover:bg-[#EDE8DC] border border-[#D8D2C5] text-[#524E46] hover:text-[#141311] transition-colors cursor-pointer text-[11px]"
               >
-                <Maximize2 className="w-3 h-3 text-[#F27D26]" />
+                <Maximize2 className="w-3 h-3 text-[#D9381E]" />
                 <span>Expand All</span>
               </button>
             )}
@@ -213,8 +213,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               transition={{ layout: { duration: 0.25, ease: 'easeOut' } }}
               className={`relative rounded-2xl border transition-all duration-300 overflow-hidden ${
                 isOpen
-                  ? 'bg-[#141414] border-[#F27D26]/40 shadow-[0_8px_24px_rgba(0,0,0,0.4),0_0_20px_rgba(242,125,38,0.06)]'
-                  : 'bg-[#111111] border-white/10 hover:border-white/20 hover:bg-[#131313]'
+                  ? 'bg-[var(--bg-surface)] border-[#D9381E]/50 shadow-[var(--shadow-card-hover)]'
+                  : 'bg-[var(--bg-surface)] border-[var(--border-color)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-paper-alt)]'
               }`}
             >
               {/* Left edge active indicator */}
@@ -225,7 +225,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                     animate={{ scaleY: 1, opacity: 1 }}
                     exit={{ scaleY: 0, opacity: 0 }}
                     transition={{ duration: 0.22, ease: 'easeOut' }}
-                    className="absolute left-0 top-0 bottom-0 w-1 bg-[#F27D26] origin-top"
+                    className="absolute left-0 top-0 bottom-0 w-1 bg-[#D9381E] origin-top"
                   />
                 )}
               </AnimatePresence>
@@ -248,14 +248,14 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                   id={`faq-trigger-${item.id}`}
-                  className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F27D26]/60 rounded-lg cursor-pointer"
+                  className="flex items-start sm:items-center gap-3.5 flex-1 min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9381E]/60 rounded-lg cursor-pointer"
                 >
                   {/* Question Index Badge */}
                   <span
                     className={`font-mono text-xs font-semibold px-2 py-0.5 rounded-md flex-shrink-0 transition-colors ${
                       isOpen
-                        ? 'bg-[#F27D26]/20 text-[#F27D26] border border-[#F27D26]/30'
-                        : 'bg-white/5 text-white/40 border border-white/10 group-hover:text-white/70'
+                        ? 'bg-[#D9381E]/20 text-[#D9381E] border border-[#D9381E]/30'
+                        : 'bg-[#EDE8DC] text-[#736D63] border border-[#D8D2C5] group-hover:text-[#524E46]'
                     }`}
                   >
                     {itemNumber}
@@ -263,7 +263,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
 
                   {/* Optional Category Pill */}
                   {item.category && (
-                    <span className="hidden sm:inline-block font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-white/50 flex-shrink-0">
+                    <span className="hidden sm:inline-block font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#EDE8DC] border border-[#D8D2C5] text-[#736D63] flex-shrink-0">
                       {item.category}
                     </span>
                   )}
@@ -272,8 +272,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                   <span
                     className={`text-sm sm:text-base font-medium tracking-tight transition-colors leading-snug flex-1 ${
                       isOpen
-                        ? 'text-[#F5F5F0] font-semibold'
-                        : 'text-white/80 group-hover:text-white'
+                        ? 'text-[#141311] font-semibold'
+                        : 'text-[#141311] group-hover:text-[#141311]'
                     }`}
                   >
                     <HighlightMatch text={item.question} query={searchQuery} />
@@ -287,7 +287,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                     data-copy-button="true"
                     onClick={(e) => handleCopyLink(item.id, item.question, e)}
                     title="Copy direct question link"
-                    className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1.5 rounded hover:bg-white/10 text-white/40 hover:text-white cursor-pointer"
+                    className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity p-1.5 rounded hover:bg-[#EDE8DC] text-[#736D63] hover:text-[#141311] cursor-pointer"
                     aria-label="Copy link to question"
                   >
                     {isCopied ? (
@@ -306,8 +306,8 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className={`w-7 h-7 rounded-full flex items-center justify-center border transition-colors ${
                         isOpen
-                          ? 'bg-[#F27D26]/10 border-[#F27D26]/40 text-[#F27D26]'
-                          : 'bg-white/5 border-white/10 text-white/40 group-hover:text-white group-hover:border-white/20'
+                          ? 'bg-[#D9381E]/10 border-[#D9381E]/40 text-[#D9381E]'
+                          : 'bg-[#EDE8DC] border-[#D8D2C5] text-[#736D63] group-hover:text-[#141311] group-hover:border-[#D8D2C5]'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -353,14 +353,14 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                     }}
                     className="overflow-hidden"
                   >
-                    <div className="px-5 sm:px-6 pb-5 pt-1 sm:pb-6 text-xs sm:text-sm text-white/70 leading-relaxed border-t border-white/10 bg-[#0C0C0C]/90">
+                    <div className="px-5 sm:px-6 pb-5 pt-3 sm:pb-6 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-subtle)] bg-[var(--bg-paper-alt)]">
                       {/* Answer paragraph */}
-                      <p className="font-normal text-white/75 sm:pl-10">
+                      <p className="font-normal text-[#524E46] sm:pl-10">
                         <HighlightMatch text={item.answer} query={searchQuery} />
                       </p>
 
                       {/* Footer micro-actions: Feedback helpfulness & Direct Link */}
-                      <div className="mt-4 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/40 sm:pl-10">
+                      <div className="mt-4 pt-3 border-t border-[#D8D2C5] flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#736D63] sm:pl-10">
                         <div className="flex items-center gap-2">
                           <span>Was this helpful?</span>
                           <button
@@ -369,7 +369,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border transition-colors ${
                               userVote === 'yes'
                                 ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 font-semibold'
-                                : 'bg-white/5 border-white/10 hover:bg-white/10 text-white/60 hover:text-white'
+                                : 'bg-[#EDE8DC] border-[#D8D2C5] hover:bg-[#EDE8DC] text-[#524E46] hover:text-[#141311]'
                             }`}
                           >
                             <ThumbsUp className="w-3 h-3" />
@@ -381,7 +381,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border transition-colors ${
                               userVote === 'no'
                                 ? 'bg-rose-500/10 border-rose-500/30 text-rose-400 font-semibold'
-                                : 'bg-white/5 border-white/10 hover:bg-white/10 text-white/60 hover:text-white'
+                                : 'bg-[#EDE8DC] border-[#D8D2C5] hover:bg-[#EDE8DC] text-[#524E46] hover:text-[#141311]'
                             }`}
                           >
                             <ThumbsDown className="w-3 h-3" />
@@ -392,7 +392,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                         <button
                           type="button"
                           onClick={(e) => handleCopyLink(item.id, item.question, e)}
-                          className="flex items-center gap-1 text-white/40 hover:text-[#F27D26] transition-colors"
+                          className="flex items-center gap-1 text-[#736D63] hover:text-[#D9381E] transition-colors"
                         >
                           <Share2 className="w-3 h-3" />
                           <span>Share Question</span>

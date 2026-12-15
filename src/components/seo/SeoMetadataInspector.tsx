@@ -55,7 +55,11 @@ export const SeoMetadataInspector: React.FC<SeoMetadataInspectorProps> = ({
 
   const refreshKeywordAudit = () => {
     if (typeof window !== 'undefined') {
-      const audit = auditDomKeywords(metadata.targetKeywords);
+      const targetKw = metadata.keywords
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean);
+      const audit = auditDomKeywords(targetKw);
       setKeywordAudit(audit);
     }
   };

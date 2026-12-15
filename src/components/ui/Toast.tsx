@@ -119,7 +119,7 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
         return <AlertCircle className="w-5 h-5 text-rose-500" />;
       case 'success':
       default:
-        return <CheckCircle2 className="w-5 h-5 text-[#F27D26]" />;
+        return <CheckCircle2 className="w-5 h-5 text-[#D9381E]" />;
     }
   };
 
@@ -134,7 +134,7 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
           return 'border-rose-300 shadow-[0_10px_30px_rgba(244,63,94,0.15)]';
         case 'success':
         default:
-          return 'border-[#F27D26]/40 shadow-[0_12px_32px_rgba(0,0,0,0.1),0_0_20px_rgba(242,125,38,0.12)]';
+          return 'border-[#D9381E]/40 shadow-[0_12px_32px_rgba(0,0,0,0.1),0_0_20px_rgba(242,125,38,0.12)]';
       }
     }
     switch (item.type) {
@@ -146,7 +146,7 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
         return 'border-rose-500/30 shadow-[0_0_20px_rgba(244,63,94,0.12)]';
       case 'success':
       default:
-        return 'border-[#F27D26]/35 shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_25px_rgba(242,125,38,0.18)]';
+        return 'border-[#D9381E]/35 shadow-[0_10px_35px_rgba(0,0,0,0.6),0_0_25px_rgba(242,125,38,0.18)]';
     }
   };
 
@@ -159,19 +159,19 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
       transition={{ type: 'spring', stiffness: 450, damping: 32 }}
       className={`pointer-events-auto relative overflow-hidden rounded-2xl backdrop-blur-2xl border ${getBorderColor()} p-4 transition-colors ${
         isLight
-          ? 'bg-white/98 text-neutral-900 shadow-xl'
-          : 'bg-[#111111]/95 text-[#F5F5F0]'
+          ? 'bg-[#EDE8DC] text-neutral-900 shadow-xl'
+          : 'bg-[#EDE8DC] text-[#141311]'
       }`}
       role="status"
       aria-live="polite"
     >
       {/* Top Subtle Brand Highlight Shimmer */}
-      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#F27D26] to-transparent opacity-80" />
+      <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#D9381E] to-transparent opacity-80" />
 
       <div className="flex items-start gap-3.5">
         {/* Leading Status Icon */}
         <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 border ${
-          isLight ? 'bg-neutral-100 border-neutral-200' : 'bg-white/5 border-white/10'
+          isLight ? 'bg-neutral-100 border-neutral-200' : 'bg-[#EDE8DC] border-[#D8D2C5]'
         }`}>
           {getIcon()}
         </div>
@@ -179,22 +179,22 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
         {/* Text Content */}
         <div className="flex-1 min-w-0 pr-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs font-mono font-bold tracking-wider text-[#F27D26] uppercase">
+            <span className="text-xs font-mono font-bold tracking-wider text-[#D9381E] uppercase">
               PostersCraft
             </span>
-            <span className={`text-xs ${isLight ? 'text-neutral-400' : 'text-white/30'}`}>•</span>
-            <span className={`text-[10px] font-mono ${isLight ? 'text-neutral-500' : 'text-white/45'}`}>Just now</span>
+            <span className={`text-xs ${isLight ? 'text-[#736D63]' : 'text-[#736D63]'}`}>•</span>
+            <span className={`text-[10px] font-mono ${isLight ? 'text-neutral-500' : 'text-[#141311]/45'}`}>Just now</span>
           </div>
 
           <h4 className={`text-sm font-bold mt-0.5 leading-snug tracking-tight ${
-            isLight ? 'text-neutral-900' : 'text-[#F5F5F0]'
+            isLight ? 'text-neutral-900' : 'text-[#141311]'
           }`}>
             {item.title}
           </h4>
 
           {item.description && (
             <p className={`text-xs mt-1 leading-relaxed line-clamp-3 font-normal ${
-              isLight ? 'text-neutral-600' : 'text-white/65'
+              isLight ? 'text-neutral-600' : 'text-[#524E46]'
             }`}>
               {item.description}
             </p>
@@ -203,14 +203,14 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
           {/* Optional Action Button */}
           {item.action && (
             <div className={`mt-3 pt-2.5 border-t flex items-center gap-2 ${
-              isLight ? 'border-neutral-200' : 'border-white/10'
+              isLight ? 'border-neutral-200' : 'border-[#D8D2C5]'
             }`}>
               {item.action.href ? (
                 <a
                   href={item.action.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F27D26] text-white hover:bg-[#ff8e3d] text-xs font-bold transition-all shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D9381E] text-[#F6F3EC] hover:bg-[#B82B14] text-xs font-bold transition-all shadow-sm"
                 >
                   {item.action.icon || <ExternalLink className="w-3.5 h-3.5" />}
                   <span>{item.action.label}</span>
@@ -219,7 +219,7 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
                 <button
                   type="button"
                   onClick={item.action.onClick}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F27D26] text-white hover:bg-[#ff8e3d] text-xs font-bold transition-all shadow-sm"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#D9381E] text-[#F6F3EC] hover:bg-[#B82B14] text-xs font-bold transition-all shadow-sm"
                 >
                   {item.action.icon}
                   <span>{item.action.label}</span>
@@ -236,7 +236,7 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
           className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
             isLight
               ? 'text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100'
-              : 'text-white/40 hover:text-white hover:bg-white/10'
+              : 'text-[#736D63] hover:text-[#141311] hover:bg-[#EDE8DC]'
           }`}
           aria-label="Dismiss notification"
         >
@@ -247,10 +247,10 @@ const ToastCard: React.FC<{ item: ToastItem; onDismiss: () => void }> = ({ item,
       {/* Countdown Progress Bar */}
       {item.duration && item.duration > 0 && (
         <div className={`absolute bottom-0 left-0 right-0 h-[2px] overflow-hidden ${
-          isLight ? 'bg-neutral-100' : 'bg-white/5'
+          isLight ? 'bg-neutral-100' : 'bg-[#EDE8DC]'
         }`}>
           <div
-            className="h-full bg-gradient-to-r from-[#F27D26] to-[#ff914d] transition-all duration-75 ease-linear"
+            className="h-full bg-gradient-to-r from-[#D9381E] to-[#ff914d] transition-all duration-75 ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>

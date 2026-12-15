@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { GradientCard } from '../ui/gradient-card';
 import { HoverViewModal } from '../ui/HoverViewModal';
-import { ArrowUpRight, Cpu, Terminal } from 'lucide-react';
+import { Link } from '../../lib/router';
+import { ArrowUpRight, ArrowRight, Eye, Terminal } from 'lucide-react';
 
 export interface ProductItem {
   id: string;
@@ -25,9 +24,10 @@ export const PRODUCTS_LIST: ProductItem[] = [
     id: 'repo-readme-bot',
     name: 'Repo Readme Bot',
     tagline: 'Autonomous AI GitHub Documentation Engine',
-    description: 'Transform complex code repositories into comprehensive, production-ready READMEs in seconds. Features automated AST file parsing, tech stack badges, install guides, and instant Markdown export.',
+    description:
+      'Transform complex code repositories into comprehensive, production-ready READMEs in seconds. Features automated AST file parsing, tech stack badges, install guides, and instant Markdown export.',
     badgeText: 'AI Developer Tool • Live',
-    badgeColor: '#10B981', // Emerald
+    badgeColor: '#177245',
     ctaText: 'Launch Repo Readme Bot',
     ctaHref: 'https://repo-readme-bot.mondaldebdip007.workers.dev/',
     gradient: 'purple',
@@ -45,9 +45,10 @@ export const PRODUCTS_LIST: ProductItem[] = [
     id: 'favigenerator',
     name: 'FaviGenerator',
     tagline: 'Multi-Platform Favicon & Web Manifest Generator',
-    description: 'Instant client-side icon and asset generation suite. Transforms SVG, PNG, and brand logos into production-grade multi-resolution .ico bundles, Apple touch icons, Android Chrome manifests, and ready-to-paste HTML meta tags.',
+    description:
+      'Instant client-side icon and asset generation suite. Transforms SVG, PNG, and brand logos into production-grade multi-resolution .ico bundles, Apple touch icons, Android Chrome manifests, and ready-to-paste HTML meta tags.',
     badgeText: 'Creator Tool • Live',
-    badgeColor: '#3B82F6', // Blue
+    badgeColor: '#1B4DFF',
     ctaText: 'Launch FaviGenerator',
     ctaHref: 'https://favigenerator.vercel.app/',
     gradient: 'blue',
@@ -65,9 +66,10 @@ export const PRODUCTS_LIST: ProductItem[] = [
     id: 'posterscraft-qr-generator',
     name: 'PostersCraft QR Generator',
     tagline: 'Custom Branded QR Code & Vector Generator',
-    description: 'High-precision custom QR code generator engine with instant client-side vector exports. Generate branded dynamic and static QR codes for URLs, vCards, Wi-Fi, UPI payments, and WhatsApp with custom palettes, logo embedding, and SVG/PNG downloads.',
+    description:
+      'High-precision custom QR code generator engine with instant client-side vector exports. Generate branded dynamic and static QR codes for URLs, vCards, Wi-Fi, UPI payments, and WhatsApp with custom palettes, logo embedding, and SVG/PNG downloads.',
     badgeText: 'Creator Tool • Live',
-    badgeColor: '#F27D26', // Brand Orange
+    badgeColor: '#D9381E',
     ctaText: 'Launch QR Generator',
     ctaHref: 'https://posterscraft-qr-generator.vercel.app/',
     gradient: 'orange',
@@ -85,9 +87,10 @@ export const PRODUCTS_LIST: ProductItem[] = [
     id: 'lumina-studio-os',
     name: 'Lumina Studio OS',
     tagline: 'Kolkata Studio Hardware & Booking Controller',
-    description: 'Our proprietary studio management platform for Baguiati production space. Automates Godox/Aputure lighting scene presets, motorized chroma backdrops, and calendar reservations with instant deposit payments.',
+    description:
+      'Our proprietary studio management platform for Baguiati production space. Automates Godox/Aputure lighting scene presets, motorized chroma backdrops, and calendar reservations with instant deposit payments.',
     badgeText: 'Creator Platform • Proprietary',
-    badgeColor: '#F27D26', // Brand Orange
+    badgeColor: '#D9381E',
     ctaText: 'Book Studio Slot',
     ctaHref: '/studio-booking',
     gradient: 'orange',
@@ -105,9 +108,10 @@ export const PRODUCTS_LIST: ProductItem[] = [
     id: 'rankcraft-seo',
     name: 'RankCraft Analytics',
     tagline: 'Search Engineering & Technical Audit Engine',
-    description: 'Real-time search engine positioning dashboard, Core Web Vitals monitor, and automated Kolkata geo-targeting citation engine. Designed specifically for competitive Indian business niches.',
+    description:
+      'Real-time search engine positioning dashboard, Core Web Vitals monitor, and automated Kolkata geo-targeting citation engine. Designed specifically for competitive Indian business niches.',
     badgeText: 'Search SaaS • Live Retainers',
-    badgeColor: '#10B981', // Emerald
+    badgeColor: '#177245',
     ctaText: 'Explore SEO Marketing',
     ctaHref: '/seo-marketing',
     gradient: 'green',
@@ -125,9 +129,10 @@ export const PRODUCTS_LIST: ProductItem[] = [
     id: 'adcraft-engine',
     name: 'AdCraft Creative Suite',
     tagline: 'High-Velocity Paid Media Synthesizer',
-    description: 'Automated Meta and Google Ads creative variation generator. Produces conversion-optimized copywriting, multi-aspect ratio video framings (9:16, 1:1, 16:9), and direct-response design variants.',
+    description:
+      'Automated Meta and Google Ads creative variation generator. Produces conversion-optimized copywriting, multi-aspect ratio video framings (9:16, 1:1, 16:9), and direct-response design variants.',
     badgeText: 'Growth Tech • In-House',
-    badgeColor: '#3B82F6', // Blue
+    badgeColor: '#1B4DFF',
     ctaText: 'Explore Ad Creatives',
     ctaHref: '/ad-creatives',
     gradient: 'gray',
@@ -159,87 +164,135 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const products = limit ? PRODUCTS_LIST.slice(0, limit) : PRODUCTS_LIST;
 
-  const handleOpenHoverView = (product: ProductItem) => {
-    setSelectedProduct(product);
-  };
-
   return (
-    <section id={id} className="py-20 sm:py-28 bg-[#0C0C0C] border-b border-white/10 relative overflow-hidden">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-[#F27D26]/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
+    <section
+      id={id}
+      className="py-16 sm:py-24 bg-[var(--bg-paper-alt)]/75 backdrop-blur-[1px] border-b border-[var(--border-color)]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F27D26]/10 border border-[#F27D26]/20 text-[#F27D26] text-xs font-mono font-medium tracking-wide mb-3.5">
-              <Cpu className="w-3.5 h-3.5" />
-              <span>LABS &amp; IN-HOUSE PRODUCTS</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-[#F5F5F0] tracking-tight">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[var(--text-primary)] tracking-tight leading-tight">
               {title}
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-white/60 leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
               {subtitle}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href="https://repo-readme-bot.mondaldebdip007.workers.dev/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Visit featured tool: Repo Readme Bot (opens in new tab)"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1A1A1A] hover:bg-[#252525] border border-white/10 text-xs font-mono text-white/80 hover:text-white transition-all shadow-sm group"
-            >
-              <span>Featured: Repo Readme Bot</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#10B981] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-          </div>
+          <a
+            href="https://repo-readme-bot.mondaldebdip007.workers.dev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit featured tool: Repo Readme Bot (opens in new tab)"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--bg-surface)] hover:border-[var(--border-strong)] border border-[var(--border-color)] text-xs font-mono font-medium text-[var(--text-primary)] transition-colors flex-shrink-0"
+          >
+            <span>Featured: Repo Readme Bot</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-vermilion)]" />
+          </a>
         </div>
 
-        {/* Gradient Cards Showcase with 3D tilt & scale hover animation (without photos) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
+        {/* Product Specimen Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {products.map((product) => (
-            <div key={product.id} className="h-full">
-              <GradientCard
-                badgeText={product.badgeText}
-                badgeColor={product.badgeColor}
-                title={product.name}
-                description={product.description}
-                ctaText={product.ctaText}
-                ctaHref={product.ctaHref}
-                gradient={product.gradient}
-                className="h-full min-h-[320px]"
-                hoverViewText="Hover View"
-                onHoverView={() => handleOpenHoverView(product)}
-              />
-            </div>
+            <article
+              key={product.id}
+              data-cursor="card"
+              data-cursor-label="INSPECT"
+              className="paper-sheet paper-sheet-hover p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[var(--bg-main)] border border-[var(--border-color)] text-[11px] font-mono font-medium text-[var(--text-secondary)]">
+                    <span
+                      className="w-2 h-2 rounded-full flex-shrink-0"
+                      style={{ backgroundColor: product.badgeColor }}
+                    />
+                    {product.badgeText}
+                  </span>
+                </div>
+
+                <h3 className="font-display text-xl font-bold text-[var(--text-primary)] leading-snug">
+                  {product.name}
+                </h3>
+                <p className="text-xs font-medium text-[var(--accent-vermilion)] mt-1">
+                  {product.tagline}
+                </p>
+
+                <p className="mt-3 text-sm text-[var(--text-secondary)] leading-relaxed">
+                  {product.description}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] space-y-4">
+                {product.metrics && (
+                  <div className="text-xs font-mono text-[var(--text-muted)] tabular-nums">
+                    {product.metrics}
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2">
+                  {product.external ? (
+                    <a
+                      href={product.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-vermilion)] transition-colors"
+                    >
+                      <span>{product.ctaText}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={product.ctaHref}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)] hover:text-[var(--accent-vermilion)] transition-colors"
+                    >
+                      <span>{product.ctaText}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProduct(product)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[var(--bg-main)] hover:bg-[var(--bg-surface-variant)] border border-[var(--border-color)] text-xs font-medium text-[var(--text-primary)] transition-colors"
+                  >
+                    <Eye className="w-3.5 h-3.5 text-[var(--accent-vermilion)]" />
+                    <span>Details</span>
+                  </button>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
 
-        {/* Interactive Bottom Banner for Custom Software Inquiries */}
-        <div className="mt-14 rounded-2xl border border-white/10 bg-[#141414] p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F27D26]/10 border border-[#F27D26]/30 flex items-center justify-center text-[#F27D26] flex-shrink-0">
-              <Terminal className="w-6 h-6" />
+        {/* Custom Software Banner */}
+        <div className="mt-12 paper-sheet p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="w-11 h-11 rounded-lg bg-[var(--bg-paper-alt)] border border-[var(--border-color)] flex items-center justify-center text-[var(--accent-vermilion)] flex-shrink-0">
+              <Terminal className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-base font-semibold text-[#F5F5F0]">Need a custom tool or automated internal platform?</h4>
-              <p className="text-xs sm:text-sm text-white/60">We engineer tailored AI bots, internal dashboards, and API tools for growing businesses.</p>
+              <h3 className="font-display text-base sm:text-lg font-bold text-[var(--text-primary)]">
+                Need a custom tool or automated internal platform?
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
+                We engineer tailored AI bots, internal dashboards, and API tools for growing businesses.
+              </p>
             </div>
           </div>
 
-          <a
+          <Link
             href="/contact"
-            className="flex-shrink-0 px-6 py-3 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-wider transition-all shadow-md"
+            className="flex-shrink-0 px-5 py-3 rounded-lg bg-[var(--accent-vermilion)] hover:bg-[var(--accent-vermilion-hover)] text-[#F6F3EC] font-semibold text-xs tracking-wide transition-colors"
           >
             Commission a Product
-          </a>
+          </Link>
         </div>
       </div>
 
-      {/* Hover View Modal */}
+      {/* Product Detail Modal */}
       {selectedProduct && (
         <HoverViewModal
           isOpen={!!selectedProduct}
@@ -252,8 +305,8 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             ctaText: selectedProduct.ctaText,
             ctaHref: selectedProduct.ctaHref,
             gradient: selectedProduct.gradient,
-            metrics: selectedProduct.metrics,
             highlights: selectedProduct.highlights,
+            metrics: selectedProduct.metrics,
             isExternal: selectedProduct.external,
           }}
         />
@@ -261,5 +314,3 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
     </section>
   );
 };
-
-export default ProductsSection;

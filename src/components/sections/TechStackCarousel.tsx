@@ -72,17 +72,15 @@ export const TechStackCarousel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<number>(0);
 
   return (
-    <section className="py-16 sm:py-24 bg-[#0A0A0A] border-b border-white/10 transition-colors">
+    <section className="py-16 sm:py-24 bg-[#EDE8DC] border-b border-[#D8D2C5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-2.5">
-            Stack Architecture
-          </p>
-          <h2 className="text-2xl sm:text-4xl font-light tracking-tight text-[#F5F5F0]">
-            Engineered with Modern, <span className="font-serif italic text-white">Production Tooling</span>
+          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#141311]">
+            Engineered with Modern,{' '}
+            <span className="font-serif italic font-normal text-[#D9381E]">Production Tooling</span>
           </h2>
-          <p className="mt-2.5 text-xs sm:text-sm text-white/60">
-            We avoid outdated legacy stacks. Every system is built on proven, lightning-fast technologies.
+          <p className="mt-3 text-sm text-[#524E46]">
+            We avoid outdated legacy stacks. Every system is built on proven, fast technologies.
           </p>
         </div>
 
@@ -97,14 +95,13 @@ export const TechStackCarousel: React.FC = () => {
                 key={cat.title}
                 type="button"
                 onClick={() => setActiveTab(idx)}
-                className={`flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-colors ${
                   isActive
-                    ? 'bg-[#E4E3E0] text-black shadow-lg scale-[1.02] font-bold'
-                    : 'bg-[#141414] text-white/70 hover:text-white hover:bg-[#1f1f1f] border border-white/10'
+                    ? 'bg-[#141311] text-[#F6F3EC]'
+                    : 'bg-white text-[#524E46] hover:text-[#141311] border border-[#D8D2C5]'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isActive ? 'text-black' : 'text-[#F27D26]'}`} />
-                {/* On mobile show shortTitle, on md+ show full title */}
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#D9381E]' : 'text-[#736D63]'}`} />
                 <span className="inline sm:hidden whitespace-nowrap">{cat.shortTitle}</span>
                 <span className="hidden sm:inline whitespace-nowrap">{cat.title}</span>
               </button>
@@ -115,31 +112,31 @@ export const TechStackCarousel: React.FC = () => {
         {/* Active Category Header */}
         <div className="flex items-center justify-between mb-4 px-1">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#F27D26]" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white/80">
+            <span className="w-2 h-2 rounded-full bg-[#D9381E]" />
+            <span className="text-xs sm:text-sm font-semibold text-[#141311]">
               {techCategories[activeTab].title}
             </span>
           </div>
-          <span className="text-[11px] font-mono text-white/40">
+          <span className="text-xs font-mono text-[#736D63] tabular-nums">
             {techCategories[activeTab].tools.length} Production Tools
           </span>
         </div>
 
-        {/* Active Tab Tools Grid - Boxed Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        {/* Active Tab Tools Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {techCategories[activeTab].tools.map((tool) => (
             <div
               key={tool.name}
-              className="p-5 rounded-2xl bg-[#141414] border border-white/10 hover:border-white/25 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/40"
+              className="paper-sheet paper-sheet-hover p-5 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="font-bold text-[#F5F5F0] text-sm sm:text-base font-sans">{tool.name}</span>
-                  <span className="text-[10px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#1F1F1F] text-[#F27D26] border border-white/5">
+                  <span className="font-display font-bold text-[#141311] text-base">{tool.name}</span>
+                  <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-md bg-[#F6F3EC] text-[#D9381E] border border-[#D8D2C5]">
                     {tool.tag}
                   </span>
                 </div>
-                <p className="text-xs text-white/60 leading-relaxed">{tool.desc}</p>
+                <p className="text-xs text-[#524E46] leading-relaxed">{tool.desc}</p>
               </div>
             </div>
           ))}

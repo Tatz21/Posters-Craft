@@ -35,17 +35,17 @@ export const LocationsIndexPage: React.FC = () => {
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center sm:text-left space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141414] border border-white/10 text-xs font-mono text-[#F27D26]">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#D8D2C5] text-xs font-mono text-[#D9381E]">
             <MapPin className="w-3.5 h-3.5" />
             <span>Regional &amp; National Service Centers</span>
           </div>
 
-          <h1 className="text-3xl sm:text-6xl font-light text-[#F5F5F0] tracking-tight">
+          <h1 className="text-3xl sm:text-6xl font-light text-[#141311] tracking-tight">
             Digital Marketing, Web &amp; App Development{' '}
-            <span className="font-serif italic text-white">Across India</span>
+            <span className="font-serif italic text-[#D9381E]">Across India</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-white/60 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#524E46] leading-relaxed">
             Headquartered with a 1,200 sq.ft. creative studio in Baguiati, Kolkata, PostersCraft
             delivers performance digital marketing, custom React websites, and Flutter mobile apps
             to startups and businesses across West Bengal and 30 Indian states.
@@ -53,15 +53,15 @@ export const LocationsIndexPage: React.FC = () => {
         </div>
 
         {/* Filter and Search Bar */}
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-3 rounded-2xl bg-[#141414] border border-white/10">
+        <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 p-3 rounded-2xl bg-white border border-[#D8D2C5]">
           {/* Tabs */}
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <button
               onClick={() => setActiveTab('wb')}
               className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'wb'
-                  ? 'bg-[#E4E3E0] text-black shadow'
-                  : 'bg-[#1A1A1A] text-white/70 hover:text-white'
+                  ? 'bg-[#141311] text-[#F6F3EC] shadow'
+                  : 'bg-[#EDE8DC] text-[#524E46] hover:text-[#141311]'
               }`}
             >
               <Building2 className="w-3.5 h-3.5" />
@@ -72,8 +72,8 @@ export const LocationsIndexPage: React.FC = () => {
               onClick={() => setActiveTab('india')}
               className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                 activeTab === 'india'
-                  ? 'bg-[#E4E3E0] text-black shadow'
-                  : 'bg-[#1A1A1A] text-white/70 hover:text-white'
+                  ? 'bg-[#141311] text-[#F6F3EC] shadow'
+                  : 'bg-[#EDE8DC] text-[#524E46] hover:text-[#141311]'
               }`}
             >
               <Globe2 className="w-3.5 h-3.5" />
@@ -86,7 +86,7 @@ export const LocationsIndexPage: React.FC = () => {
             <label htmlFor="location-search-input" className="sr-only">
               Search location by city or state
             </label>
-            <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#736D63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="location-search-input"
               type="text"
@@ -94,7 +94,7 @@ export const LocationsIndexPage: React.FC = () => {
               placeholder={`Search ${activeTab === 'wb' ? 'city in West Bengal' : 'state'}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#0A0A0A] border border-white/10 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#F27D26]"
+              className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#F6F3EC] border border-[#D8D2C5] text-xs text-[#141311] placeholder-[#736D63] focus:outline-none focus:border-[#D9381E]"
             />
           </div>
         </div>
@@ -105,11 +105,11 @@ export const LocationsIndexPage: React.FC = () => {
         {activeTab === 'wb' ? (
           <div>
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#F27D26]" />
+              <h2 className="text-lg font-bold text-[#141311] flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#D9381E]" />
                 West Bengal City Hubs
               </h2>
-              <span className="text-xs font-mono text-white/50">
+              <span className="text-xs font-mono text-[#736D63]">
                 {filteredWbCities.length} locations available
               </span>
             </div>
@@ -125,11 +125,11 @@ export const LocationsIndexPage: React.FC = () => {
         ) : (
           <div>
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
+              <h2 className="text-lg font-bold text-[#141311] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#E4E3E0]" />
                 All India State Coverage
               </h2>
-              <span className="text-xs font-mono text-white/50">
+              <span className="text-xs font-mono text-[#736D63]">
                 {filteredStates.length} states &amp; UTs available
               </span>
             </div>
@@ -141,24 +141,24 @@ export const LocationsIndexPage: React.FC = () => {
                   <Link
                     key={state}
                     href={getLocationRoute(slug)}
-                    className="p-5 rounded-2xl bg-[#141414] border border-white/10 hover:border-white/30 transition-all group flex flex-col justify-between space-y-3 hover:-translate-y-0.5"
+                    className="p-5 rounded-2xl bg-white border border-[#D8D2C5] hover:border-[#D8D2C5] transition-all group flex flex-col justify-between space-y-3 hover:-translate-y-0.5"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider font-bold">
+                        <span className="text-[10px] font-mono text-[#736D63] uppercase tracking-wider font-bold">
                           India Regional Desk
                         </span>
-                        <ArrowRight className="w-4 h-4 text-white/40 group-hover:text-white group-hover:translate-x-1 transition-all" />
+                        <ArrowRight className="w-4 h-4 text-[#736D63] group-hover:text-[#141311] group-hover:translate-x-1 transition-all" />
                       </div>
-                      <h3 className="text-base font-bold text-white group-hover:text-[#F27D26] transition-colors">
+                      <h3 className="text-base font-bold text-[#141311] group-hover:text-[#D9381E] transition-colors">
                         {state}
                       </h3>
-                      <p className="text-xs text-white/50 mt-1 line-clamp-2">
+                      <p className="text-xs text-[#736D63] mt-1 line-clamp-2">
                         Best Digital Marketing Agency, Website Development Company &amp; App Development in {state}.
                       </p>
                     </div>
 
-                    <div className="pt-2 border-t border-white/5 text-[11px] text-[#F27D26] font-mono flex items-center gap-1.5">
+                    <div className="pt-2 border-t border-[#E6E0D3] text-[11px] text-[#D9381E] font-mono flex items-center gap-1.5">
                       <span>View Dedicated {state} Hub</span>
                       <span>→</span>
                     </div>

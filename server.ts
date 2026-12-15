@@ -1,11 +1,130 @@
 import express, { Request, Response } from 'express';
+import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import { Resend } from 'resend';
 import { createServer as createViteServer } from 'vite';
+import { seoRouteMap } from './src/config/seo';
+import { getLocationBySlug } from './src/config/keywords';
+import { generateLocalBusinessSchema } from './src/lib/schema';
 
 // Load environment variables from .env
 dotenv.config();
+
+interface ResolvedServerMeta {
+  title: string;
+  description: string;
+  keywords: string;
+  canonical: string;
+  robots: string;
+  isNotFound: boolean;
+}
+
+function escapeHtmlAttr(val: string): string {
+  return val
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function resolveRouteMeta(rawPathname: string): ResolvedServerMeta {
+  const pathname =
+    rawPathname.length > 1 && rawPathname.endsWith('/') ? rawPathname.slice(0, -1) : rawPathname || '/';
+
+  const routeEntry = seoRouteMap[pathname];
+  if (routeEntry) {
+    return {
+      title: routeEntry.title,
+      description: routeEntry.metaDescription,
+      keywords: routeEntry.keywords,
+      canonical: routeEntry.canonical,
+      robots: routeEntry.robots || 'index, follow, max-image-preview:large, max-snippet:-1',
+      isNotFound: false,
+    };
+  }
+
+  if (pathname.startsWith('/locations/')) {
+    const slug = pathname.replace('/locations/', '');
+    const loc = getLocationBySlug(slug);
+    if (loc) {
+      const title = `${loc.services.digitalMarketingAgency} & ${loc.services.websiteDevelopmentCompany} | PostersCraft`;
+      const description = `${loc.name} digital marketing, custom website development, and mobile app agency services by PostersCraft. Serving ${loc.name} and surrounding areas.`;
+      return {
+        title: title.slice(0, 68),
+        description: description.slice(0, 160),
+        keywords: `${loc.services.digitalMarketingAgency}, ${loc.services.websiteDevelopmentCompany}, ${loc.name}, PostersCraft`,
+        canonical: `https://posterscraft.com/locations/${slug}`,
+        robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+        isNotFound: false,
+      };
+    }
+  }
+
+  return {
+    title: 'Page Not Found | PostersCraft',
+    description: 'The requested page could not be found on PostersCraft.',
+    keywords: 'PostersCraft, 404',
+    canonical: `https://posterscraft.com${pathname}`,
+    robots: 'noindex, nofollow',
+    isNotFound: true,
+  };
+}
+
+function injectHeadMeta(html: string, meta: ResolvedServerMeta, pathname: string): string {
+  const safeTitle = escapeHtmlAttr(meta.title);
+  const safeDesc = escapeHtmlAttr(meta.description);
+  const safeKw = escapeHtmlAttr(meta.keywords);
+  const safeCanon = escapeHtmlAttr(meta.canonical);
+  const safeRobots = escapeHtmlAttr(meta.robots);
+
+  let out = html
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="keywords" content="${safeKw}" />`
+    )
+    .replace(
+      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+      `<link rel="canonical" href="${safeCanon}" />`
+    )
+    .replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:url" content="${safeCanon}" />`
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:description" content="${safeDesc}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:url"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:url" content="${safeCanon}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:title" content="${safeTitle}" />`
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:description" content="${safeDesc}" />`
+    );
+
+  const schemaTag = `<script type="application/ld+json" id="posterscraft-ssr-schema">${JSON.stringify(
+    generateLocalBusinessSchema({ url: `https://posterscraft.com${pathname}` })
+  )}</script>`;
+  const robotsTag = `<meta name="robots" content="${safeRobots}" />`;
+
+  out = out.replace('</head>', `    ${robotsTag}\n    ${schemaTag}\n  </head>`);
+  return out;
+}
 
 let resendClient: Resend | null = null;
 
@@ -23,6 +142,17 @@ function getResendClient(): Resend {
 async function startServer() {
   const app = express();
   const PORT = 3000;
+
+  // Security & Trust Headers Middleware
+  app.use((_req: Request, res: Response, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    if (process.env.NODE_ENV === 'production') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    }
+    next();
+  });
 
   // Standard middleware
   app.use(express.json());
@@ -85,6 +215,14 @@ async function startServer() {
 
       if (pathname === '/postercraft' || pathname === '/posters-craft') {
         return res.redirect(301, `/${queryString}`);
+      }
+
+      // Rule E2: 301 redirect duplicate /services/:slug -> /:slug
+      if (pathname.startsWith('/services/') && pathname.length > '/services/'.length) {
+        const directSlug = pathname.replace(/^\/services/, '');
+        if (seoRouteMap[directSlug]) {
+          return res.redirect(301, `${directSlug}${queryString}`);
+        }
       }
 
       // Rule F: Set HTTP Link header rel="canonical"
@@ -158,7 +296,7 @@ async function startServer() {
       }
 
       const resend = getResendClient();
-      const recipientEmail = process.env.CONTACT_EMAIL || 'posterscraft@gmail.com';
+      const recipientEmail = process.env.CONTACT_EMAIL || 'contact@posterscraft.com';
       const fromEmail = process.env.RESEND_FROM_EMAIL || 'PostersCraft <onboarding@resend.dev>';
 
       const safeName = fullName.trim();
@@ -346,18 +484,41 @@ async function startServer() {
     }
   });
 
-  // Vite middleware for development vs static build in production
+  // Vite middleware for development vs static build in production (with SSR head injection & 404 status)
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+
+    app.use(async (req: Request, res: Response, next) => {
+      const url = req.originalUrl;
+      const pathname = url.split('?')[0];
+      if (pathname.includes('.')) return next();
+
+      try {
+        const rawHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf-8');
+        const transformed = await vite.transformIndexHtml(url, rawHtml);
+        const meta = resolveRouteMeta(pathname);
+        const finalHtml = injectHeadMeta(transformed, meta, pathname);
+        res.status(meta.isNotFound ? 404 : 200).set({ 'Content-Type': 'text/html' }).end(finalHtml);
+      } catch (e) {
+        vite.ssrFixStacktrace(e as Error);
+        next(e);
+      }
+    });
   } else {
     const distPath = path.join(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    const distHtmlPath = path.join(distPath, 'index.html');
+    const cachedDistHtml = fs.existsSync(distHtmlPath) ? fs.readFileSync(distHtmlPath, 'utf-8') : '';
+
+    app.use(express.static(distPath, { index: false }));
+    app.get('/{*splat}', (req: Request, res: Response) => {
+      const pathname = (req.url || '/').split('?')[0];
+      const meta = resolveRouteMeta(pathname);
+      const finalHtml = injectHeadMeta(cachedDistHtml, meta, pathname);
+      res.status(meta.isNotFound ? 404 : 200).set({ 'Content-Type': 'text/html' }).send(finalHtml);
     });
   }
 

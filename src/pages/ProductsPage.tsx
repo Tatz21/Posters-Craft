@@ -91,7 +91,7 @@ export const ProductsPage: React.FC = () => {
       name: 'PostersCraft QR Generator',
       category: 'In-House Software',
       badgeText: 'Creator Tool • Live',
-      badgeColor: '#F27D26',
+      badgeColor: '#D9381E',
       description: 'Custom Branded QR Code & Vector Generator. High-precision vector engine for generating branded QR codes for URLs, Wi-Fi networks, vCards, UPI digital payments, and WhatsApp with custom palettes, logo embeds, and lossless SVG/PNG exports.',
       ctaText: 'Launch QR Generator',
       ctaHref: 'https://posterscraft-qr-generator.vercel.app/',
@@ -110,7 +110,7 @@ export const ProductsPage: React.FC = () => {
       name: 'Lumina Studio OS',
       category: 'In-House Software',
       badgeText: 'Creator Platform • Proprietary',
-      badgeColor: '#F27D26',
+      badgeColor: '#D9381E',
       description: 'Proprietary studio management platform for our 1,200 sq.ft. Baguiati creative space. Automates Godox/Aputure lighting scene presets, motorized chroma backdrops, and calendar reservations.',
       ctaText: 'Book Studio Slot',
       ctaHref: '/studio-booking',
@@ -209,7 +209,7 @@ export const ProductsPage: React.FC = () => {
       name: '4K Video Editing & Reels',
       category: 'Creative & Studio',
       badgeText: 'DaVinci Resolve & Motion',
-      badgeColor: '#F27D26',
+      badgeColor: '#D9381E',
       description: 'High-velocity short-form video production, YouTube documentary editing, podcast multicam cuts, and commercial TVCs color-graded with precision.',
       ctaText: 'Explore Video Production',
       ctaHref: '/video-editing',
@@ -228,7 +228,7 @@ export const ProductsPage: React.FC = () => {
       name: 'Brand Identity & Systems',
       category: 'Creative & Studio',
       badgeText: 'Visual Identity & Systems',
-      badgeColor: '#F27D26',
+      badgeColor: '#D9381E',
       description: 'Comprehensive brand strategy, geometric vector logo suites, typography hierarchies, and complete design guidelines built for scaling modern companies.',
       ctaText: 'Explore Branding',
       ctaHref: '/branding',
@@ -323,7 +323,7 @@ export const ProductsPage: React.FC = () => {
       name: 'Baguiati Studio Rental',
       category: 'Creative & Studio',
       badgeText: '1,200 Sq.Ft. Production Space',
-      badgeColor: '#F27D26',
+      badgeColor: '#D9381E',
       description: 'Professional shooting floor located in Baguiati, Kolkata. Equipped with Godox/Aputure strobe grids, motorized multi-color backdrops, chroma key wall, and podcast booth.',
       ctaText: 'Reserve Studio Slot',
       ctaHref: '/studio-booking',
@@ -393,15 +393,15 @@ export const ProductsPage: React.FC = () => {
     if (item.isExternal) {
       window.open(item.ctaHref, '_blank', 'noopener,noreferrer');
     } else {
-      router.push(item.ctaHref);
+      router.navigate(item.ctaHref);
     }
   };
 
   return (
-    <div className="space-y-0 min-h-screen bg-[#0A0A0A]">
+    <div className="space-y-0 min-h-screen bg-[#F6F3EC]">
       {/* Hero Header */}
-      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 bg-gradient-to-b from-[#121212] to-[#0A0A0A] border-b border-white/10 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#F27D26]/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="pt-24 pb-16 sm:pt-32 sm:pb-20 bg-gradient-to-b from-[#EDE8DC] to-[#F6F3EC] border-b border-[#D8D2C5] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#D9381E]/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
@@ -409,11 +409,11 @@ export const ProductsPage: React.FC = () => {
               <Sparkles className="w-3.5 h-3.5" />
               <span>DIGITAL SERVICES &amp; IN-HOUSE SOFTWARE CATALOG</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-[#F5F5F0] tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-[#141311] tracking-tight">
               PostersCraft <br />
-              <span className="font-serif italic font-normal text-white">Products &amp; Capabilities</span>
+              <span className="font-serif italic font-normal text-[#141311]">Products &amp; Capabilities</span>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/70 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-base sm:text-lg text-[#524E46] leading-relaxed max-w-2xl">
               Discover our comprehensive engineering capabilities, creative production disciplines, and independent in-house developer tools engineered in Kolkata.
             </p>
 
@@ -423,7 +423,7 @@ export const ProductsPage: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Launch Repo Readme Bot (opens in new tab)"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-emerald-500/20"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#10B981] hover:bg-[#059669] text-[#141311] font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-emerald-500/20"
               >
                 <span>Featured Tool: Repo Readme Bot</span>
                 <ExternalLink className="w-4 h-4" />
@@ -434,7 +434,7 @@ export const ProductsPage: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Launch PostersCraft QR Generator (opens in new tab)"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F27D26] hover:bg-[#e06810] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-lg hover:shadow-orange-500/20"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] font-bold text-xs uppercase tracking-wider transition-colors"
               >
                 <span>New: QR Generator</span>
                 <ExternalLink className="w-4 h-4" />
@@ -443,10 +443,10 @@ export const ProductsPage: React.FC = () => {
               <a
                 href="#catalog-grid"
                 aria-label={`Browse all ${allItems.length} offerings in catalog`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1A1A1A] hover:bg-[#252525] border border-white/10 text-white/80 hover:text-white font-bold text-xs uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#EDE8DC] hover:bg-[#E6E0D3] border border-[#D8D2C5] text-[#141311] hover:text-[#141311] font-bold text-xs uppercase tracking-wider transition-colors"
               >
                 <span>Browse All {allItems.length} Offerings</span>
-                <ArrowRight className="w-4 h-4 text-[#F27D26]" />
+                <ArrowRight className="w-4 h-4 text-[#D9381E]" />
               </a>
             </div>
           </div>
@@ -454,9 +454,9 @@ export const ProductsPage: React.FC = () => {
       </section>
 
       {/* Featured Primary Spotlight on Repo Readme Bot */}
-      <section className="py-16 sm:py-20 bg-[#0C0C0C] border-b border-white/10 relative">
+      <section className="py-16 sm:py-20 bg-[var(--bg-main)] border-b border-[var(--border-color)] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#161616] via-[#121212] to-[#181818] p-8 sm:p-12 lg:p-14 relative overflow-hidden">
+          <div className="paper-sheet p-8 sm:p-12 lg:p-14 relative overflow-hidden">
             <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-[#10B981]/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -466,23 +466,23 @@ export const ProductsPage: React.FC = () => {
                   <span>AUTONOMOUS AI TOOL • FREE TO USE</span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#F5F5F0] tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-bold text-[#141311] tracking-tight">
                   Repo Readme Bot
                 </h2>
-                <p className="mt-4 text-sm sm:text-base text-white/70 leading-relaxed">
+                <p className="mt-4 text-sm sm:text-base text-[#524E46] leading-relaxed">
                   Autonomous AI GitHub Documentation Engine. Repo Readme Bot reads codebases, inspects packages, identifies system architecture, and generates beautifully formatted markdown READMEs with Shields.io badges in seconds.
                 </p>
 
                 <div className="mt-6 space-y-2.5">
-                  <div className="flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
+                  <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#141311]">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0" />
                     <span>Instant GitHub URL sync with autonomous file tree parsing</span>
                   </div>
-                  <div className="flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
+                  <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#141311]">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0" />
                     <span>Live rendered Markdown editor with one-click clipboard copying</span>
                   </div>
-                  <div className="flex items-center gap-2.5 text-xs sm:text-sm text-white/80">
+                  <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#141311]">
                     <CheckCircle2 className="w-4 h-4 text-[#10B981] flex-shrink-0" />
                     <span>Automatic tech stack detection, license badges, and contributing guides</span>
                   </div>
@@ -494,7 +494,7 @@ export const ProductsPage: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Visit repo-readme-bot.mondaldebdip007.workers.dev in a new tab"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#10B981] hover:bg-[#059669] text-white font-bold text-xs uppercase tracking-widest transition-all shadow-lg group"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#10B981] hover:bg-[#059669] text-[#141311] font-bold text-xs uppercase tracking-widest transition-all shadow-lg group"
                   >
                     <span>Visit repo-readme-bot.mondaldebdip007.workers.dev</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -504,7 +504,7 @@ export const ProductsPage: React.FC = () => {
                     type="button"
                     onClick={() => handleOpenHoverView(softwareProducts[0])}
                     aria-label="Open quick overview modal for Repo Readme Bot"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-widest transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#EDE8DC] hover:bg-[#EDE8DC] text-[#141311] font-bold text-xs uppercase tracking-widest transition-colors"
                   >
                     Quick Hover View
                   </button>
@@ -527,7 +527,7 @@ export const ProductsPage: React.FC = () => {
                 >
                   <div className="flex flex-col h-full justify-between">
                     <div>
-                      <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-neutral-800 backdrop-blur-md w-fit border border-black/10">
+                      <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-neutral-800 backdrop-blur-md w-fit border border-black/10">
                         <span className="h-2 w-2 rounded-full bg-[#10B981]" />
                         <span>AI Developer Tool • Live</span>
                       </div>
@@ -567,23 +567,23 @@ export const ProductsPage: React.FC = () => {
       </section>
 
       {/* Catalog Grid Section with Category Tabs */}
-      <section id="catalog-grid" className="py-20 sm:py-28 bg-[#0A0A0A] border-b border-white/10 relative">
+      <section id="catalog-grid" className="py-20 sm:py-28 bg-[#F6F3EC] border-b border-[#D8D2C5] relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
             <div>
-              <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-2.5">
+              <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] mb-2.5">
                 Full-Spectrum Portfolio
               </p>
-              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-[#F5F5F0]">
-                Digital Services &amp; <span className="font-serif italic text-white font-normal">Products Grid</span>
+              <h2 className="text-3xl sm:text-4xl font-light tracking-tight text-[#141311]">
+                Digital Services &amp; <span className="font-serif italic text-[#D9381E] font-normal">Products Grid</span>
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-white/60 max-w-2xl">
+              <p className="mt-2 text-sm sm:text-base text-[#524E46] max-w-2xl">
                 Interact with any card to experience responsive 3D tilt physics. Click any service card to view its dedicated service page or explore technical specifications.
               </p>
             </div>
 
-            <span className="text-xs font-mono text-white/40">
+            <span className="text-xs font-mono text-[#736D63]">
               Showing {filteredItems.length} of {allItems.length} items
             </span>
           </div>
@@ -596,8 +596,8 @@ export const ProductsPage: React.FC = () => {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap transition-all ${
                   activeCategory === cat
-                    ? 'bg-[#E4E3E0] text-black font-bold shadow-md'
-                    : 'bg-[#141414] text-white/65 hover:text-white hover:bg-[#1C1C1C] border border-white/10'
+                    ? 'bg-[#141311] text-[#F6F3EC] font-bold shadow-md'
+                    : 'bg-white text-[#524E46] hover:text-[#141311] hover:bg-[#EDE8DC] border border-[#D8D2C5]'
                 }`}
               >
                 {cat}
@@ -632,7 +632,7 @@ export const ProductsPage: React.FC = () => {
                       <div>
                         {/* Top Badge & Category */}
                         <div className="flex items-center justify-between mb-4">
-                          <div className="inline-flex items-center gap-2 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-neutral-800 backdrop-blur-md border border-black/10">
+                          <div className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-neutral-800 backdrop-blur-md border border-black/10">
                             <span
                               className="h-2 w-2 rounded-full flex-shrink-0"
                               style={{ backgroundColor: item.badgeColor }}
@@ -640,7 +640,7 @@ export const ProductsPage: React.FC = () => {
                             <span>{item.badgeText}</span>
                           </div>
 
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/60 text-neutral-700 border border-black/10">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/80 text-neutral-700 border border-black/10">
                             {item.category}
                           </span>
                         </div>
@@ -704,14 +704,14 @@ export const ProductsPage: React.FC = () => {
       </section>
 
       {/* Inquiry / Commission Section */}
-      <section className="py-16 sm:py-20 bg-[#101010] border-b border-white/10">
+      <section className="py-16 sm:py-20 bg-[var(--bg-paper-alt)] border-b border-[var(--border-color)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-white/10 bg-[#161616] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="rounded-2xl border border-[#D8D2C5] bg-[#EDE8DC] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <h3 className="text-2xl sm:text-3xl font-light text-[#F5F5F0]">
+              <h3 className="text-2xl sm:text-3xl font-light text-[#141311]">
                 Have a project or need custom software engineered?
               </h3>
-              <p className="mt-2 text-sm sm:text-base text-white/60">
+              <p className="mt-2 text-sm sm:text-base text-[#524E46]">
                 PostersCraft partners with ambitious startups and businesses to build custom web apps, mobile solutions, and internal automation tools.
               </p>
             </div>
@@ -719,13 +719,13 @@ export const ProductsPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4">
               <a
                 href="/contact"
-                className="px-7 py-3.5 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-widest transition-all shadow-md"
+                className="px-7 py-3.5 rounded-full bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] font-bold text-xs uppercase tracking-widest transition-all shadow-md"
               >
                 Start a Conversation
               </a>
               <a
                 href="/pricing"
-                className="px-6 py-3.5 rounded-full bg-[#202020] hover:bg-[#282828] text-white/80 hover:text-white font-bold text-xs uppercase tracking-widest border border-white/10 transition-colors"
+                className="px-6 py-3.5 rounded-full bg-[#E6E0D3] hover:bg-[#E6E0D3] text-[#141311] hover:text-[#141311] font-bold text-xs uppercase tracking-widest border border-[#D8D2C5] transition-colors"
               >
                 View Pricing Packages
               </a>

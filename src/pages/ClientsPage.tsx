@@ -10,13 +10,13 @@ export const ClientsPage: React.FC = () => {
     <div className="py-12 space-y-20">
       {/* Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-        <p className="text-[#F27D26] text-xs font-bold uppercase tracking-[0.3em] mb-4">
+        <p className="text-[#D9381E] text-xs font-bold uppercase tracking-[0.3em] mb-4">
           Verified Client Network
         </p>
-        <h1 className="text-3xl sm:text-6xl font-light text-[#F5F5F0] tracking-tight">
-          Client Partnerships &amp; <span className="font-serif italic text-white">Testimonials</span>
+        <h1 className="text-3xl sm:text-6xl font-light text-[#141311] tracking-tight">
+          Client Partnerships &amp; <span className="font-serif italic text-[#D9381E]">Testimonials</span>
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-white/60 max-w-3xl leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-[#524E46] max-w-3xl leading-relaxed">
           Over 100+ brands have trusted PostersCraft since 2019 to design, build, and scale their digital
           platforms. Here is the verified feedback from founders, marketing leads, and directors.
         </p>
@@ -27,8 +27,8 @@ export const ClientsPage: React.FC = () => {
 
       {/* Full Testimonial Cards Grid with Reveal-On-Scroll Animations */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-2xl sm:text-3xl font-light text-[#F5F5F0] mb-8">
-          All Client <span className="font-serif italic text-white">Reviews</span>
+        <h2 className="text-2xl sm:text-3xl font-light text-[#141311] mb-8">
+          All Client <span className="font-serif italic text-[#D9381E]">Reviews</span>
         </h2>
         <motion.div
           initial="hidden"
@@ -62,35 +62,35 @@ export const ClientsPage: React.FC = () => {
                   },
                 },
               }}
-              className="interactive-card p-7 rounded-3xl bg-[#141414] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              className="interactive-card p-7 rounded-3xl bg-white border border-[#D8D2C5] flex flex-col justify-between hover:border-[#B9B1A1] transition-all hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
               data-cursor="view"
               data-cursor-label="REVIEW"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono text-[#F27D26] font-bold uppercase tracking-wider truncate">
+                  <span className="text-xs font-mono text-[#D9381E] font-bold uppercase tracking-wider truncate">
                     {client.name}
                   </span>
-                  <div className="flex items-center gap-0.5 text-[#F27D26]">
-                    {[...Array(client.testimonial.rating || 5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-[#F27D26]" />
+                  <div className="flex items-center gap-0.5 text-[#D9381E]">
+                    {[...Array(client.testimonial?.rating || 5)].map((_, i) => (
+                      <Star key={i} className="w-3.5 h-3.5 fill-[#D9381E]" />
                     ))}
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-white/70 italic leading-relaxed mb-6">
-                  &ldquo;{client.testimonial.quote}&rdquo;
+                <p className="text-xs sm:text-sm text-[#524E46] italic leading-relaxed mb-6">
+                  &ldquo;{client.testimonial?.quote || 'Partnered with PostersCraft for digital engineering and brand growth.'}&rdquo;
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/10">
+              <div className="pt-4 border-t border-[#D8D2C5]">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-xs font-bold text-[#F5F5F0]">
-                      {client.testimonial.author}
+                    <div className="text-xs font-bold text-[#141311]">
+                      {client.testimonial?.author || client.name}
                     </div>
-                    <div className="text-[11px] text-white/50 font-mono">
-                      {client.testimonial.role}
+                    <div className="text-[11px] text-[#736D63] font-mono">
+                      {client.testimonial?.role || client.industry}
                     </div>
                   </div>
 
@@ -99,7 +99,7 @@ export const ClientsPage: React.FC = () => {
                       href={client.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-white/[0.04] border border-white/10 text-neutral-300 hover:text-[#F27D26] hover:bg-white/10 transition-colors inline-flex items-center justify-center"
+                      className="min-w-[44px] min-h-[44px] p-2.5 rounded-lg bg-white/[0.04] border border-[#D8D2C5] text-[#524E46] hover:text-[#D9381E] hover:bg-[#EDE8DC] transition-colors inline-flex items-center justify-center"
                       aria-label={`Visit official website for ${client.name} in a new tab`}
                       title={`Visit official website for ${client.name}`}
                     >
@@ -109,7 +109,7 @@ export const ClientsPage: React.FC = () => {
                 </div>
 
                 {client.metrics && (
-                  <div className="mt-3 pt-2 text-[11px] font-mono text-[#F27D26] flex items-center gap-1 border-t border-white/5">
+                  <div className="mt-3 pt-2 text-[11px] font-mono text-[#D9381E] flex items-center gap-1 border-t border-[#E6E0D3]">
                     <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
                     <span className="truncate">{client.metrics}</span>
                   </div>

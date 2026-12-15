@@ -155,7 +155,7 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
       <div className="relative w-full h-[2.5px] bg-white/[0.04]">
         {/* Animated Progress Bar */}
         <motion.div
-          className="absolute top-0 left-0 bottom-0 right-0 h-full bg-gradient-to-r from-[#F27D26] via-[#FFA25B] to-[#F27D26] origin-left"
+          className="absolute top-0 left-0 bottom-0 right-0 h-full bg-gradient-to-r from-[#D9381E] via-[#FFA25B] to-[#D9381E] origin-left"
           style={{
             scaleX,
             opacity: isVisible ? 1 : 0,
@@ -181,9 +181,9 @@ export const ReadingProgressBar: React.FC<ReadingProgressBarProps> = ({
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
-          className="absolute top-2 right-4 sm:right-8 px-2.5 py-0.5 rounded-full bg-[#141414]/90 backdrop-blur-md border border-white/10 text-[10px] font-mono text-[#F27D26] shadow-lg pointer-events-auto flex items-center gap-1.5"
+          className="absolute top-2 right-4 sm:right-8 px-2.5 py-0.5 rounded-full bg-[#EDE8DC] backdrop-blur-md border border-[#D8D2C5] text-[10px] font-mono text-[#D9381E] shadow-lg pointer-events-auto flex items-center gap-1.5"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F27D26] animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#D9381E] animate-pulse" />
           <span>{percent}%</span>
         </motion.div>
       )}

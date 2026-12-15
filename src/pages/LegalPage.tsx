@@ -208,59 +208,59 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
       {/* Header */}
       <div className="text-center sm:text-left space-y-4">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-[#F27D26] text-xs font-mono font-bold uppercase tracking-[0.25em] px-3 py-1 rounded-full bg-[#F27D26]/10 border border-[#F27D26]/20">
+          <span className="text-[#D9381E] text-xs font-mono font-bold uppercase tracking-[0.25em] px-3 py-1 rounded-full bg-[#D9381E]/10 border border-[#D9381E]/20">
             Compliance &amp; Legal Framework
           </span>
-          <span className="text-white/40 text-xs font-mono flex items-center gap-1">
+          <span className="text-[#736D63] text-xs font-mono flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             Verified Dynamic Route
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-light text-[#F5F5F0] tracking-tight">
+        <h1 className="text-3xl sm:text-5xl font-light text-[#141311] tracking-tight">
           {activeTab === 'privacy' && (
             <>
               PostersCraft Privacy Policy &amp;{' '}
-              <span className="font-serif italic text-white">Data Protocols</span>
+              <span className="font-serif italic text-[#D9381E]">Data Protocols</span>
             </>
           )}
           {activeTab === 'terms' && (
             <>
               Terms of Service &amp;{' '}
-              <span className="font-serif italic text-white">Collaboration Guidelines</span>
+              <span className="font-serif italic text-[#D9381E]">Collaboration Guidelines</span>
             </>
           )}
           {activeTab === 'refund' && (
             <>
               Refund Policy &amp;{' '}
-              <span className="font-serif italic text-white">Studio Booking Terms</span>
+              <span className="font-serif italic text-[#D9381E]">Studio Booking Terms</span>
             </>
           )}
         </h1>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-b border-white/10 pb-6 text-xs text-white/50">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-1 border-b border-[#D8D2C5] pb-6 text-xs text-[#736D63]">
           <p>
             Last updated: {currentPolicy.lastUpdated} • Governed under the jurisdiction of{' '}
-            <strong className="text-white/80">{currentPolicy.jurisdiction}</strong>.
+            <strong className="text-[#141311]">{currentPolicy.jurisdiction}</strong>.
           </p>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleCopy}
-              className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-[#EDE8DC] hover:bg-[#EDE8DC] border border-[#D8D2C5] text-[#141311] font-mono text-xs flex items-center gap-1.5 transition-colors"
               title="Copy policy to clipboard"
             >
-              <Copy className="w-3.5 h-3.5 text-white/60" />
+              <Copy className="w-3.5 h-3.5 text-[#524E46]" />
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
             <button
               type="button"
               onClick={handleDownload}
-              className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-mono text-xs flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 rounded-lg bg-[#EDE8DC] hover:bg-[#EDE8DC] border border-[#D8D2C5] text-[#141311] font-mono text-xs flex items-center gap-1.5 transition-colors"
               title="Download text file"
             >
-              <Download className="w-3.5 h-3.5 text-white/60" />
+              <Download className="w-3.5 h-3.5 text-[#524E46]" />
               <span>Download .txt</span>
             </button>
           </div>
@@ -269,14 +269,14 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
 
       {/* Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#141414] border border-white/10">
+        <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white border border-[#D8D2C5]">
           <button
             type="button"
             onClick={() => handleTabChange('privacy')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
               activeTab === 'privacy'
-                ? 'bg-[#E4E3E0] text-black shadow-md'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
+                ? 'bg-[#141311] text-[#F6F3EC] shadow-md'
+                : 'text-[#524E46] hover:text-[#141311] hover:bg-[#EDE8DC]'
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -287,8 +287,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
             onClick={() => handleTabChange('terms')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
               activeTab === 'terms'
-                ? 'bg-[#E4E3E0] text-black shadow-md'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
+                ? 'bg-[#141311] text-[#F6F3EC] shadow-md'
+                : 'text-[#524E46] hover:text-[#141311] hover:bg-[#EDE8DC]'
             }`}
           >
             <FileText className="w-4 h-4" />
@@ -299,8 +299,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
             onClick={() => handleTabChange('refund')}
             className={`px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
               activeTab === 'refund'
-                ? 'bg-[#E4E3E0] text-black shadow-md'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
+                ? 'bg-[#141311] text-[#F6F3EC] shadow-md'
+                : 'text-[#524E46] hover:text-[#141311] hover:bg-[#EDE8DC]'
             }`}
           >
             <RefreshCcw className="w-4 h-4" />
@@ -316,8 +316,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
               onClick={() => setViewMode('formatted')}
               className={`px-3 py-1.5 rounded-lg transition-colors ${
                 viewMode === 'formatted'
-                  ? 'bg-white/10 text-white font-bold'
-                  : 'text-white/40 hover:text-white'
+                  ? 'bg-[#EDE8DC] text-[#141311] font-bold'
+                  : 'text-[#736D63] hover:text-[#141311]'
               }`}
             >
               Structured View
@@ -327,8 +327,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
               onClick={() => setViewMode('raw')}
               className={`px-3 py-1.5 rounded-lg transition-colors ${
                 viewMode === 'raw'
-                  ? 'bg-white/10 text-white font-bold'
-                  : 'text-white/40 hover:text-white'
+                  ? 'bg-[#EDE8DC] text-[#141311] font-bold'
+                  : 'text-[#736D63] hover:text-[#141311]'
               }`}
             >
               Raw Text
@@ -338,23 +338,23 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
       </div>
 
       {/* Main Content Area */}
-      <div className="p-8 sm:p-12 rounded-3xl bg-[#141414] border border-white/10 text-sm text-white/70 space-y-8 leading-relaxed shadow-2xl">
+      <div className="p-8 sm:p-12 rounded-3xl bg-white border border-[#D8D2C5] text-sm text-[#524E46] space-y-8 leading-relaxed shadow-2xl">
         {loading ? (
           <div className="py-12 text-center space-y-3">
-            <div className="w-8 h-8 border-2 border-[#F27D26] border-t-transparent rounded-full animate-spin mx-auto" />
-            <p className="text-xs font-mono text-white/50">Loading legal documentation...</p>
+            <div className="w-8 h-8 border-2 border-[#D9381E] border-t-transparent rounded-full animate-spin mx-auto" />
+            <p className="text-xs font-mono text-[#736D63]">Loading legal documentation...</p>
           </div>
         ) : viewMode === 'raw' && dynamicText ? (
-          <pre className="p-6 rounded-2xl bg-black/50 border border-white/10 text-xs font-mono text-emerald-400/90 whitespace-pre-wrap leading-relaxed overflow-x-auto">
+          <pre className="p-6 rounded-2xl bg-black/50 border border-[#D8D2C5] text-xs font-mono text-emerald-400/90 whitespace-pre-wrap leading-relaxed overflow-x-auto">
             {dynamicText}
           </pre>
         ) : (
           <div className="space-y-8">
             {/* Introductory notice */}
-            <div className="p-4 rounded-2xl bg-white/5 border border-white/5 text-xs text-white/60 flex items-start gap-3">
-              <ShieldCheck className="w-4 h-4 text-[#F27D26] shrink-0 mt-0.5" />
+            <div className="p-4 rounded-2xl bg-[#EDE8DC] border border-[#E6E0D3] text-xs text-[#524E46] flex items-start gap-3">
+              <ShieldCheck className="w-4 h-4 text-[#D9381E] shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-white">Official Studio Policy</p>
+                <p className="font-semibold text-[#141311]">Official Studio Policy</p>
                 <p className="mt-0.5">
                   This legal policy applies to all web engineering contracts, performance marketing
                   campaigns, and creative media production contracted through PostersCraft Studio.
@@ -366,10 +366,10 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
             <div className="space-y-6 divide-y divide-white/5">
               {currentPolicy.sections.map((section, idx) => (
                 <div key={section.heading} className={idx > 0 ? 'pt-6 space-y-2' : 'space-y-2'}>
-                  <h2 className="text-base sm:text-lg font-bold text-[#F5F5F0]">
+                  <h2 className="text-base sm:text-lg font-bold text-[#141311]">
                     {section.heading}
                   </h2>
-                  <p className="text-white/70 leading-relaxed text-sm sm:text-base">
+                  <p className="text-[#524E46] leading-relaxed text-sm sm:text-base">
                     {section.content}
                   </p>
                 </div>
@@ -377,7 +377,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ initialTab }) => {
             </div>
 
             {/* Contact Footer in Policy */}
-            <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-white/40">
+            <div className="pt-6 border-t border-[#D8D2C5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#736D63]">
               <span>PostersCraft Studio • Madhyamgram &amp; Baguiati, Kolkata</span>
               <span>Inquiries: contact@posterscraft.com</span>
             </div>

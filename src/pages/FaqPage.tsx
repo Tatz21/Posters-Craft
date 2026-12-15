@@ -53,15 +53,15 @@ export const FaqPage: React.FC = () => {
       {/* Page Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
         <div className="flex items-center justify-center sm:justify-start gap-2 mb-4">
-          <MessageCircleQuestion className="w-4 h-4 text-[#F27D26]" />
-          <p className="text-[#F27D26] text-xs font-mono font-bold uppercase tracking-[0.25em]">
+          <MessageCircleQuestion className="w-4 h-4 text-[#D9381E]" />
+          <p className="text-[#D9381E] text-xs font-mono font-bold uppercase tracking-[0.25em]">
             Studio Knowledge Base
           </p>
         </div>
-        <h1 className="text-3xl sm:text-6xl font-light text-[#F5F5F0] tracking-tight">
-          Frequently Asked <span className="font-serif italic text-white">Questions</span>
+        <h1 className="text-3xl sm:text-6xl font-light text-[#141311] tracking-tight">
+          Frequently Asked <span className="font-serif italic text-[#D9381E]">Questions</span>
         </h1>
-        <p className="mt-4 text-base sm:text-lg text-white/60 max-w-3xl leading-relaxed">
+        <p className="mt-4 text-base sm:text-lg text-[#524E46] max-w-3xl leading-relaxed">
           Everything you need to know about PostersCraft services, intellectual property ownership,
           studio bookings at Baguiati, transparent payment milestones, and turnarounds.
         </p>
@@ -83,16 +83,16 @@ export const FaqPage: React.FC = () => {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#E4E3E0] text-black shadow-md'
-                      : 'bg-[#141414] text-white/60 hover:text-white hover:bg-[#1A1A1A] border border-white/10'
+                      ? 'bg-[#141311] text-[#F6F3EC] shadow-md'
+                      : 'bg-white text-[#524E46] hover:text-[#141311] hover:bg-[#EDE8DC] border border-[#D8D2C5]'
                   }`}
                 >
                   <span>{cat}</span>
                   <span
                     className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full ${
                       isSelected
-                        ? 'bg-black/15 text-black font-extrabold'
-                        : 'bg-white/10 text-white/40'
+                        ? 'bg-white/20 text-current font-bold'
+                        : 'bg-[#EDE8DC] text-[#736D63]'
                     }`}
                   >
                     {count}
@@ -107,7 +107,7 @@ export const FaqPage: React.FC = () => {
             <label htmlFor="faq-search-input" className="sr-only">
               Search frequently asked questions or keywords
             </label>
-            <Search className="w-4 h-4 text-white/40 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#736D63] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="faq-search-input"
               type="text"
@@ -115,13 +115,13 @@ export const FaqPage: React.FC = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Search questions or keywords"
               placeholder="Search questions or keywords..."
-              className="w-full pl-10 pr-9 py-2.5 bg-[#141414] border border-white/10 focus:border-[#F27D26]/50 rounded-full text-xs text-[#F5F5F0] placeholder-white/40 focus:outline-none transition-colors"
+              className="w-full pl-10 pr-9 py-2.5 bg-white border border-[#D8D2C5] focus:border-[#D9381E]/50 rounded-full text-xs text-[#141311] placeholder-[#736D63] focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white p-0.5"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#736D63] hover:text-[#141311] p-0.5"
                 aria-label="Clear FAQ search"
                 title="Clear search"
               >
@@ -134,10 +134,10 @@ export const FaqPage: React.FC = () => {
         {/* Smooth Animated FAQ Accordion */}
         <div className="pt-2">
           {filteredFaqs.length === 0 ? (
-            <div className="text-center py-16 px-6 bg-[#141414] rounded-3xl border border-white/10 space-y-3">
-              <HelpCircle className="w-8 h-8 text-white/30 mx-auto" />
-              <h3 className="text-sm font-semibold text-white/80">No matching questions found</h3>
-              <p className="text-white/40 text-xs max-w-sm mx-auto">
+            <div className="text-center py-16 px-6 bg-white rounded-3xl border border-[#D8D2C5] space-y-3">
+              <HelpCircle className="w-8 h-8 text-[#736D63] mx-auto" />
+              <h3 className="text-sm font-semibold text-[#141311]">No matching questions found</h3>
+              <p className="text-[#736D63] text-xs max-w-sm mx-auto">
                 We couldn&apos;t find any questions matching &ldquo;{searchQuery}&rdquo;. Try another term or
                 contact our studio team directly.
               </p>
@@ -147,7 +147,7 @@ export const FaqPage: React.FC = () => {
                   setSelectedCategory('All');
                   setSearchQuery('');
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E4E3E0] hover:bg-white text-black font-bold text-xs uppercase tracking-wider transition-all shadow cursor-pointer mt-2"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#D9381E] hover:bg-[#B82B14] text-[#F6F3EC] font-bold text-xs uppercase tracking-wider transition-all shadow cursor-pointer mt-2"
               >
                 Reset Search Filters
               </button>

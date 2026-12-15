@@ -5,7 +5,6 @@
 User-agent: *
 Allow: /
 Allow: /services
-Allow: /services/*
 Allow: /locations
 Allow: /locations/*
 Allow: /web-development
